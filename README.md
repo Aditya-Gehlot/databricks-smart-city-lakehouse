@@ -11,7 +11,10 @@ data to produce city-level insights.
 foundation, version `0.1.0`. This includes packaging, exceptions, constants,
 validators, helpers, execution context, unit tests and demonstration notebooks.
 Data ingestion, distributed transformations, storage, jobs and dashboards remain
-future work. Databricks notebook execution still requires workspace verification.
+future work. The project owner reported successful artifact verification and both
+Spark demonstrations on Databricks Free Edition Serverless on 24 December 2026.
+Step 1.4 was closed on 24 December 2026 after the owner confirmed all remaining
+notebook acceptance checks. Phase 1 remains in progress.
 The Step 1.4 review fixes cover nested metadata masking and ownership, glob and
 Volume-name validation, and fresh wheel verification with source-content checks.
 
@@ -34,6 +37,7 @@ PySpark locally for this step. All distributed data processing remains on Databr
 - [Foundation architecture, API contracts and final structure](docs/framework_foundation.md)
 - [Local setup, testing, linting and clean wheel verification](docs/local_development_setup.md)
 - [Databricks wheel installation and manual notebook verification](docs/databricks_framework_setup.md)
+- [Databricks execution evidence and Step 1.4 acceptance status](docs/databricks_verification_record.md)
 
 ## Objectives
 
@@ -137,6 +141,16 @@ future integration and end-to-end tests. `resources/` is reserved for deployment
 - [ ] Phase 12 - Testing and deployment
 - [ ] Phase 13 - Advanced analytics and AI
 
-Within Phase 1, Step 1.3 corrections and Step 1.4 common Python foundation are
-implemented and locally verified. Phase 1 remains open: Databricks verification,
-configuration loading and future logging/audit foundations are still outstanding.
+| Phase 1 step | Status |
+|---|---|
+| Step 1.1 | Completed |
+| Step 1.2 | Completed |
+| Step 1.3 — Repository corrections | Completed |
+| Step 1.4 — Reusable Python foundation | Completed — 24 December 2026; local review and owner-confirmed Databricks acceptance passed |
+| Step 1.5 — Configuration Management Framework | Not started |
+
+The completed status of Steps 1.1–1.3 follows the project owner's milestone record.
+See the [Step 1.4 acceptance checklist](docs/databricks_verification_record.md#step-14-acceptance-checklist)
+for the completed checks and evidence provenance. Phase 1 remains in progress;
+Phases 2–13 remain planned. Configuration management and future logging/audit work
+are still outstanding.

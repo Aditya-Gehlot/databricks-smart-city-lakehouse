@@ -2,6 +2,10 @@
 
 Step 1.3 corrects repository naming and notebook formats. Step 1.4 implements
 the common Python foundation at version `0.1.0`. Phase 1 remains in progress.
+Owner-reported Databricks artifact and Spark results are recorded in the
+[verification record](databricks_verification_record.md). Step 1.4 was closed on
+24 December 2026 after the owner confirmed all remaining notebook acceptance checks.
+Step 1.5 has not started.
 
 ## Architecture and responsibility
 
@@ -41,7 +45,8 @@ caches, build output, egg metadata and coverage files are omitted below.
 |-- docs/
 |   |-- framework_foundation.md
 |   |-- local_development_setup.md
-|   `-- databricks_framework_setup.md
+|   |-- databricks_framework_setup.md
+|   `-- databricks_verification_record.md
 |-- notebooks/
 |   |-- demos/
 |   |   |-- git_connection_test.py
@@ -105,6 +110,8 @@ caches, build output, egg metadata and coverage files are omitted below.
   Databricks. The optional `dev` extra supplies pytest, pytest-cov, build and Ruff.
 - Current local execution is tested on Python 3.12.10; declaring `>=3.11` is not a
   claim that every supported Python minor or Databricks runtime has been tested.
+  The project owner's manual run used Python 3.11.10; its supplied evidence and
+  subsequent acceptance confirmations are recorded separately.
 
 ## Components and independent usage
 
@@ -343,8 +350,10 @@ reuse the same wheel independently. No Smart City business code is added here.
 
 ## Next steps
 
-1. Run the manual Databricks verification guide and record actual results.
-2. Implement configuration loading and validation with project-owned examples.
+1. Preserve the completed Step 1.4 verification record, approved artifact identity
+   and owner-confirmed runtime evidence for future regression comparisons.
+2. Define and implement Step 1.5 configuration loading and validation with
+   project-owned examples after Step 1.4 closure; this work has not started.
 3. Add logging/audit contracts, then source discovery and profiling.
 4. Implement ingestion, quality and transformations before business pipelines.
 5. Add orchestration, bundles, integration tests and dashboards in later phases.

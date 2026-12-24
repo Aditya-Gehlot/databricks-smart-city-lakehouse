@@ -1,8 +1,12 @@
 # Databricks framework verification
 
-These are manual verification instructions. The notebooks have not been executed
-in a Databricks workspace as part of this local implementation. No workspace
-connection, Spark execution or Unity Catalog permissions are implied by local tests.
+These are repeatable manual verification instructions. The project owner reported
+actual Databricks Serverless artifact verification and successful execution of both
+Spark demonstrations on 24 December 2026. See the
+[verification record](databricks_verification_record.md) for the supplied evidence,
+environment, exact artifact identity and completed Step 1.4 acceptance checklist.
+The documentation agent did not independently execute Databricks; local tests alone
+do not imply workspace execution or permissions.
 
 ## Compatibility and prerequisites
 
@@ -16,9 +20,11 @@ use Python 3.12.3. Environment 1 uses Python 3.10 and is outside this package's
 supported range. Confirm the selected workspace environment before running.
 See [Databricks environment versions](https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/).
 
-This is a compatibility assessment based on the package design and published
-runtime versions, not a completed integration test. Only local Python 3.12.10
-execution has been verified so far.
+Local execution was verified on Python 3.12.10. The owner-reported runtime run used
+Standard v2/Python 3.11.10. Its evidence supports that specific environment; it does
+not establish verification across all Serverless versions. Detailed results and
+the owner's subsequent confirmation of all acceptance outputs are maintained in
+the verification record.
 
 ## Preferred: install the built wheel
 
@@ -113,6 +119,10 @@ print(sys.version)
 
 ## Troubleshooting
 
+- **Installed dependency not visible:** in the Installed dependencies view, check
+  whether the filter is set to Default. Select Notebook to inspect notebook-scoped
+  dependencies. This resolved the visibility issue in the owner's recorded run;
+  absence from the Default view alone did not indicate a failed installation.
 - **Import fails:** check the wheel dependency installation logs, selected Python
   version and `lakehouse_framework.__file__`. Apply the dependency before running imports.
 - **Wrong source/version:** confirm `IMPORT_MODE` is set to the intended mode.
@@ -129,5 +139,9 @@ print(sys.version)
   supports a conservative simple-name subset; broader SQL grammar is future work.
 
 Record the environment version, Python version, imported file path and actual cell
-results when the manual verification is complete. Do not mark all of Phase 1 done:
-configuration, logging and other foundation work still remain.
+results when the manual verification is complete. Update the acceptance checklist
+in the verification record only for supplied or confirmed results. The owner
+confirmed all remaining strict-wheel and diagnostic/helper checks on 24 December
+2026, completing Step 1.4 acceptance. Preserve that evidence when repeating this guide.
+Do not mark all of Phase 1 done: configuration, logging and other foundation work
+still remain. Step 1.5 has not started.

@@ -4,6 +4,11 @@ Run these commands from the repository root on the `develop` branch. Python
 3.11+ is required; Python 3.12.10 was used for this implementation. No local Spark,
 Java, cloud account or Databricks connection is needed for the common modules.
 
+The dated verification records below describe the local checks and runtime-evidence
+status at those times. The later project-owner Databricks results and current
+Step 1.4 acceptance decision are maintained in
+[databricks_verification_record.md](databricks_verification_record.md).
+
 ## Create and install
 
 ```powershell
