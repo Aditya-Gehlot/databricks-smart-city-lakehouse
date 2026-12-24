@@ -1,0 +1,9 @@
+# Template only: addresses and target table must be replaced before future ingestion.
+name: nyc_taxi
+source:
+  type: file
+  path: /Volumes/example_catalog/landing/source_files/taxi_sample.parquet
+  format: parquet
+  options: {}
+destination:
+  table: example_catalog.bronze.nyc_taxi

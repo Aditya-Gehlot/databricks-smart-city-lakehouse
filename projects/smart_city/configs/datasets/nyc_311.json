@@ -1,0 +1,11 @@
+{
+  "name": "nyc_311",
+  "source": {
+    "type": "api",
+    "url": "https://api.example.invalid/nyc311",
+    "method": "GET",
+    "authentication": {"secret_ref": {"scope": "example_scope", "key": "nyc311_api_token"}},
+    "options": {"params": {"limit": 100}}
+  },
+  "destination": {"table": "example_catalog.bronze.nyc_311"}
+}

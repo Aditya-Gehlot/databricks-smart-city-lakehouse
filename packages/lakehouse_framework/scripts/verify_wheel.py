@@ -69,6 +69,31 @@ def check_installed(wheel: Path, expected_version: str) -> None:
     context = ExecutionContext("wheel_check", "validation", metadata={"token": b"SYNTHETIC"})
     if context.to_dict()["metadata"] != {"token": "[REDACTED]"}:
         raise RuntimeError("Installed metadata smoke test failed.")
+    from lakehouse_framework.common.exceptions import ConfigurationError
+    from lakehouse_framework.config import ConfigurationLoader, ConfigurationManager
+
+    configuration = ConfigurationManager().load(
+        {
+            "name": "independent_inventory",
+            "source": {"type": "file", "path": "/tmp/records.csv", "format": "csv"},
+            "destination": {"table": "example.raw.records"},
+        },
+        environment="test",
+    )
+    if configuration.environment.name != "test":
+        raise RuntimeError("Installed configuration smoke test failed.")
+    if importlib.util.find_spec("yaml") is not None:
+        raise RuntimeError("Base wheel verification must not install the optional YAML dependency.")
+    with tempfile.TemporaryDirectory(prefix="lakehouse-yaml-absence-") as directory:
+        yaml_path = Path(directory) / "config.yaml"
+        yaml_path.write_text("count: 1", encoding="utf-8")
+        try:
+            ConfigurationLoader().load(yaml_path)
+        except ConfigurationError as error:
+            if "[yaml]" not in str(error):
+                raise
+        else:
+            raise RuntimeError("Missing optional YAML dependency should be reported.")
     print(
         json.dumps(
             {

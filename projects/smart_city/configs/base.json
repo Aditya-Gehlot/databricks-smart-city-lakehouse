@@ -1,0 +1,5 @@
+{
+  "destination": {"write_mode": "append", "options": {}},
+  "execution": {"enabled": true, "parameters": {"batch_size": 1000}},
+  "metadata": {"project": "smart_city", "template": true}
+}

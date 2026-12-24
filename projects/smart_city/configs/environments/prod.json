@@ -1,0 +1,4 @@
+{
+  "environment": {"name": "prod", "parameters": {"deployment_label": "production-template-not-connected"}},
+  "execution": {"enabled": false, "parameters": {"batch_size": 1000}}
+}

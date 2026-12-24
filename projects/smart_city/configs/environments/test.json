@@ -1,0 +1,4 @@
+{
+  "environment": {"name": "test", "parameters": {"deployment_label": "test-template"}},
+  "execution": {"parameters": {"batch_size": 10}}
+}

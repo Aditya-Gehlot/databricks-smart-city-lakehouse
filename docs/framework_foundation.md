@@ -5,7 +5,8 @@ the common Python foundation at version `0.1.0`. Phase 1 remains in progress.
 Owner-reported Databricks artifact and Spark results are recorded in the
 [verification record](databricks_verification_record.md). Step 1.4 was closed on
 24 December 2026 after the owner confirmed all remaining notebook acceptance checks.
-Step 1.5 has not started.
+Step 1.5 configuration management is implemented and verified locally and awaits
+its own Databricks runtime acceptance; see [configuration_framework.md](configuration_framework.md).
 
 ## Architecture and responsibility
 
@@ -32,6 +33,9 @@ Spark session, connection, table or pipeline and reads no application configurat
 Importable modules are also usable independently in Databricks notebook components;
 this step adds no CLI, job entry point, ingestion engine or persistence layer.
 Databricks owns distributed processing, storage, orchestration and analytics.
+Step 1.5 adds an optional PyYAML extra for explicit YAML loading. JSON and mapping
+configuration remain dependency-free; configuration loading performs local file I/O
+only when explicitly called, never during import.
 
 ## Final source structure
 
@@ -43,6 +47,7 @@ caches, build output, egg metadata and coverage files are omitted below.
 |-- .gitignore
 |-- README.md
 |-- docs/
+|   |-- configuration_framework.md
 |   |-- framework_foundation.md
 |   |-- local_development_setup.md
 |   |-- databricks_framework_setup.md
@@ -50,7 +55,8 @@ caches, build output, egg metadata and coverage files are omitted below.
 |-- notebooks/
 |   |-- demos/
 |   |   |-- git_connection_test.py
-|   |   `-- framework_import_test.py
+|   |   |-- framework_import_test.py
+|   |   `-- configuration_framework_test.py
 |   |-- execution/.gitkeep
 |   |-- exploration/.gitkeep
 |   `-- setup/.gitkeep
@@ -68,7 +74,16 @@ caches, build output, egg metadata and coverage files are omitted below.
 |   |   |   |-- validators.py
 |   |   |   |-- helpers.py
 |   |   |   `-- execution_context.py
-|   |   |-- config/__init__.py
+|   |   |-- config/
+|   |   |   |-- __init__.py
+|   |   |   |-- _values.py
+|   |   |   |-- loader.py
+|   |   |   |-- merger.py
+|   |   |   |-- models.py
+|   |   |   |-- validator.py
+|   |   |   |-- environment.py
+|   |   |   |-- secret_reference.py
+|   |   |   `-- manager.py
 |   |   |-- documents/__init__.py
 |   |   |-- geospatial/__init__.py
 |   |   |-- ingestion/__init__.py
@@ -85,12 +100,15 @@ caches, build output, egg metadata and coverage files are omitted below.
 |       |-- test_package_imports.py
 |       |-- test_review_regressions.py
 |       |-- test_final_review_regressions.py
+|       |-- test_config_loader.py
+|       |-- test_config_models.py
+|       |-- test_config_manager.py
 |       `-- test_wheel_verification.py
 |-- projects/smart_city/
 |   |-- bronze/.gitkeep
 |   |-- silver/.gitkeep
 |   |-- gold/.gitkeep
-|   |-- configs/.gitkeep
+|   |-- configs/ (base, environment and dataset templates; see configuration guide)
 |   |-- dashboards/.gitkeep
 |   `-- tests/.gitkeep
 |-- resources/.gitkeep
@@ -352,11 +370,11 @@ reuse the same wheel independently. No Smart City business code is added here.
 
 1. Preserve the completed Step 1.4 verification record, approved artifact identity
    and owner-confirmed runtime evidence for future regression comparisons.
-2. Define and implement Step 1.5 configuration loading and validation with
-   project-owned examples after Step 1.4 closure; this work has not started.
+2. Complete manual Databricks acceptance for the locally implemented Step 1.5
+   configuration framework and its project-owned examples.
 3. Add logging/audit contracts, then source discovery and profiling.
 4. Implement ingestion, quality and transformations before business pipelines.
 5. Add orchestration, bundles, integration tests and dashboards in later phases.
 
-YAML loading, persistence, control tables, ingestion engines, PDF/geospatial
+Persistence, control tables, ingestion engines, PDF/geospatial
 processing, Lakeflow Jobs, bundles, CI/CD and production ingestion remain out of scope.

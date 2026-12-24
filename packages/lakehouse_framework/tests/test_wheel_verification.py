@@ -97,7 +97,11 @@ def test_same_version_workflow_verifies_the_selected_artifact(installed_wheels):
             json.loads(line) for line in result.stdout.splitlines() if line.startswith('{"version"')
         )
         assert report["version"] == "0.1.0"
-        assert report["source_files_matched"] == 16
+        intended_modules = {
+            path.relative_to(PACKAGE / "src").as_posix()
+            for path in (PACKAGE / "src" / "lakehouse_framework").rglob("*.py")
+        }
+        assert report["source_files_matched"] == len(intended_modules)
         origins.append(report["imported_from"])
         assert not Path(report["imported_from"]).exists()  # Only its own temporary env is removed.
     assert origins[0] != origins[1]
@@ -118,6 +122,32 @@ def test_strict_notebook_accepts_installed_distribution(installed_wheels):
     assert result.returncode == 0, result.stderr
     assert "Strict installed wheel verification passed" in result.stdout
     assert "Development import" not in result.stdout
+
+
+def test_configuration_notebook_runs_with_only_the_base_installed_wheel(installed_wheels):
+    work, python, _, _ = installed_wheels
+    notebook = REPOSITORY / "notebooks/demos/configuration_framework_test.py"
+    result = run(python, "-c", notebook.read_text(encoding="utf-8"), cwd=work)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "Strict installed configuration framework verification passed" in result.stdout
+    assert "runtime precedence verified" in result.stdout
+    assert "Expected configuration validation failure" in result.stdout
+    assert "Independent configuration-engine usage passed" in result.stdout
+
+
+def test_configuration_notebook_rejects_mixed_imports(installed_wheels):
+    work, python, _, _ = installed_wheels
+    source = (REPOSITORY / "notebooks/demos/configuration_framework_test.py").read_text(
+        encoding="utf-8"
+    )
+    prefix = (
+        "import sys, types\n"
+        "sys.modules['lakehouse_framework.config.foreign'] = "
+        f"types.SimpleNamespace(__file__={str(work / 'outside.py')!r})\n"
+    )
+    result = run(python, "-c", prefix + source, cwd=work)
+    assert result.returncode != 0
+    assert "Mixed framework imports detected" in result.stderr
 
 
 @pytest.mark.parametrize(

@@ -27,7 +27,8 @@ PowerShell activation-policy changes. If desired, activate it with
 globally. Package installation initially requires access to the configured Python
 package index, including setuptools for isolated builds.
 
-The development extra includes pytest, pytest-cov, build and Ruff. Supported
+The development extra includes pytest, pytest-cov, build, Ruff and the optional
+YAML parser PyYAML for configuration tests. Supported
 version ranges are in `pyproject.toml`; no runtime dependencies are installed by
 the base library. These ranges are not a frozen environment lock. Record actual
 versions with the command below when reproducing a verification run.
@@ -40,14 +41,14 @@ versions with the command below when reproducing a verification run.
 ## Tests and linting
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -c packages/lakehouse_framework/pyproject.toml packages/lakehouse_framework/tests --cov=lakehouse_framework.common --cov-config=packages/lakehouse_framework/pyproject.toml --cov-branch --cov-report=term-missing
+.\.venv\Scripts\python.exe -m pytest -c packages/lakehouse_framework/pyproject.toml packages/lakehouse_framework/tests --cov=lakehouse_framework.common --cov=lakehouse_framework.config --cov-config=packages/lakehouse_framework/pyproject.toml --cov-branch --cov-report=term-missing
 .\.venv\Scripts\python.exe -m ruff check packages/lakehouse_framework
 .\.venv\Scripts\python.exe -m ruff format --check packages/lakehouse_framework
 .\.venv\Scripts\python.exe -m ruff check --config packages/lakehouse_framework/pyproject.toml notebooks/demos
 ```
 
 The coverage configuration enforces a 90% minimum; the command measures lines and
-branches across `common`,
+branches across `common` and `config`,
 including the private masking module. Tests include valid/invalid inputs,
 mutation isolation, serialization/redaction, replay IDs and fresh-process imports
 that block Spark/cloud packages and networking. They do not run Databricks or
@@ -86,8 +87,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Wheel verification failed' }
 ```
 
 Successful output includes `status: passed`, version, imported path and the number
-of matching source modules (currently 16), followed by a successful dependency
-check. The printed import path belongs to the disposable environment and no longer
+of matching source modules, followed by a successful dependency check. Module counts
+are checked against the selected wheel's source inventory; Step 1.5 extends the
+original 16 modules. The printed import path belongs to the disposable environment and no longer
 exists after successful cleanup. The script uses `-I` for installation and checks,
 so an editable development install or `PYTHONPATH` cannot substitute repository code.
 Use an absolute wheel path as shown; do not treat version equality alone as proof.
@@ -126,6 +128,11 @@ and future `databricks.yml`/resource YAML files remain trackable.
 Future framework code must keep local imports free from Spark initialization and
 business imports. Use package unit tests here; reserve root `tests/` for later
 real integration/end-to-end tests.
+
+Step 1.5's independently measured configuration coverage, optional YAML dependency
+policy, new demonstration and manual acceptance requirements are recorded in
+[configuration_framework.md](configuration_framework.md). The dated records below
+remain historical; the Step 1.4 wheel and its runtime evidence are preserved.
 
 ## Verification record — 22 December 2026
 
