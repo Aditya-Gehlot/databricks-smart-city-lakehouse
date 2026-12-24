@@ -1,1 +1,1 @@
-"""Document processing and structured data extraction."""
+"""Reserved for reusable document processing and structured data extraction."""

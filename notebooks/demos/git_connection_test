@@ -1,5 +1,0 @@
-print("GitHub and Databricks integration is working!")
- 
-print("Project: Smart City Intelligence Lakehouse")
- 
-display(spark.range(1, 6))

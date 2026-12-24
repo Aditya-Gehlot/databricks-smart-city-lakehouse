@@ -1,1 +1,1 @@
-"""Data profiling and statistical analysis components."""
+"""Reserved for reusable file and API ingestion components."""

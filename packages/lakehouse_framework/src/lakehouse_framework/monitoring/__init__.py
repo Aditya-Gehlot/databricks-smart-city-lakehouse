@@ -1,1 +1,1 @@
-"""Pipeline logging, auditing and monitoring components."""
+"""Reserved for reusable pipeline logging, auditing and monitoring components."""

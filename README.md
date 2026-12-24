@@ -2,13 +2,38 @@
 
 ## Project Overview
 
-An end-to-end Data Engineering project built on
-Databricks using a reusable, configuration-driven
-lakehouse framework.
+A Databricks-based Data Engineering project under development, with a reusable
+Python framework and a separate Smart City implementation. The planned platform
+will process transportation, public service, weather, demographic and geographical
+data to produce city-level insights.
 
-The project processes transportation, public service,
-weather, demographic and geographical data to
-generate meaningful city-level business insights.
+**Implemented:** Step 1.3 repository corrections and Step 1.4 reusable Python
+foundation, version `0.1.0`. This includes packaging, exceptions, constants,
+validators, helpers, execution context, unit tests and demonstration notebooks.
+Data ingestion, distributed transformations, storage, jobs and dashboards remain
+future work. Databricks notebook execution still requires workspace verification.
+The Step 1.4 review fixes cover nested metadata masking and ownership, glob and
+Volume-name validation, and fresh wheel verification with source-content checks.
+
+## Getting Started
+
+Requires Python **3.11+**; development verification uses Python **3.12**.
+Run from the repository root in Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".\packages\lakehouse_framework[dev]"
+.\.venv\Scripts\python.exe -m pytest -c packages/lakehouse_framework/pyproject.toml packages/lakehouse_framework/tests --cov=lakehouse_framework.common --cov-config=packages/lakehouse_framework/pyproject.toml --cov-report=term-missing
+.\.venv\Scripts\python.exe -m ruff check packages/lakehouse_framework
+.\.venv\Scripts\python.exe -m build --wheel packages/lakehouse_framework
+```
+
+The base package has **no third-party runtime dependencies**. Do not install
+PySpark locally for this step. All distributed data processing remains on Databricks.
+
+- [Foundation architecture, API contracts and final structure](docs/framework_foundation.md)
+- [Local setup, testing, linting and clean wheel verification](docs/local_development_setup.md)
+- [Databricks wheel installation and manual notebook verification](docs/databricks_framework_setup.md)
 
 ## Objectives
 
@@ -37,14 +62,18 @@ generate meaningful city-level business insights.
 
 ## Architecture
 
-Data Sources
-→ Data Acquisition
-→ Landing Storage
-→ Bronze Layer
-→ Data Quality
-→ Silver Layer
-→ Gold Layer
-→ Business Intelligence
+The intended processing flow is:
+
+```mermaid
+flowchart LR
+    Sources[Data Sources] --> Acquisition[Data Acquisition]
+    Acquisition --> Landing[Landing Storage]
+    Landing --> Bronze[Bronze Layer]
+    Bronze --> Quality[Data Quality]
+    Quality --> Silver[Silver Layer]
+    Silver --> Gold[Gold Layer]
+    Gold --> BI[Business Intelligence]
+```
 
 ## Repository Structure
 
@@ -56,6 +85,12 @@ Data Sources
 | resources | Jobs and deployment definitions |
 | tests | Integration and end-to-end testing |
 | docs | Technical documentation |
+
+The framework's `common` package is implemented. The other eight framework
+subpackages and `projects/smart_city/` layer directories are placeholders.
+Notebooks use `execution/`, `exploration/`, `setup/` and `demos/`; package unit tests
+are under `packages/lakehouse_framework/tests/`. Root `tests/` is reserved for
+future integration and end-to-end tests. `resources/` is reserved for deployment.
 
 ## Planned Reusable Components
 
@@ -101,3 +136,7 @@ Data Sources
 - [ ] Phase 11 - Performance optimization
 - [ ] Phase 12 - Testing and deployment
 - [ ] Phase 13 - Advanced analytics and AI
+
+Within Phase 1, Step 1.3 corrections and Step 1.4 common Python foundation are
+implemented and locally verified. Phase 1 remains open: Databricks verification,
+configuration loading and future logging/audit foundations are still outstanding.
