@@ -82,7 +82,9 @@ class ExecutionContext:
         to_json_serializable(mask_sensitive_values(self.metadata))
         try:
             self.metadata = _snapshot_metadata(self.metadata, {})
-        except (TypeError, ValueError, RecursionError):
+        except Exception:
+            # Opaque copy protocols can raise any ordinary exception. Keep this
+            # boundary limited to snapshotting; process-control exceptions propagate.
             raise ValidationError(
                 "metadata contains a value that cannot be independently copied."
             ) from None

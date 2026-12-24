@@ -79,6 +79,7 @@ caches, build output, egg metadata and coverage files are omitted below.
 |       |-- test_execution_context.py
 |       |-- test_package_imports.py
 |       |-- test_review_regressions.py
+|       |-- test_final_review_regressions.py
 |       `-- test_wheel_verification.py
 |-- projects/smart_city/
 |   |-- bronze/.gitkeep
@@ -238,8 +239,19 @@ started = utc_now()
   multiple-column function preserves order and rejects every collision, including
   repeated identical inputs. An empty sequence returns an empty list.
 - `get_file_extension()` returns the last lowercase suffix without the dot;
-  `file.csv.gz` gives `gz`, `.env` gives `""`, and paths ending in a separator give
-  `""`. It accepts strings and `PurePath` objects and decodes URI path escapes.
+  `file.csv.gz` gives `gz` and `.env` gives `""`. It accepts strings and `PurePath`
+  objects, including concrete `Path` objects, without filesystem access.
+  Explicit pathlib objects retain their flavor: POSIX backslashes are literal
+  filename characters, while Windows backslashes separate components. For example,
+  `PurePosixPath(r"/tmp/archive.csv\part")` gives `r"csv\part"`.
+  Their suffixes are lowercased with leading dots removed; they are not URI-decoded.
+  Pathlib has already normalized trailing separators, so a path object constructed
+  from `folder.csv/` yields `csv`; its original trailing slash cannot be recovered.
+  String inputs instead treat both slash styles as separators, including ambiguous
+  relative paths such as `folder\file.csv`, and return `""` when ending in either
+  separator. Pass `PurePosixPath` when a backslash must remain literal. Supported
+  `://` URI strings decode path escapes; `/Volumes/` and `dbfs:/Volumes/` retain
+  their existing path handling. All inputs still undergo source syntax validation.
 - `build_table_name()` validates each part and the combined three-part name.
 - `to_json_serializable()` supports JSON primitives, finite floats, enums, aware
   datetimes, dates, finite decimals (strings preserving precision), UUIDs, paths,
@@ -303,7 +315,14 @@ Retained `metadata` is unmasked application data and is excluded from context re
 `context.to_dict()` returns detached, masked, JSON-compatible diagnostics. Opaque
 values directly beneath sensitive keys (including bytes/bytearrays) are accepted
 when they obey Python's deepcopy protocol; uncopyable values raise `ValidationError`
-without including payload details. Custom objects are responsible for correct copy
+without including payload details. Any ordinary `Exception` raised during the
+snapshot operation is normalized to the stable message
+`metadata contains a value that cannot be independently copied.` Original exception
+details are suppressed in normal traceback rendering (`raise ... from None`);
+Python still retains the original exception for explicit `__context__` inspection.
+`KeyboardInterrupt`, `SystemExit` and `GeneratorExit` propagate unchanged. This
+boundary covers only snapshot creation, not preceding validation or other operations.
+Custom objects are responsible for correct copy
 semantics. Unsupported non-sensitive values fail JSON validation. Existing container
 cycles can be retained in context snapshots and become `[CIRCULAR]` in diagnostics;
 direct JSON conversion rejects cycles. These guarantees do not detect arbitrary

@@ -76,11 +76,16 @@ def normalize_column_names(values: Sequence[str]) -> list[str]:
 def get_file_extension(value: str | PurePath) -> str:
     """Return the final lowercase suffix without a dot, or '' when absent.
 
-    Uses supported path syntax; directories ending in a separator and dotfiles have
-    no extension. 'archive.csv.gz' returns 'gz', not 'csv'. URI escapes are decoded.
+    Uses supported path syntax. Explicit pathlib objects retain their path flavor;
+    a POSIX backslash is literal. Strings treat both slash styles as separators,
+    with no suffix when ending in a separator. URI strings decode path escapes.
+    Dotfiles have no extension. 'archive.csv.gz' returns 'gz', not 'csv'. Pathlib
+    objects have already normalized trailing separators and are not URI-decoded.
     """
     path = str(value) if isinstance(value, PurePath) else value
     validate_source_path(path)
+    if isinstance(value, PurePath):
+        return value.suffix.lstrip(".").lower()
     if "://" in path:
         path = unquote(urlsplit(path).path)
     path = path.replace("\\", "/")

@@ -188,3 +188,44 @@ network access. Reading the build-created wheel also required execution outside
 the sandbox; verification succeeded without changing global or file permissions.
 No Databricks connection, production resources, Step 1.5 work, staging, commits,
 pushes or merges were performed. The branch remains `develop` at `79c645f`.
+
+## N1/N2 verification — 24 December 2026
+
+The final review fixes were developed from a clean `develop` branch at `b335ea9`.
+Package version remains `0.1.0`; Phase 1 is still open. The earlier verification
+records above describe their historical working trees.
+
+Metadata snapshot creation now converts ordinary copying exceptions into a safe
+`ValidationError` without rendering the original exception chain. Process-control
+exceptions propagate unchanged, and this handling does not cover earlier validation.
+Extension extraction preserves explicit pathlib flavor. String inputs retain the
+existing rule that both slash styles separate components; use `PurePosixPath` for
+literal POSIX backslashes. See the foundation guide for the complete contracts.
+
+| Check | Actual result |
+|---|---|
+| Baseline suite | 385 passed, 0 failed, 0 skipped |
+| Baseline common coverage | 100% lines: 331/331 statements; 100% branches: 134/134 |
+| New regressions before fixes | 12 failed, 57 passed; both findings reproduced |
+| Focused regressions after fixes | 69 passed |
+| Complete suite after fixes | 454 passed, 0 failed, 0 skipped |
+| Final common coverage | 100% lines: 333/333 statements; 100% branches: 136/136; zero partial branches |
+| Coverage threshold | Existing 90% minimum preserved; no exclusions added |
+| N1 coverage | Six ordinary exception types; direct, nested read-only mapping and list payloads; safe framework diagnostics; all three process-control exceptions; errors outside snapshot boundary |
+| N2 coverage | Explicit POSIX/Windows and concrete Path objects; literal backslashes; string separator inference; suffix normalization; URIs; Volume/DBFS paths; invalid inputs; no filesystem access |
+| Previous F1–F5 regressions | Passed, including same-version wheel replacement and strict notebook modes |
+| Ruff lint and format | Passed for package, all tests, script and both notebooks |
+| Python 3.11 grammar | All 28 Python files parsed successfully; runtime tests used Windows/Python 3.12.10 |
+| Isolated wheel build | Passed with setuptools 84.2.1; version 0.1.0, Python >=3.11 |
+| Fresh installation | Existing verify_wheel.py passed in a fresh temporary environment outside the repository |
+| Wheel/source correspondence | All 16 installed Python modules matched the wheel; all wheel modules matched current source; four distribution metadata files; no mandatory dependencies |
+| Independent imports | Passed outside repository for editable development install and fresh installed wheel |
+| Dependency consistency | pip check passed for development and fresh wheel environments |
+| Notebook source format | Both notebook headers and cell separators valid; no runtime execution claimed |
+| Git whitespace and scope | Passed; only two implementation modules, focused new tests and relevant documentation changed |
+
+The build and wheel-read verification used authorized execution outside the sandbox;
+no global permissions or Git settings were changed. Original tests remain unchanged.
+Databricks Environment installation, strict wheel mode in Serverless, and both Spark
+display examples still require manual workspace execution. Step 1.5 was not started.
+Nothing was staged, committed, pushed or merged during these fixes.
