@@ -80,19 +80,47 @@ installed Python source file against the selected wheel byte-for-byte, helper
 execution, redaction and `pip check`. Its own temporary environment is removed on
 exit; no user environment is deleted.
 
+Before installation, the default mode also checks the wheel's complete Python
+inventory and bytes against this package project. Expected modules are discovered
+from its independent `pyproject.toml` and source tree, using the configured single
+source root, regular packages (`namespaces = false`) and include/exclude patterns.
+Directories without the required package initializers and unrelated source files
+are not counted. Unsupported discovery layouts fail rather than silently weakening
+the check. No fixed module count or wheel-derived completeness assumption is used.
+See [setuptools package discovery](https://setuptools.pypa.io/en/latest/userguide/package_discovery.html)
+for the regular-package and include/exclude conventions.
+
 ```powershell
 $frameworkWheel = (Resolve-Path packages/lakehouse_framework/dist/lakehouse_framework-0.1.0-py3-none-any.whl).Path
-.\.venv\Scripts\python.exe -I packages/lakehouse_framework/scripts/verify_wheel.py $frameworkWheel --expected-version 0.1.0
+.\.venv\Scripts\python.exe -I packages/lakehouse_framework/scripts/verify_wheel.py $frameworkWheel --expected-version 0.1.0 --expected-source packages/lakehouse_framework
 if ($LASTEXITCODE -ne 0) { throw 'Wheel verification failed' }
 ```
 
 Successful output includes `status: passed`, version, imported path and the number
-of matching source modules, followed by a successful dependency check. Module counts
-are checked against the selected wheel's source inventory; Step 1.5 extends the
-original 16 modules. The printed import path belongs to the disposable environment and no longer
+of matching source modules, followed by a successful dependency check. Output includes
+`inventory_check: source` and the selected expected project. All intended module names
+and bytes must match; source comparison includes line endings. The printed import path
+belongs to the disposable environment and no longer
 exists after successful cleanup. The script uses `-I` for installation and checks,
 so an editable development install or `PYTHONPATH` cannot substitute repository code.
 Use an absolute wheel path as shown; do not treat version equality alone as proof.
+
+For a historical artifact, select its corresponding independently retained source
+project, including its `pyproject.toml`, using `--expected-source <historical-project>`.
+Do not manufacture the expected source by extracting the wheel being checked.
+Historical inventories need not match today's inventory; configuration smoke checks
+run only when that selected artifact contains the configuration manager. All included
+modules still receive installed-source comparison and import checks. Preserve the
+approved Step 1.4 wheel and use its matching source when re-verifying it.
+Checkout/export line-ending conversion can change source bytes. In the remediation
+verification, exact binary Git blob exports of `9f5d4e2` matched all 16 approved
+modules; an export with converted line endings correctly failed byte comparison.
+
+An explicit `--integrity-only` call checks installation against the selected wheel
+and reports `inventory_check: artifact_only`. It does **not** prove that all intended
+modules were packaged or that wheel bytes match approved source. This mode cannot
+replace the source-completeness check when preparing an acceptance artifact.
+`--integrity-only` and `--expected-source` are mutually exclusive.
 
 Running `python -m venv` on an existing directory does **not** clear its installed
 packages. pip can skip a rebuilt `0.1.0` wheel as already installed. If reusing an

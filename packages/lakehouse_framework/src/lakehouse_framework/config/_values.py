@@ -1,13 +1,39 @@
 """Internal owned JSON-value policy and safe field validation."""
 
 import math
-from collections.abc import Callable, Mapping
-from typing import Any
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
+from contextlib import contextmanager
+from typing import Any, TypeVar, cast
 
 from lakehouse_framework.common.exceptions import ConfigurationError, ValidationError
 
 MAX_DEPTH = 64
 MAX_NODES = 100_000
+T = TypeVar("T")
+
+
+@contextmanager
+def _external_errors(message: str, *, trusted: Collection[Exception] = ()) -> Iterator[None]:
+    """Sanitize external operations; only explicitly recorded internal errors are trusted."""
+    try:
+        yield
+    except Exception as error:
+        if any(error is internal for internal in trusted):
+            raise
+        raise ConfigurationError(message) from None
+
+
+def _external_iter(values: Iterable[T], message: str) -> Iterator[T]:
+    """Keep iterator construction/advancement inside the boundary, consumers outside it."""
+    sentinel = object()
+    with _external_errors(message):
+        iterator = iter(values)
+    while True:
+        with _external_errors(message):
+            value = next(iterator, sentinel)
+        if value is sentinel:
+            return
+        yield cast(T, value)
 
 
 def copy_value(value: Any) -> Any:
@@ -31,20 +57,25 @@ def copy_value(value: Any) -> Any:
             raise ConfigurationError("Configuration cannot contain circular references.")
         active.add(identity)
         try:
+            message = "Configuration data could not be copied safely."
             if isinstance(item, Mapping):
-                if any(not isinstance(key, str) for key in item):
-                    raise ConfigurationError("Configuration mapping keys must be strings.")
-                return {key: visit(value, depth + 1) for key, value in item.items()}
-            return [visit(value, depth + 1) for value in item]
+                with _external_errors(message):
+                    entries = item.items()
+                result = {}
+                for entry in _external_iter(entries, message):
+                    with _external_errors(message):
+                        key, value = entry
+                    if not isinstance(key, str):
+                        raise ConfigurationError("Configuration mapping keys must be strings.")
+                    copied = visit(value, depth + 1)
+                    with _external_errors(message):
+                        result[key] = copied
+                return result
+            return [visit(value, depth + 1) for value in _external_iter(item, message)]
         finally:
             active.remove(identity)
 
-    try:
-        return visit(value, 0)
-    except ConfigurationError:
-        raise
-    except Exception:
-        raise ConfigurationError("Configuration data could not be copied safely.") from None
+    return visit(value, 0)
 
 
 def mapping(value: Any) -> dict[str, Any]:

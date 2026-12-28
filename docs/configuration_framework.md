@@ -111,11 +111,24 @@ Import from `lakehouse_framework.config`:
 | `SecretReference(scope, key)` | Validated external address; `from_dict()` accepts the structured wrapper below |
 | `SourceConfig`, `DestinationConfig`, `EnvironmentConfig`, `ExecutionConfig`, `DatasetConfig` | Independently constructible typed contracts |
 
-All configuration failures use the existing `ConfigurationError`. Error messages
-describe a static category/field label and do not echo input keys, values, paths,
-URLs, malformed documents or parser excerpts. I/O/parser exception text is suppressed
-in ordinary tracebacks; explicit Python exception introspection is not scrubbed.
-Process-control exceptions are not swallowed. No exception hierarchy is added.
+Configuration validation and handled external-operation failures use the existing
+`ConfigurationError`. Their messages describe a static category/field label and do
+not echo input keys, values, paths, URLs, malformed documents or parser excerpts.
+YAML parsing/construction and caller-owned mapping/iterator operations have narrow
+normalization boundaries. An external exception is sanitized even if it is already
+a `ConfigurationError`. Mapping iteration, item enumeration, membership tests and
+selected-value lookup are protected where used; mapping length is not evaluated.
+
+Internally generated value-policy failures retain their meaningful messages. YAML
+callbacks record their own validation-error instances per parse, so duplicate-key,
+alias and depth failures can be preserved without trusting external errors by class.
+There is no catch around the complete manager pipeline; programming errors outside
+the external-operation boundaries propagate. No exception hierarchy is added.
+
+Unsafe original exception text is suppressed in ordinary tracebacks with
+`raise ... from None`. Original exceptions can still be inspected explicitly through
+Python's exception context; this is not exception-object scrubbing. `KeyboardInterrupt`,
+`SystemExit` and `GeneratorExit` propagate unchanged.
 
 ## Merge and environment contracts
 
@@ -250,9 +263,16 @@ until composed with base defaults and an explicit environment.
 Build a fresh wheel into a distinct ignored output directory and run the existing
 verifier from the local guide. Version remains `0.1.0`; the Step 1.4 wheel does not
 contain this implementation. Do not overwrite the approved Step 1.4 artifact.
-The verifier now compares every intended wheel source file with the installed
-distribution and imports all modules, with no fixed count of 16. It also proves
-JSON configuration use works without PyYAML and that YAML absence is actionable.
+The verifier defaults to independent inventory and byte comparison against the
+current package source project, then compares installed files with the selected
+wheel and imports all modules. No module count is hardcoded. The source inventory
+follows `pyproject.toml` regular-package discovery: source root, include/exclude
+patterns and package initializers. Unexpected or missing Python modules and changed
+source bytes are rejected. Unsupported discovery layouts fail explicitly. See the
+[local verification guide](local_development_setup.md#verify-in-a-separate-environment-outside-the-repository)
+for explicit historical-source selection and the limited `--integrity-only` mode.
+Source comparison is exact, including line endings. It also proves base configuration
+use works without PyYAML and that YAML absence is actionable.
 
 Upload the new wheel into a distinct path in an existing readable Volume. In a
 standard Serverless notebook, add its actual path in Environment dependencies,
@@ -338,3 +358,74 @@ No ingestion, persistence, secret retrieval, orchestration or deployment was
 implemented. No production resource was accessed or provisioned. The framework
 version and Git HEAD remain unchanged. Step 1.5 is **implemented and verified
 locally, pending Databricks runtime acceptance**, and Phase 1 remains open.
+
+### Actual local remediation verification — 29 December 2026
+
+Started from clean `develop` at `9d1d1b814d30cf978560919e102ac9c60b2189bf`.
+The baseline passed 637 tests with the previously reported common and configuration
+coverage. All three P2 findings and the incomplete-wheel issue were independently
+reproduced before implementation. The initial 342 boundary regressions produced
+98 failures and 244 passes against the baseline; subsequent cases bring the final
+boundary regression suite to 359 cases.
+
+| Finding | Local correction and evidence |
+|---|---|
+| S15-R1 | Ordinary YAML constructor/parser failures are sanitized; all four original inputs tested through loader and manager; trusted callback diagnostics retained |
+| S15-R2 | Override iteration, membership and selected-value failures are sanitized; unsupported/missing environment errors retained; no length evaluation |
+| S15-R3 | External mapping errors are sanitized even when already `ConfigurationError`; recursive value-policy validation remains outside those operation boundaries |
+| Wheel completeness | Independent source inventory and source bytes checked before installation; missing, extra and modified modules rejected; historical sources selectable explicitly |
+
+All three findings are **resolved by local implementation and verification**, pending
+focused independent review. This is not release approval or Databricks acceptance.
+
+| Check | Actual remediation result |
+|---|---|
+| Complete suite | 1,004 passed; zero failed; zero skipped; 144.08 seconds |
+| New focused boundaries | 359 passed across YAML, mappings, nested normalization and public entry points |
+| Focused wheel regressions | Eight passed; existing eleven packaging/notebook cases also passed in the full suite |
+| Common coverage | 100%: 333/333 statements; 136/136 branches |
+| Configuration coverage | 100%: 357/357 statements; 94/94 branches |
+| Coverage policy | Existing 90% threshold unchanged; no exclusions added |
+| Process controls and diagnostics | All three process-control exceptions preserved; synthetic details absent from ordinary rendered errors; original exception context remains explicitly inspectable |
+| Ruff lint/format | Passed for package, tests, verifier and all three notebooks |
+| Python 3.11 grammar | 41 Python files parsed; actual runtime Windows/Python 3.12.10 |
+| Isolated build | Passed with setuptools 84.2.1; version 0.1.0; 24 Python modules plus four metadata files |
+| Independent inventory/source | All 24 intended modules and bytes matched the corrected wheel |
+| Fresh base installation | Passed outside repository; all installed modules matched; PyYAML absent; missing-extra guidance controlled; pip check passed |
+| Fresh YAML-extra installation | PyYAML 6.0.5; unrelated YAML example and eight original loader/manager reproductions passed; all 24 installed modules matched; pip check passed |
+| Configuration notebook | Executed locally against the real fresh installed wheel; strict verification, batch size 10, redaction, controlled invalid write mode and unrelated project passed |
+| Historical artifact | Preserved approved Step 1.4 wheel passed fresh verification against independent exact Git blob source from 9f5d4e2; all 16 modules matched |
+| Previous Step 1.4 findings | Existing regressions passed; common implementation and historical acceptance record byte-identical |
+| Artifact preservation | Approved Step 1.4 and original step15-local-5869b859 wheels unchanged |
+| Development dependencies | pip check passed |
+| Documentation and whitespace | Relative links, fences, trailing whitespace and git diff --check passed |
+| Databricks runtime | Not performed; manual acceptance remains pending |
+
+The first focused retry encountered permissions on pytest's shared temporary folder;
+using a dedicated temporary directory resolved it without permission changes. The
+build succeeded initially, but a verification-harness check assumed LF metadata;
+standard metadata parsing replaced that assumption before installation checks passed.
+Historical source byte checking also detected export line-ending conversion; exact
+binary Git blob source exports matched the preserved wheel without changing it.
+
+Local remediation artifact, **not an independently approved release**:
+
+```text
+D:\DataEngineering\databricks-smart-city-lakehouse\packages\lakehouse_framework\dist\step15-remediation-f90cbacc\lakehouse_framework-0.1.0-py3-none-any.whl
+```
+
+Size: **24,198 bytes**. SHA-256:
+
+```text
+d0fd0cc8b8c2794f60f82198604e0be0bf93610ba79564409521fc6816704c87
+```
+
+The ignored `artifact_manifest.json` beside the wheel records the complete intended
+module inventory, source hashes, baseline and local verification results. The verifier
+uses the independent source project selected with `--expected-source`; this companion
+manifest is an audit record, not an additional verifier input format.
+
+Git HEAD remains `9d1d1b8`; seven tracked files were modified and one regression test
+file was added. Nothing was staged, committed, pushed or merged. A final approved
+wheel must be built from committed source after focused independent review. Step 1.5
+and Phase 1 remain open, and Step 1.6 has not started.
