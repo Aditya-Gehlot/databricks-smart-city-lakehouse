@@ -180,6 +180,30 @@ def test_generated_notebooks_compile_and_preserve_git_changes(settings):
     assert "origin.read_bytes() == source" in acceptance
 
 
+@pytest.mark.parametrize("kind", ["bronze", "incremental"])
+def test_milestone_deployment_uses_independent_notebook(deployment, kind):
+    deployment.cfg["verification_kind"] = kind
+    deployment.state["artifacts"] = {
+        "wheel.whl": {
+            "remote_verified": True,
+            "remote": deployment.remote_root + "/wheel.whl",
+            "sha256": digest(b"fixture"),
+        }
+    }
+
+    def source(path):
+        if path.endswith("framework_import_test.py"):
+            return b'IMPORT_MODE = "development"\n'
+        if path.endswith(kind + "_acceptance.py"):
+            return b'# Databricks notebook source\nimport json\npayload=json.loads("__DEPLOYMENT_JSON__")\n'
+        return b"# Databricks notebook source\n"
+
+    deployment.blob = source
+    deployment.notebooks()
+    assert set(deployment.state["notebooks"]) == {kind + "_integration"}
+    assert deployment.client.workspace.import_.call_args.kwargs["overwrite"] is False
+
+
 def test_secret_diagnostics_scrubbed():
     assert (
         scrub("Bearer private-value access_token=private-token")

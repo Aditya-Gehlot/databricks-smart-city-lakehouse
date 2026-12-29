@@ -548,18 +548,21 @@ class Deployment:
                 self.cfg, self.blob("notebooks/demos/git_connection_test.py").decode()
             ),
         }
-        if self.cfg.get("verification_kind") == "bronze":
+        if self.cfg.get("verification_kind") in {"bronze", "incremental"}:
             payload = {
                 "settings": self.cfg,
                 "artifacts": self.state["artifacts"],
                 "deployment_id": self.state["deployment_id"],
             }
-            content = self.blob("notebooks/demos/bronze_acceptance.py").decode()
+            kind = self.cfg["verification_kind"]
+            content = self.blob(f"notebooks/demos/{kind}_acceptance.py").decode()
             marker = '"__DEPLOYMENT_JSON__"'
             if content.count(marker) != 1:
                 raise ValueError("Expected one deployment payload marker")
             contents = {
-                "bronze_integration": content.replace(marker, repr(json.dumps(payload)))
+                kind + "_integration": content.replace(
+                    marker, repr(json.dumps(payload))
+                )
             }
         self.client.workspace.mkdirs(self.workspace_root)
         result = {}
@@ -836,7 +839,7 @@ class Deployment:
         if diagnostic.get("head_before") == self.cfg["approved_commit"]:
             git_check = diagnostic
         git_status = git_check.get("synchronization", "not_verified")
-        if self.cfg.get("verification_kind") == "bronze":
+        if self.cfg.get("verification_kind") in {"bronze", "incremental"}:
             git_status = "not_requested_independent_deployment"
         self.state["deployment_verification"] = {
             "status": "passed"

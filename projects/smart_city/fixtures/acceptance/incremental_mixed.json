@@ -1,0 +1,4 @@
+{"request_id":1,"borough":"SYNTHETIC","complaint_type":"Valid"}
+{malformed-synthetic
+{"request_id":2,"borough":"SYNTHETIC","complaint_type":"Valid"}
+{"request_id":null,"borough":"SYNTHETIC","complaint_type":"Missing identifier"}
