@@ -1,0 +1,208 @@
+# Databricks development deployment
+
+This component deploys immutable artifacts from an explicitly approved Git commit
+and executes independent verification notebooks in Databricks Serverless Jobs.
+It uses the existing `smartcity-dev` CLI OAuth profile through the official Python
+SDK. Credentials stay with unified authentication and the CLI OS keyring.
+
+The executed Step 1.5 results are recorded in
+[the acceptance record](../docs/step15_automated_verification.md) and
+[the machine-readable receipt](evidence/step15-2026-12-29.json).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Approved Git commit] --> B[Extract committed source]
+    B --> C[Isolated unit tests]
+    C --> D[Fresh wheel build]
+    D --> E[Installed wheel and source verification]
+    E --> F[Immutable Unity Catalog Volume artifacts]
+    F --> G[Independent workspace notebooks]
+    G --> H[Unscheduled Serverless Job]
+    H --> I[Runtime assertions and task results]
+    I --> J[Local JSON evidence and remote checksum recheck]
+```
+
+`deploy.py` owns connection checks, source extraction, builds, uploads, workspace
+imports, job definitions, execution and evidence retrieval. `notebooks.py`
+generates the independent runtime checks. Settings live in
+[`smartcity-dev.json`](smartcity-dev.json), and deployment dependencies stay in
+[`requirements.txt`](requirements.txt), outside the framework's runtime package.
+
+Targets are restricted to the supplied workspace and
+`smartcity_dev.config.framework_artifacts`. Configurations are parsed as templates;
+this workflow never ingests from their example source addresses, resolves secret
+references or writes to their example target tables. `prod.json` is uploaded and
+parsed only to test its disabled flag; no production environment is accessed.
+
+## Run from the repository root
+
+Use Python 3.11 or newer and the installed Databricks CLI. For this Windows checkout:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r deployment/requirements.txt
+databricks version
+databricks auth describe --profile smartcity-dev
+.\.venv\Scripts\python.exe -m deployment.deploy probe
+.\.venv\Scripts\python.exe -m deployment.deploy prepare
+.\.venv\Scripts\python.exe -m deployment.deploy deploy
+.\.venv\Scripts\python.exe -m deployment.deploy wait
+```
+
+`deploy` checks the connection, validates the selected approved artifact, uploads
+missing files, deploys notebooks, creates an unscheduled job and starts it. `wait`
+polls, retrieves actual task outputs and verifies completion and remote bytes.
+It reports Git synchronization separately from framework runtime acceptance.
+The existing `step15.json` state retains the completed run; repeating `deploy`
+does not start another run. Changed generated notebook content requires fresh
+state because historical notebooks cannot be overwritten.
+
+Use individual commands when diagnosing a deployment:
+
+| Command | Purpose |
+| --- | --- |
+| `probe` | Authenticate; inspect catalogs, development schemas/volumes, Jobs and Git folder metadata |
+| `build` | Extract a committed repository; install its dev package into an isolated venv; run its unit suite; build a new wheel; execute its existing source-aware `verify_wheel.py` |
+| `prepare` | Match the selected wheel's complete Python inventory and bytes to raw Git blobs; stage committed configuration files |
+| `upload` | Upload the wheel, manifest and configurations; read each remote file back and compare SHA-256 |
+| `notebooks` | Deploy independent configuration, strict-wheel foundation/Spark, JSON/YAML acceptance and Git verification notebooks |
+| `create-job` | Create one uniquely named, unscheduled Serverless job with explicit dependencies |
+| `run` | Start the job once with an idempotency token |
+| `collect` | Retrieve the current run state and individual task notebook results/errors |
+| `wait` | Poll the submitted run and finish with deployment verification |
+| `verify` | Recheck remote artifacts and require successful, complete, non-truncated notebook results |
+| `git-status` | Submit a separate read-only Git/Spark diagnostic, or retrieve its existing result when repeated |
+
+All commands accept `--settings PATH` and `--state PATH`. State defaults to
+`.databricks/deployments/step15.json`, which Git ignores. OS file locks prevent
+two commands from overwriting the same state concurrently. The state file is
+the resume handle: preserve it with the deployment's evidence. To repeat a
+completed run, use a fresh state path, which creates independent objects.
+
+## Future milestones
+
+1. Finish local implementation and review it into an approved commit. The builder
+   intentionally excludes uncommitted changes.
+2. Copy the settings file; change the approved commit, package version and
+   milestone's configuration inventory. Keep the development target restrictions.
+3. Run `build --settings NEW.json --state .databricks/deployments/NEW-build.json`.
+   The command prints a fresh artifact directory and creates its manifest. It
+   runs the approved source's tests in an isolated environment, preserving the
+   local development installation. Windows temporary files use `.databricks/tmp`.
+4. Put that printed directory, relative to this repository, in
+   `artifact_directory`. Select a new unique `volume_subdirectory`; never replace
+   an older same-version wheel. Freeze those settings before creating deployment
+   state. Build and deployment use separate state files.
+5. Run `deploy --settings NEW.json --state .databricks/deployments/NEW.json`, then
+   `wait` with the same arguments. Save the successful task outputs and checksums.
+
+The current notebook generator exercises the Step 1.5 contract. Future milestones
+must extend its acceptance assertions for new components and update expected
+release versions in their committed demo notebooks. The configured source-aware
+verifier and test suite come from each selected commit. The framework package
+does not acquire a Databricks SDK dependency.
+
+## Preservation and runtime behavior
+
+- Each upload uses `overwrite=False`. An existing identical file is reused; a
+  differing historical file fails deployment and requires a new directory.
+- Configurations preserve `base.json`, `datasets/` and `environments/` under the
+  artifact's `configs/` directory. All six are exact committed bytes.
+- The independent foundation copy changes only its import-mode assignment and
+  appends assertions/result collection. The original Git folder stays separate.
+- Each job uses one task at a time, zero configured retries, disabled automatic
+  optimization retries, explicit environment version `2`, the immutable Volume
+  wheel path and `PyYAML==6.0.5`. It supplies no cluster or schedule configuration.
+- The runtime checks installed distribution/version, all module origins and
+  installed bytes against the approved archive/manifest. A historical wheel with
+  the same version cannot silently pass. A new artifact path also changes the
+  Serverless dependency set, avoiding stale same-version dependency reuse.
+- Git synchronization checks status, branch and normalized origin first. It
+  fetches and fast-forwards only a clean expected folder when `origin/develop`
+  matches the approved commit. Dirty folders, unexpected branches/origins, remote
+  head mismatches and unavailable runtime Git access are reported and preserved.
+  It never resets, cleans, stashes, checks out branches, commits or pushes.
+- Jobs output retrieval uses task run IDs rather than the multi-task parent run
+  ID. Failure or incomplete/truncated evidence cannot be reported as acceptance.
+- A client-side wait timeout leaves the remote run intact; use `collect` or
+  `wait` again. Job/task timeouts remain configured server-side.
+
+## Declarative Automation Bundles
+
+[`bundle/databricks.yml`](bundle/databricks.yml) is a development-only resource
+template with the same serial notebook tasks and Serverless dependencies. It was
+validated with CLI v1.33.0 against this workspace; it was not deployed. Validate it
+from `deployment/bundle` with an existing independent notebook directory:
+
+```powershell
+databricks bundle validate --profile smartcity-dev --target dev --var notebook_root=/Shared/smartcity_dev_verification/20261229T063744Z-dd0daf44
+```
+
+Use bundles to manage stable future job and pipeline definitions once the
+acceptance contracts settle. Keep committed-source provenance checks, immutable
+artifact manifests and runtime evidence in this Python component. Avoid managing
+the same job through both bundle state and `create-job`. This template references
+already deployed notebooks; it does not yet manage a pipeline or package build.
+Its proposed state root is in the current user's workspace folder. No permission
+changes or schedules are part of validation or this template.
+
+Databricks Free Edition is serverless-only, subject to fair-use quotas and limited
+to five concurrent job tasks per account. This workflow uses serial tasks to stay
+below that concurrency limit; quota exhaustion can still prevent execution.
+See the official [Free Edition limitations](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations),
+[Serverless environments](https://docs.databricks.com/aws/en/compute/serverless/dependencies)
+and [bundle documentation](https://docs.databricks.com/aws/en/dev-tools/bundles/).
+
+## Troubleshooting
+
+| Symptom | Action |
+| --- | --- |
+| OAuth/profile fails | Reauthenticate locally with `databricks auth login --host https://dbc-55a80da0-202b.cloud.databricks.com --profile smartcity-dev`; do not copy tokens into settings or notebooks |
+| Volume/Jobs/workspace access denied | Retain the error and ask the workspace owner to review access; the automation does not change permissions |
+| Historical artifact collision | Compare the manifest/checksum and select a new unique artifact directory; do not overwrite |
+| Wrong version/import origin/module count | Inspect the job's environment dependency path and artifact manifest; use an independent run with the correct immutable wheel |
+| YAML dependency missing | Confirm the explicit PyYAML dependency and environment version; inspect the actual failed task output |
+| Run pending or quota unavailable | Use `collect`; respect Free Edition quotas and retry after availability returns using new deployment state if the earlier run terminated |
+| Git synchronization pending | Review and preserve workspace notebook edits before pulling develop; approved artifacts can still be verified independently |
+| State lock busy | Wait for the other command to finish, or use a different deployment state for independent work |
+
+Run the automation's offline contract checks with
+`python -m pytest deployment/tests -q`. They cover target restrictions, historical
+artifact collisions, read-back corruption, serial unscheduled jobs, incomplete
+runtime evidence, Git change preservation and credential-free origin diagnostics.
+
+## Integrated Bronze milestone
+
+[`bronze-dev.json`](bronze-dev.json) adds `source_mode=snapshot` for authorized
+uncommitted development and `verification_kind=bronze` for the integrated notebook.
+The original committed-source mode and historical Step 1.5 settings remain valid.
+See [the milestone contracts and workflow](../docs/bronze_milestone.md).
+
+`snapshot` captures only selected repository source/input roots, skipping ignored
+files, records every captured checksum and refuses to replace an existing snapshot.
+It checks that working files did not change during capture. Subsequent build,
+configuration and notebook reads validate those snapshot bytes. The build manifest
+distinguishes `base_commit` from an approved release and anchors the snapshot
+manifest by SHA-256. It does not claim uncommitted work is an approved commit.
+
+`additional_files` declares fixture uploads and their destination-relative paths.
+They follow the same non-overwrite and remote read-back checks as the wheel and
+configurations. `verification_kind=bronze` deploys one independent end-to-end
+notebook; it does not repeat the historical Step 1.5 job or access the dirty Git
+folder. New state creates unique acceptance table names. The notebook verifies
+CSV/JSON/Parquet ingestion, Delta controls and profiling, genuine and synthetic
+data separately, repeat append, create-only writes and controlled failures.
+
+For this already captured milestone, resume with:
+
+```powershell
+.\.venv\Scripts\python.exe -m deployment.deploy collect --settings .databricks/precommit-originals/deployment/bronze-dev.json --state .databricks/deployments/bronze-v3.json
+.\.venv\Scripts\python.exe -m deployment.deploy verify --settings .databricks/precommit-originals/deployment/bronze-dev.json --state .databricks/deployments/bronze-v3.json
+```
+
+For new source contents, use a new development version and new snapshot/artifact
+directories. After review and approval, use normal committed-source mode for a
+release build. No git staging, commit, push, reset or merge is part of snapshots.
+
+Published evidence redacts workspace user paths; original receipts remain in the ignored local archive. The `{workspace_user}` Git folder setting is resolved with Spark current_user at runtime. Existing interactive Git notebook edits are exported under `.databricks/workspace-preserved` and remain untouched.

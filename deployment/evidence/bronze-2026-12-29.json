@@ -1,0 +1,1952 @@
+{
+  "connection": {
+    "host": "https://dbc-55a80da0-202b.cloud.databricks.com",
+    "authenticated": true,
+    "catalogs": [
+      "metastore",
+      "samples",
+      "smartcity_dev",
+      "system",
+      "workspace"
+    ],
+    "schemas": [
+      "audit",
+      "bronze",
+      "checkpoints",
+      "config",
+      "default",
+      "gold",
+      "information_schema",
+      "landing",
+      "quarantine",
+      "silver"
+    ],
+    "volumes": [
+      "smartcity_dev.config.framework_artifacts"
+    ],
+    "volume_read": true,
+    "volume_entries": [
+      "/Volumes/smartcity_dev/config/framework_artifacts/wheels/"
+    ],
+    "jobs_list": true,
+    "existing_job_count": 4,
+    "repos_api": [],
+    "git_cli_folders": [
+      "/Users/[workspace-user]/databricks-smart-city-lakehouse"
+    ],
+    "workspace_list": true
+  },
+  "source_verification": {
+    "source_mode": "snapshot",
+    "snapshot_sha256": "d6c66194e8c88ca057c51859233eee880bc184f1cfb0414104f76cf06984e726",
+    "commit": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+    "version": "0.2.0.dev3",
+    "modules": 34,
+    "wheel_sha256": "a2962d6d7c807794f372454608b10d20c388ef44500a4ac405d6173fc9b8511f",
+    "status": "passed"
+  },
+  "job_id": 359278087193803,
+  "run_id": 883459259314977,
+  "runtime": {
+    "run_id": 883459259314977,
+    "url": "https://dbc-55a80da0-202b.cloud.databricks.com/?o=7474654410532212#job/359278087193803/run/883459259314977",
+    "state": {
+      "life_cycle_state": "TERMINATED",
+      "result_state": "SUCCESS",
+      "state_message": "",
+      "user_cancelled_or_timedout": false
+    },
+    "tasks": [
+      {
+        "task": "bronze_integration",
+        "run_id": 263471468663229,
+        "state": {
+          "life_cycle_state": "TERMINATED",
+          "result_state": "SUCCESS",
+          "state_message": "",
+          "user_cancelled_or_timedout": false
+        },
+        "result": {
+          "status": "passed",
+          "check": "bronze_integration",
+          "data_classification": "mixed: labeled synthetic fixtures and genuine NYC Open Data sample",
+          "public_data_provenance": {
+            "classification": "genuine_public_data",
+            "source_url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24limit=4&%24select=unique_key%2Cagency%2Ccomplaint_type%2Cborough&%24order=unique_key+DESC",
+            "retrieved_utc": "2026-12-29T07:12:48.066263+00:00",
+            "records": 4,
+            "fields": [
+              "unique_key",
+              "agency",
+              "complaint_type",
+              "borough"
+            ],
+            "transformations": "API JSON array converted losslessly to JSON Lines; no values invented",
+            "publisher": "NYC Open Data",
+            "dataset": "311 Service Requests 2020 to Present"
+          },
+          "version": "0.2.0.dev3",
+          "python": "3.11.10",
+          "spark": "4.2.0",
+          "module_count": 34,
+          "module_origin": "/local_disk0/.ephemeral_nfs/envs/pythonEnv-8c1e8e46-6a75-4ef3-84ac-a6170b07cf97/lib/python3.11/site-packages/lakehouse_framework/__init__.py",
+          "wheel_sha256": "a2962d6d7c807794f372454608b10d20c388ef44500a4ac405d6173fc9b8511f",
+          "remote_files_verified": 14,
+          "tables": {
+            "audit": "smartcity_dev.config.acceptance_batch_20261229t073001z_742b4983_audit",
+            "registry": "smartcity_dev.config.acceptance_batch_20261229t073001z_742b4983_registry",
+            "profiles": "smartcity_dev.config.acceptance_batch_20261229t073001z_742b4983_profiles",
+            "nyc_taxi_csv": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_taxi_csv",
+            "nyc_311_json": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_311_json",
+            "nyc_taxi_parquet": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_taxi_parquet",
+            "nyc_311_public": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_311_public",
+            "taxi_create_only": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_taxi_create_only"
+          },
+          "runs": [
+            {
+              "iteration": 1,
+              "run_id": "399194c8-9ffb-44e7-8d78-3db3d3f9961d",
+              "batch_id": "d3afd329-cca9-4d8c-88ef-116b888d9c80",
+              "destination_rows": 4,
+              "dataset_name": "nyc_taxi_csv",
+              "destination": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_taxi_csv",
+              "inventory": {
+                "root": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_taxi_synthetic.csv",
+                "file_count": 1,
+                "total_size_bytes": 100,
+                "files": [
+                  {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_taxi_synthetic.csv",
+                    "relative_path": "nyc_taxi_synthetic.csv",
+                    "format": "csv",
+                    "size_bytes": 100,
+                    "modified_at": "2026-12-29T07:30:47.000000Z"
+                  }
+                ]
+              },
+              "schema": {
+                "mode": "inferred",
+                "columns": [
+                  {
+                    "name": "trip_id",
+                    "data_type": "int",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "passenger_count",
+                    "data_type": "int",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "trip_distance",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "fare_amount",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  }
+                ],
+                "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"trip_id\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"passenger_count\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"trip_distance\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"fare_amount\",\"nullable\":true,\"type\":\"double\"}],\"type\":\"struct\"}"
+              },
+              "profile": {
+                "record_count": 4,
+                "column_count": 4,
+                "columns": [
+                  {
+                    "name": "trip_id",
+                    "data_type": "int",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 1,
+                    "maximum": 3,
+                    "mean": 2.0,
+                    "standard_deviation": 0.816496580927726,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "passenger_count",
+                    "data_type": "int",
+                    "null_count": 1,
+                    "null_percentage": 25.0,
+                    "distinct_count": 2,
+                    "minimum": 1,
+                    "maximum": 2,
+                    "mean": 1.6666666666666667,
+                    "standard_deviation": 0.5773502691896258,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "trip_distance",
+                    "data_type": "double",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 1.0,
+                    "maximum": 5.0,
+                    "mean": 3.375,
+                    "standard_deviation": 1.973786547054502,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "fare_amount",
+                    "data_type": "double",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 8.0,
+                    "maximum": 21.5,
+                    "mean": 15.75,
+                    "standard_deviation": 6.837397165588672,
+                    "non_finite_count": 0
+                  }
+                ],
+                "distinct_mode": "exact",
+                "duplicate_records": 1,
+                "profiled_at": "2026-12-29T07:31:40.636630Z"
+              },
+              "audit": {
+                "event_id": "574b899e-85c2-4779-b542-89574f18c236",
+                "run_id": "399194c8-9ffb-44e7-8d78-3db3d3f9961d",
+                "batch_id": "d3afd329-cca9-4d8c-88ef-116b888d9c80",
+                "dataset_name": "nyc_taxi_csv",
+                "component": "batch_file_ingestion",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T07:31:37.009146Z",
+                "completed_at": "2026-12-29T07:31:44.828868Z",
+                "duration_seconds": 7.8197218999999905,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{\"data_classification\": \"synthetic\", \"iteration\": 1, \"api_token\": \"[REDACTED]\"}"
+              },
+              "written_records": 4,
+              "repeat_behavior": "append_replays_selected_files_without_deduplication"
+            },
+            {
+              "iteration": 1,
+              "run_id": "2b480d6e-fabb-44b5-a096-6917798e811c",
+              "batch_id": "3980b48e-17bc-4ed8-84f3-d99bd7592279",
+              "destination_rows": 4,
+              "dataset_name": "nyc_311_json",
+              "destination": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_311_json",
+              "inventory": {
+                "root": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_311_synthetic.json",
+                "file_count": 1,
+                "total_size_bytes": 352,
+                "files": [
+                  {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_311_synthetic.json",
+                    "relative_path": "nyc_311_synthetic.json",
+                    "format": "json",
+                    "size_bytes": 352,
+                    "modified_at": "2026-12-29T07:30:50.000000Z"
+                  }
+                ]
+              },
+              "schema": {
+                "mode": "explicit",
+                "columns": [
+                  {
+                    "name": "request_id",
+                    "data_type": "bigint",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "borough",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "complaint_type",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "resolution_hours",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  }
+                ],
+                "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"request_id\",\"nullable\":true,\"type\":\"long\"},{\"metadata\":{},\"name\":\"borough\",\"nullable\":true,\"type\":\"string\"},{\"metadata\":{},\"name\":\"complaint_type\",\"nullable\":true,\"type\":\"string\"},{\"metadata\":{},\"name\":\"resolution_hours\",\"nullable\":true,\"type\":\"double\"}],\"type\":\"struct\"}"
+              },
+              "profile": {
+                "record_count": 4,
+                "column_count": 4,
+                "columns": [
+                  {
+                    "name": "request_id",
+                    "data_type": "bigint",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 1,
+                    "maximum": 3,
+                    "mean": 2.0,
+                    "standard_deviation": 0.816496580927726,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "borough",
+                    "data_type": "string",
+                    "null_count": 1,
+                    "null_percentage": 25.0,
+                    "distinct_count": 2,
+                    "minimum": "Brooklyn",
+                    "maximum": "Queens",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "complaint_type",
+                    "data_type": "string",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 2,
+                    "minimum": "Noise",
+                    "maximum": "Street Light",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "resolution_hours",
+                    "data_type": "double",
+                    "null_count": 2,
+                    "null_percentage": 50.0,
+                    "distinct_count": 2,
+                    "minimum": 2.0,
+                    "maximum": 6.0,
+                    "mean": 4.0,
+                    "standard_deviation": 2.8284271247461903,
+                    "non_finite_count": 0
+                  }
+                ],
+                "distinct_mode": "exact",
+                "duplicate_records": 1,
+                "profiled_at": "2026-12-29T07:31:51.000309Z"
+              },
+              "audit": {
+                "event_id": "53d35643-d368-4098-bba0-02f8cf3c79e0",
+                "run_id": "2b480d6e-fabb-44b5-a096-6917798e811c",
+                "batch_id": "3980b48e-17bc-4ed8-84f3-d99bd7592279",
+                "dataset_name": "nyc_311_json",
+                "component": "batch_file_ingestion",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T07:31:48.279974Z",
+                "completed_at": "2026-12-29T07:31:54.957630Z",
+                "duration_seconds": 6.677655418000029,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{\"data_classification\": \"synthetic\", \"iteration\": 1, \"api_token\": \"[REDACTED]\"}"
+              },
+              "written_records": 4,
+              "repeat_behavior": "append_replays_selected_files_without_deduplication"
+            },
+            {
+              "iteration": 1,
+              "run_id": "85cc8491-4b11-4d0f-afb5-696c95f2634a",
+              "batch_id": "e0b26cb9-28ae-44e5-b020-acd2e16540f5",
+              "destination_rows": 4,
+              "dataset_name": "nyc_taxi_parquet",
+              "destination": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_taxi_parquet",
+              "inventory": {
+                "root": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_taxi_synthetic.parquet",
+                "file_count": 1,
+                "total_size_bytes": 1485,
+                "files": [
+                  {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_taxi_synthetic.parquet",
+                    "relative_path": "nyc_taxi_synthetic.parquet",
+                    "format": "parquet",
+                    "size_bytes": 1485,
+                    "modified_at": "2026-12-29T07:30:53.000000Z"
+                  }
+                ]
+              },
+              "schema": {
+                "mode": "stored",
+                "columns": [
+                  {
+                    "name": "trip_id",
+                    "data_type": "bigint",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "passenger_count",
+                    "data_type": "bigint",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "trip_distance",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "fare_amount",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  }
+                ],
+                "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"trip_id\",\"nullable\":true,\"type\":\"long\"},{\"metadata\":{},\"name\":\"passenger_count\",\"nullable\":true,\"type\":\"long\"},{\"metadata\":{},\"name\":\"trip_distance\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"fare_amount\",\"nullable\":true,\"type\":\"double\"}],\"type\":\"struct\"}"
+              },
+              "profile": {
+                "record_count": 4,
+                "column_count": 4,
+                "columns": [
+                  {
+                    "name": "trip_id",
+                    "data_type": "bigint",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 1,
+                    "maximum": 3,
+                    "mean": 2.0,
+                    "standard_deviation": 0.816496580927726,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "passenger_count",
+                    "data_type": "bigint",
+                    "null_count": 1,
+                    "null_percentage": 25.0,
+                    "distinct_count": 2,
+                    "minimum": 1,
+                    "maximum": 2,
+                    "mean": 1.6666666666666667,
+                    "standard_deviation": 0.5773502691896258,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "trip_distance",
+                    "data_type": "double",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 1.0,
+                    "maximum": 5.0,
+                    "mean": 3.375,
+                    "standard_deviation": 1.973786547054502,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "fare_amount",
+                    "data_type": "double",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 8.0,
+                    "maximum": 21.5,
+                    "mean": 15.75,
+                    "standard_deviation": 6.837397165588672,
+                    "non_finite_count": 0
+                  }
+                ],
+                "distinct_mode": "exact",
+                "duplicate_records": 1,
+                "profiled_at": "2026-12-29T07:32:01.659608Z"
+              },
+              "audit": {
+                "event_id": "5df36ca5-5a3f-4af5-a3ae-52a3abb05464",
+                "run_id": "85cc8491-4b11-4d0f-afb5-696c95f2634a",
+                "batch_id": "e0b26cb9-28ae-44e5-b020-acd2e16540f5",
+                "dataset_name": "nyc_taxi_parquet",
+                "component": "batch_file_ingestion",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T07:31:58.504912Z",
+                "completed_at": "2026-12-29T07:32:05.668847Z",
+                "duration_seconds": 7.1639359799999625,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{\"data_classification\": \"synthetic\", \"iteration\": 1, \"api_token\": \"[REDACTED]\"}"
+              },
+              "written_records": 4,
+              "repeat_behavior": "append_replays_selected_files_without_deduplication"
+            },
+            {
+              "iteration": 1,
+              "run_id": "9b2a3092-611d-44ee-8d55-48c05de7c1ff",
+              "batch_id": "eae7bb89-f142-4ce8-a280-7fa84a7971df",
+              "destination_rows": 4,
+              "dataset_name": "nyc_311_public",
+              "destination": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_311_public",
+              "inventory": {
+                "root": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/public/nyc_311_public_sample.json",
+                "file_count": 1,
+                "total_size_bytes": 420,
+                "files": [
+                  {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/public/nyc_311_public_sample.json",
+                    "relative_path": "nyc_311_public_sample.json",
+                    "format": "json",
+                    "size_bytes": 420,
+                    "modified_at": "2026-12-29T07:30:59.000000Z"
+                  }
+                ]
+              },
+              "schema": {
+                "mode": "inferred",
+                "columns": [
+                  {
+                    "name": "agency",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "borough",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "complaint_type",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "unique_key",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  }
+                ],
+                "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"agency\",\"nullable\":true,\"type\":\"string\"},{\"metadata\":{},\"name\":\"borough\",\"nullable\":true,\"type\":\"string\"},{\"metadata\":{},\"name\":\"complaint_type\",\"nullable\":true,\"type\":\"string\"},{\"metadata\":{},\"name\":\"unique_key\",\"nullable\":true,\"type\":\"string\"}],\"type\":\"struct\"}"
+              },
+              "profile": {
+                "record_count": 4,
+                "column_count": 4,
+                "columns": [
+                  {
+                    "name": "agency",
+                    "data_type": "string",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": "DSNY",
+                    "maximum": "OOS",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "borough",
+                    "data_type": "string",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": "BROOKLYN",
+                    "maximum": "QUEENS",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "complaint_type",
+                    "data_type": "string",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": "Blocked Driveway",
+                    "maximum": "Obstruction",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "unique_key",
+                    "data_type": "string",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 4,
+                    "minimum": "71620044",
+                    "maximum": "71620047",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  }
+                ],
+                "distinct_mode": "exact",
+                "duplicate_records": 0,
+                "profiled_at": "2026-12-29T07:32:12.142929Z"
+              },
+              "audit": {
+                "event_id": "f1e89421-3dae-4759-8dd9-170e1c601ff6",
+                "run_id": "9b2a3092-611d-44ee-8d55-48c05de7c1ff",
+                "batch_id": "eae7bb89-f142-4ce8-a280-7fa84a7971df",
+                "dataset_name": "nyc_311_public",
+                "component": "batch_file_ingestion",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T07:32:09.134690Z",
+                "completed_at": "2026-12-29T07:32:16.431039Z",
+                "duration_seconds": 7.296349290000023,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{\"data_classification\": \"genuine_public_data\", \"iteration\": 1, \"api_token\": \"[REDACTED]\"}"
+              },
+              "written_records": 4,
+              "repeat_behavior": "append_replays_selected_files_without_deduplication"
+            },
+            {
+              "iteration": 2,
+              "run_id": "f8fb9015-2529-4d71-97d5-df1b2eece43d",
+              "batch_id": "7da123e9-d681-45ad-8589-051278c5fdc2",
+              "destination_rows": 8,
+              "dataset_name": "nyc_taxi_csv",
+              "destination": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_taxi_csv",
+              "inventory": {
+                "root": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_taxi_synthetic.csv",
+                "file_count": 1,
+                "total_size_bytes": 100,
+                "files": [
+                  {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_taxi_synthetic.csv",
+                    "relative_path": "nyc_taxi_synthetic.csv",
+                    "format": "csv",
+                    "size_bytes": 100,
+                    "modified_at": "2026-12-29T07:30:47.000000Z"
+                  }
+                ]
+              },
+              "schema": {
+                "mode": "inferred",
+                "columns": [
+                  {
+                    "name": "trip_id",
+                    "data_type": "int",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "passenger_count",
+                    "data_type": "int",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "trip_distance",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "fare_amount",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  }
+                ],
+                "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"trip_id\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"passenger_count\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"trip_distance\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"fare_amount\",\"nullable\":true,\"type\":\"double\"}],\"type\":\"struct\"}"
+              },
+              "profile": {
+                "record_count": 4,
+                "column_count": 4,
+                "columns": [
+                  {
+                    "name": "trip_id",
+                    "data_type": "int",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 1,
+                    "maximum": 3,
+                    "mean": 2.0,
+                    "standard_deviation": 0.816496580927726,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "passenger_count",
+                    "data_type": "int",
+                    "null_count": 1,
+                    "null_percentage": 25.0,
+                    "distinct_count": 2,
+                    "minimum": 1,
+                    "maximum": 2,
+                    "mean": 1.6666666666666667,
+                    "standard_deviation": 0.5773502691896258,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "trip_distance",
+                    "data_type": "double",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 1.0,
+                    "maximum": 5.0,
+                    "mean": 3.375,
+                    "standard_deviation": 1.973786547054502,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "fare_amount",
+                    "data_type": "double",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 8.0,
+                    "maximum": 21.5,
+                    "mean": 15.75,
+                    "standard_deviation": 6.837397165588672,
+                    "non_finite_count": 0
+                  }
+                ],
+                "distinct_mode": "exact",
+                "duplicate_records": 1,
+                "profiled_at": "2026-12-29T07:32:24.050892Z"
+              },
+              "audit": {
+                "event_id": "60351fd4-3e16-488b-945f-aae052b6f697",
+                "run_id": "f8fb9015-2529-4d71-97d5-df1b2eece43d",
+                "batch_id": "7da123e9-d681-45ad-8589-051278c5fdc2",
+                "dataset_name": "nyc_taxi_csv",
+                "component": "batch_file_ingestion",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T07:32:20.820818Z",
+                "completed_at": "2026-12-29T07:32:27.653912Z",
+                "duration_seconds": 6.8330944240000235,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{\"data_classification\": \"synthetic\", \"iteration\": 2, \"api_token\": \"[REDACTED]\"}"
+              },
+              "written_records": 4,
+              "repeat_behavior": "append_replays_selected_files_without_deduplication"
+            },
+            {
+              "iteration": 2,
+              "run_id": "f1d718ab-b911-4b14-b43a-52040fd9792c",
+              "batch_id": "d1aad1e7-45a8-499a-83f5-17dabaa178b4",
+              "destination_rows": 8,
+              "dataset_name": "nyc_311_json",
+              "destination": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_311_json",
+              "inventory": {
+                "root": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_311_synthetic.json",
+                "file_count": 1,
+                "total_size_bytes": 352,
+                "files": [
+                  {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_311_synthetic.json",
+                    "relative_path": "nyc_311_synthetic.json",
+                    "format": "json",
+                    "size_bytes": 352,
+                    "modified_at": "2026-12-29T07:30:50.000000Z"
+                  }
+                ]
+              },
+              "schema": {
+                "mode": "explicit",
+                "columns": [
+                  {
+                    "name": "request_id",
+                    "data_type": "bigint",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "borough",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "complaint_type",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "resolution_hours",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  }
+                ],
+                "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"request_id\",\"nullable\":true,\"type\":\"long\"},{\"metadata\":{},\"name\":\"borough\",\"nullable\":true,\"type\":\"string\"},{\"metadata\":{},\"name\":\"complaint_type\",\"nullable\":true,\"type\":\"string\"},{\"metadata\":{},\"name\":\"resolution_hours\",\"nullable\":true,\"type\":\"double\"}],\"type\":\"struct\"}"
+              },
+              "profile": {
+                "record_count": 4,
+                "column_count": 4,
+                "columns": [
+                  {
+                    "name": "request_id",
+                    "data_type": "bigint",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 1,
+                    "maximum": 3,
+                    "mean": 2.0,
+                    "standard_deviation": 0.816496580927726,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "borough",
+                    "data_type": "string",
+                    "null_count": 1,
+                    "null_percentage": 25.0,
+                    "distinct_count": 2,
+                    "minimum": "Brooklyn",
+                    "maximum": "Queens",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "complaint_type",
+                    "data_type": "string",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 2,
+                    "minimum": "Noise",
+                    "maximum": "Street Light",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "resolution_hours",
+                    "data_type": "double",
+                    "null_count": 2,
+                    "null_percentage": 50.0,
+                    "distinct_count": 2,
+                    "minimum": 2.0,
+                    "maximum": 6.0,
+                    "mean": 4.0,
+                    "standard_deviation": 2.8284271247461903,
+                    "non_finite_count": 0
+                  }
+                ],
+                "distinct_mode": "exact",
+                "duplicate_records": 1,
+                "profiled_at": "2026-12-29T07:32:33.908095Z"
+              },
+              "audit": {
+                "event_id": "688cf295-9ecc-4af1-a65c-c45a1096a5b0",
+                "run_id": "f1d718ab-b911-4b14-b43a-52040fd9792c",
+                "batch_id": "d1aad1e7-45a8-499a-83f5-17dabaa178b4",
+                "dataset_name": "nyc_311_json",
+                "component": "batch_file_ingestion",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T07:32:31.124683Z",
+                "completed_at": "2026-12-29T07:32:37.129896Z",
+                "duration_seconds": 6.0052126439999824,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{\"data_classification\": \"synthetic\", \"iteration\": 2, \"api_token\": \"[REDACTED]\"}"
+              },
+              "written_records": 4,
+              "repeat_behavior": "append_replays_selected_files_without_deduplication"
+            },
+            {
+              "iteration": 2,
+              "run_id": "b6df68a8-2235-4eb7-b44d-e2f05f29c353",
+              "batch_id": "6108fad2-2cb2-4d7a-bb73-f4e75632fee4",
+              "destination_rows": 8,
+              "dataset_name": "nyc_taxi_parquet",
+              "destination": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_taxi_parquet",
+              "inventory": {
+                "root": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_taxi_synthetic.parquet",
+                "file_count": 1,
+                "total_size_bytes": 1485,
+                "files": [
+                  {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_taxi_synthetic.parquet",
+                    "relative_path": "nyc_taxi_synthetic.parquet",
+                    "format": "parquet",
+                    "size_bytes": 1485,
+                    "modified_at": "2026-12-29T07:30:53.000000Z"
+                  }
+                ]
+              },
+              "schema": {
+                "mode": "stored",
+                "columns": [
+                  {
+                    "name": "trip_id",
+                    "data_type": "bigint",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "passenger_count",
+                    "data_type": "bigint",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "trip_distance",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "fare_amount",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  }
+                ],
+                "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"trip_id\",\"nullable\":true,\"type\":\"long\"},{\"metadata\":{},\"name\":\"passenger_count\",\"nullable\":true,\"type\":\"long\"},{\"metadata\":{},\"name\":\"trip_distance\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"fare_amount\",\"nullable\":true,\"type\":\"double\"}],\"type\":\"struct\"}"
+              },
+              "profile": {
+                "record_count": 4,
+                "column_count": 4,
+                "columns": [
+                  {
+                    "name": "trip_id",
+                    "data_type": "bigint",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 1,
+                    "maximum": 3,
+                    "mean": 2.0,
+                    "standard_deviation": 0.816496580927726,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "passenger_count",
+                    "data_type": "bigint",
+                    "null_count": 1,
+                    "null_percentage": 25.0,
+                    "distinct_count": 2,
+                    "minimum": 1,
+                    "maximum": 2,
+                    "mean": 1.6666666666666667,
+                    "standard_deviation": 0.5773502691896258,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "trip_distance",
+                    "data_type": "double",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 1.0,
+                    "maximum": 5.0,
+                    "mean": 3.375,
+                    "standard_deviation": 1.973786547054502,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "fare_amount",
+                    "data_type": "double",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": 8.0,
+                    "maximum": 21.5,
+                    "mean": 15.75,
+                    "standard_deviation": 6.837397165588672,
+                    "non_finite_count": 0
+                  }
+                ],
+                "distinct_mode": "exact",
+                "duplicate_records": 1,
+                "profiled_at": "2026-12-29T07:32:43.322905Z"
+              },
+              "audit": {
+                "event_id": "7d06f00a-ddd3-4a82-8fb7-0aa22686a7fb",
+                "run_id": "b6df68a8-2235-4eb7-b44d-e2f05f29c353",
+                "batch_id": "6108fad2-2cb2-4d7a-bb73-f4e75632fee4",
+                "dataset_name": "nyc_taxi_parquet",
+                "component": "batch_file_ingestion",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T07:32:40.504060Z",
+                "completed_at": "2026-12-29T07:32:46.521676Z",
+                "duration_seconds": 6.017615878999948,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{\"data_classification\": \"synthetic\", \"iteration\": 2, \"api_token\": \"[REDACTED]\"}"
+              },
+              "written_records": 4,
+              "repeat_behavior": "append_replays_selected_files_without_deduplication"
+            },
+            {
+              "iteration": 2,
+              "run_id": "2f66cef8-c320-480c-b4ec-2f9c043ca5b7",
+              "batch_id": "21da7c9f-e51b-4a58-918c-b45c2f286dde",
+              "destination_rows": 8,
+              "dataset_name": "nyc_311_public",
+              "destination": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_311_public",
+              "inventory": {
+                "root": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/public/nyc_311_public_sample.json",
+                "file_count": 1,
+                "total_size_bytes": 420,
+                "files": [
+                  {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/public/nyc_311_public_sample.json",
+                    "relative_path": "nyc_311_public_sample.json",
+                    "format": "json",
+                    "size_bytes": 420,
+                    "modified_at": "2026-12-29T07:30:59.000000Z"
+                  }
+                ]
+              },
+              "schema": {
+                "mode": "inferred",
+                "columns": [
+                  {
+                    "name": "agency",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "borough",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "complaint_type",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "unique_key",
+                    "data_type": "string",
+                    "nullable": true,
+                    "metadata": {}
+                  }
+                ],
+                "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"agency\",\"nullable\":true,\"type\":\"string\"},{\"metadata\":{},\"name\":\"borough\",\"nullable\":true,\"type\":\"string\"},{\"metadata\":{},\"name\":\"complaint_type\",\"nullable\":true,\"type\":\"string\"},{\"metadata\":{},\"name\":\"unique_key\",\"nullable\":true,\"type\":\"string\"}],\"type\":\"struct\"}"
+              },
+              "profile": {
+                "record_count": 4,
+                "column_count": 4,
+                "columns": [
+                  {
+                    "name": "agency",
+                    "data_type": "string",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": "DSNY",
+                    "maximum": "OOS",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "borough",
+                    "data_type": "string",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": "BROOKLYN",
+                    "maximum": "QUEENS",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "complaint_type",
+                    "data_type": "string",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 3,
+                    "minimum": "Blocked Driveway",
+                    "maximum": "Obstruction",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  },
+                  {
+                    "name": "unique_key",
+                    "data_type": "string",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "distinct_count": 4,
+                    "minimum": "71620044",
+                    "maximum": "71620047",
+                    "mean": null,
+                    "standard_deviation": null,
+                    "non_finite_count": 0
+                  }
+                ],
+                "distinct_mode": "exact",
+                "duplicate_records": 0,
+                "profiled_at": "2026-12-29T07:32:52.749314Z"
+              },
+              "audit": {
+                "event_id": "910a52a1-9a63-46d0-94c8-b31f6701a00f",
+                "run_id": "2f66cef8-c320-480c-b4ec-2f9c043ca5b7",
+                "batch_id": "21da7c9f-e51b-4a58-918c-b45c2f286dde",
+                "dataset_name": "nyc_311_public",
+                "component": "batch_file_ingestion",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T07:32:49.989596Z",
+                "completed_at": "2026-12-29T07:32:56.304688Z",
+                "duration_seconds": 6.3150934660000075,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{\"data_classification\": \"genuine_public_data\", \"iteration\": 2, \"api_token\": \"[REDACTED]\"}"
+              },
+              "written_records": 4,
+              "repeat_behavior": "append_replays_selected_files_without_deduplication"
+            }
+          ],
+          "failure_cases": [
+            {
+              "run_id": "da7cb0ea-9570-4620-9751-8e3078d48ac4",
+              "failure_type": "ConfigurationError"
+            },
+            {
+              "run_id": "2ecc25b3-d581-4046-8c02-1affdcafa3b2",
+              "failure_type": "ConfigurationError"
+            },
+            {
+              "run_id": "7b91d0c0-f7ff-46ff-aa04-43a54f36675a",
+              "failure_type": "DataQualityError"
+            }
+          ],
+          "source_rows_per_dataset_per_run": 4,
+          "destination_counts": {
+            "audit": 24,
+            "registry": 4,
+            "profiles": 10,
+            "nyc_taxi_csv": 8,
+            "nyc_311_json": 8,
+            "nyc_taxi_parquet": 8,
+            "nyc_311_public": 8,
+            "taxi_create_only": 4
+          },
+          "audit_status_counts": {
+            "success": 9,
+            "running": 12,
+            "failed": 3
+          },
+          "empty_profile": {
+            "record_count": 0,
+            "column_count": 2,
+            "columns": [
+              {
+                "name": "id",
+                "data_type": "bigint",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_count": 0,
+                "minimum": null,
+                "maximum": null,
+                "mean": null,
+                "standard_deviation": null,
+                "non_finite_count": 0
+              },
+              {
+                "name": "value",
+                "data_type": "double",
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "distinct_count": 0,
+                "minimum": null,
+                "maximum": null,
+                "mean": null,
+                "standard_deviation": null,
+                "non_finite_count": 0
+              }
+            ],
+            "distinct_mode": "exact",
+            "duplicate_records": 0,
+            "profiled_at": "2026-12-29T07:33:25.747619Z"
+          },
+          "null_only_profile": {
+            "record_count": 2,
+            "column_count": 1,
+            "columns": [
+              {
+                "name": "value",
+                "data_type": "double",
+                "null_count": 2,
+                "null_percentage": 100.0,
+                "distinct_count": 0,
+                "minimum": null,
+                "maximum": null,
+                "mean": null,
+                "standard_deviation": null,
+                "non_finite_count": 0
+              }
+            ],
+            "distinct_mode": "exact",
+            "duplicate_records": null,
+            "profiled_at": "2026-12-29T07:33:26.214433Z"
+          },
+          "repeat_behavior": "append replays selected files and retains duplicates: 4 then 8 rows",
+          "exactly_once": false
+        },
+        "truncated": false
+      }
+    ]
+  },
+  "deployment_verification": {
+    "status": "passed",
+    "framework_runtime_status": "passed",
+    "git_synchronization": "not_requested_independent_deployment",
+    "git_inspection": {},
+    "verified_utc": "2026-12-29T07:34:16.714064+00:00",
+    "remote_files": 14,
+    "tasks": [
+      "bronze_integration"
+    ]
+  },
+  "artifacts": {
+    "lakehouse_framework-0.2.0.dev3-py3-none-any.whl": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/lakehouse_framework-0.2.0.dev3-py3-none-any.whl",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\packages\\lakehouse_framework\\dist\\bronze-0.2.0.dev3-31a5688f\\lakehouse_framework-0.2.0.dev3-py3-none-any.whl",
+      "sha256": "a2962d6d7c807794f372454608b10d20c388ef44500a4ac405d6173fc9b8511f",
+      "remote_verified": true
+    },
+    "artifact_manifest.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/artifact_manifest.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\packages\\lakehouse_framework\\dist\\bronze-0.2.0.dev3-31a5688f\\artifact_manifest.json",
+      "sha256": "d80e8e7198f003946cafead24a6b5832544e8ec9a027610a513a63f5e331f960",
+      "remote_verified": true
+    },
+    "configs/base.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/configs/base.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\configs\\base.json",
+      "sha256": "364380424c0a1b98b08a9242f32108c3ca55ccdca727b16fdcefcbd11c7b9c6c",
+      "remote_verified": true
+    },
+    "configs/environments/dev.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/configs/environments/dev.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\configs\\environments\\dev.json",
+      "sha256": "b5b90fb839db0ef527c31c2ea3a80f1122b26ea900b3a52813488440a361b9ae",
+      "remote_verified": true
+    },
+    "configs/datasets/nyc_taxi_csv_bronze_synthetic.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/configs/datasets/nyc_taxi_csv_bronze_synthetic.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\configs\\datasets\\nyc_taxi_csv_bronze_synthetic.json",
+      "sha256": "5003e0efc2b39e6bb39236906584fb05b738165cdab3736296e61a9d0a656a49",
+      "remote_verified": true
+    },
+    "configs/datasets/nyc_311_json_bronze_synthetic.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/configs/datasets/nyc_311_json_bronze_synthetic.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\configs\\datasets\\nyc_311_json_bronze_synthetic.json",
+      "sha256": "f72852824c4f3c97ea5aa624b94643e07e4ba5944cc3d0e8c35bf73a71f6a805",
+      "remote_verified": true
+    },
+    "configs/datasets/nyc_taxi_parquet_bronze_synthetic.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/configs/datasets/nyc_taxi_parquet_bronze_synthetic.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\configs\\datasets\\nyc_taxi_parquet_bronze_synthetic.json",
+      "sha256": "3afc5d4b83c4190e95a771caebf6e946c9f6303cb63039c5f017428324888950",
+      "remote_verified": true
+    },
+    "configs/datasets/nyc_311_bronze_public.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/configs/datasets/nyc_311_bronze_public.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\configs\\datasets\\nyc_311_bronze_public.json",
+      "sha256": "2b3229ef8e3819daa17f2e841cd046d488418c8b4ab561e5107188c58229dc7b",
+      "remote_verified": true
+    },
+    "fixtures/nyc_taxi_synthetic.csv": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_taxi_synthetic.csv",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\uploads\\fixtures\\nyc_taxi_synthetic.csv",
+      "sha256": "a5d39d6dcdacba6241eecb85476c0a6f15d3d8078022bb651dbee2e171db43a3",
+      "remote_verified": true
+    },
+    "fixtures/nyc_311_synthetic.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_311_synthetic.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\uploads\\fixtures\\nyc_311_synthetic.json",
+      "sha256": "a02e88ec1ecc27fb5232c53cc9a08d20b00512d6a2a51650294b5723ccd8fb4b",
+      "remote_verified": true
+    },
+    "fixtures/nyc_taxi_synthetic.parquet": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/nyc_taxi_synthetic.parquet",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\uploads\\fixtures\\nyc_taxi_synthetic.parquet",
+      "sha256": "ed0864262b72651845688cb626100589aa7fff1bd0ade24ec330190762a6c26a",
+      "remote_verified": true
+    },
+    "fixtures/acceptance/malformed.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/acceptance/malformed.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\uploads\\fixtures\\acceptance\\malformed.json",
+      "sha256": "87fe9b5a8a31c0ba30da348e4358fa849a3a3b6689c7dfbf97d4309bd2018813",
+      "remote_verified": true
+    },
+    "fixtures/public/nyc_311_public_sample.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/public/nyc_311_public_sample.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\uploads\\fixtures\\public\\nyc_311_public_sample.json",
+      "sha256": "a504cc1d381c08199795e3c1292fe944abcbba81e1c47fa33da92736c155b411",
+      "remote_verified": true
+    },
+    "fixtures/public/nyc_311_public_sample.provenance.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/fixtures/public/nyc_311_public_sample.provenance.json",
+      "local": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T073001Z-742b4983\\uploads\\fixtures\\public\\nyc_311_public_sample.provenance.json",
+      "sha256": "3640c8a92766e1a47f603fd0a62dbe161bce7a64f9c094ec107032724e882653",
+      "remote_verified": true
+    }
+  },
+  "observed_delta_tables": {
+    "audit": {
+      "full_name": "smartcity_dev.config.acceptance_batch_20261229t073001z_742b4983_audit",
+      "format": "DELTA",
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "run_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "batch_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "dataset_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "component",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "environment",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "started_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "duration_seconds",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "processed_records",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "successful_records",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "rejected_records",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "failure_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metadata_json",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    "registry": {
+      "full_name": "smartcity_dev.config.acceptance_batch_20261229t073001z_742b4983_registry",
+      "format": "DELTA",
+      "columns": [
+        {
+          "name": "registration_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "registered_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "environment",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "dataset_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "configuration_json",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    "profiles": {
+      "full_name": "smartcity_dev.config.acceptance_batch_20261229t073001z_742b4983_profiles",
+      "format": "DELTA",
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "run_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "batch_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "environment",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "dataset_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "profiled_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "record_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "column_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "schema_json",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "inventory_json",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "profile_json",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    "nyc_taxi_csv": {
+      "full_name": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_taxi_csv",
+      "format": "DELTA",
+      "columns": [
+        {
+          "name": "trip_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "_lh_run_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_batch_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_ingested_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_size",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_modified_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+    "nyc_311_json": {
+      "full_name": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_311_json",
+      "format": "DELTA",
+      "columns": [
+        {
+          "name": "request_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "borough",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "complaint_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "resolution_hours",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "_lh_run_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_batch_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_ingested_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_size",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_modified_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+    "nyc_taxi_parquet": {
+      "full_name": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_taxi_parquet",
+      "format": "DELTA",
+      "columns": [
+        {
+          "name": "trip_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "_lh_run_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_batch_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_ingested_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_size",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_modified_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+    "nyc_311_public": {
+      "full_name": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_nyc_311_public",
+      "format": "DELTA",
+      "columns": [
+        {
+          "name": "agency",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "borough",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "complaint_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "unique_key",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_run_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_batch_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_ingested_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_size",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_modified_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    },
+    "taxi_create_only": {
+      "full_name": "smartcity_dev.bronze.acceptance_batch_20261229t073001z_742b4983_taxi_create_only",
+      "format": "DELTA",
+      "columns": [
+        {
+          "name": "trip_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "_lh_run_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_batch_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_ingested_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_size",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "_lh_source_modified_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ]
+    }
+  },
+  "observed_job_settings": {
+    "scheduled": false,
+    "max_concurrent_runs": 1,
+    "tasks": 1,
+    "environments": [
+      {
+        "environment_key": "verification",
+        "spec": {
+          "dependencies": [
+            "/Volumes/smartcity_dev/config/framework_artifacts/wheels/bronze-0.2.0.dev3-31a5688f/lakehouse_framework-0.2.0.dev3-py3-none-any.whl",
+            "PyYAML==6.0.5"
+          ],
+          "environment_version": "2"
+        }
+      }
+    ]
+  },
+  "build": {
+    "status": "passed",
+    "approved_commit": null,
+    "base_commit": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+    "source_mode": "snapshot",
+    "unit_tests": "selected source suite passed in isolated development environment",
+    "installed_wheel_verifier": "passed in fresh base-only environment",
+    "module_count": 34,
+    "wheel_sha256": "a2962d6d7c807794f372454608b10d20c388ef44500a4ac405d6173fc9b8511f"
+  },
+  "tests": {
+    "framework_unit_tests": 1065,
+    "deployment_contract_tests": 30,
+    "local_spark_tests": 13,
+    "source_aware_fresh_wheel_verifier": "passed",
+    "lint_and_formatting": "passed",
+    "pip_check": "passed",
+    "local_spark_version": "4.0.5",
+    "local_python": "3.12.10"
+  },
+  "previous_attempt": {
+    "version": "0.2.0.dev2",
+    "job_id": 887630733978180,
+    "run_id": 386732579885826,
+    "url": "https://dbc-55a80da0-202b.cloud.databricks.com/?o=7474654410532212#job/887630733978180/run/386732579885826",
+    "state": {
+      "life_cycle_state": "INTERNAL_ERROR",
+      "result_state": "FAILED",
+      "state_message": "Task bronze_integration failed with message: Workload failed, see run output for details.",
+      "user_cancelled_or_timedout": false
+    },
+    "error": "IngestionError: Delta batch write failed; inspect secured Spark logs.",
+    "diagnostic": {
+      "run_id": 1071513135289156,
+      "url": "https://dbc-55a80da0-202b.cloud.databricks.com/?o=7474654410532212#job/502469821779251/run/1071513135289156",
+      "state": {
+        "life_cycle_state": "TERMINATED",
+        "result_state": "SUCCESS",
+        "state_message": "",
+        "user_cancelled_or_timedout": false
+      },
+      "tasks": [
+        {
+          "task": "write_diagnostic",
+          "run_id": 853023999061151,
+          "state": {
+            "life_cycle_state": "TERMINATED",
+            "result_state": "SUCCESS",
+            "state_message": "",
+            "user_cancelled_or_timedout": false
+          },
+          "result": {
+            "status": "passed",
+            "diagnostic": {
+              "schema": "{\"fields\":[{\"metadata\":{},\"name\":\"trip_id\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"passenger_count\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"trip_distance\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"fare_amount\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"_lh_run_id\",\"nullable\":false,\"type\":\"string\"},{\"metadata\":{},\"name\":\"_lh_batch_id\",\"nullable\":false,\"type\":\"string\"},{\"metadata\":{},\"name\":\"_lh_dataset\",\"nullable\":false,\"type\":\"string\"},{\"metadata\":{},\"name\":\"_lh_ingested_at\",\"nullable\":false,\"type\":\"timestamp\"},{\"metadata\":{},\"name\":\"_lh_source_file\",\"nullable\":false,\"type\":\"string\"},{\"metadata\":{},\"name\":\"_lh_source_size\",\"nullable\":false,\"type\":\"long\"},{\"metadata\":{},\"name\":\"_lh_source_modified_at\",\"nullable\":false,\"type\":\"timestamp\"}],\"type\":\"struct\"}",
+              "source_rows": 4,
+              "existing_tables": {
+                "smartcity_dev.config.acceptance_batch_20261229t071821z_8e97285b_audit": 18,
+                "smartcity_dev.config.acceptance_batch_20261229t071821z_8e97285b_registry": 4,
+                "smartcity_dev.config.acceptance_batch_20261229t071821z_8e97285b_profiles": 9,
+                "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_taxi_csv": 8,
+                "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_311_json": 8,
+                "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_taxi_parquet": 8,
+                "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_311_public": 8
+              },
+              "write": "failed",
+              "error_type": "PySparkValueError",
+              "condition": "UNSUPPORTED_OPERATION",
+              "message": "[UNSUPPORTED_OPERATION] errorifexists is not supported."
+            }
+          },
+          "truncated": false
+        }
+      ]
+    },
+    "canonical_mode_diagnostic": {
+      "run_id": 211102031997729,
+      "url": "https://dbc-55a80da0-202b.cloud.databricks.com/?o=7474654410532212#job/201219816927094/run/211102031997729",
+      "state": {
+        "life_cycle_state": "TERMINATED",
+        "result_state": "SUCCESS",
+        "state_message": "",
+        "user_cancelled_or_timedout": false
+      },
+      "tasks": [
+        {
+          "task": "canonical_mode",
+          "run_id": 640205516490420,
+          "state": {
+            "life_cycle_state": "TERMINATED",
+            "result_state": "SUCCESS",
+            "state_message": "",
+            "user_cancelled_or_timedout": false
+          },
+          "result": {
+            "status": "passed",
+            "diagnostic": {
+              "schema": "{\"fields\":[{\"metadata\":{},\"name\":\"trip_id\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"passenger_count\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"trip_distance\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"fare_amount\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"_lh_run_id\",\"nullable\":false,\"type\":\"string\"},{\"metadata\":{},\"name\":\"_lh_batch_id\",\"nullable\":false,\"type\":\"string\"},{\"metadata\":{},\"name\":\"_lh_dataset\",\"nullable\":false,\"type\":\"string\"},{\"metadata\":{},\"name\":\"_lh_ingested_at\",\"nullable\":false,\"type\":\"timestamp\"},{\"metadata\":{},\"name\":\"_lh_source_file\",\"nullable\":false,\"type\":\"string\"},{\"metadata\":{},\"name\":\"_lh_source_size\",\"nullable\":false,\"type\":\"long\"},{\"metadata\":{},\"name\":\"_lh_source_modified_at\",\"nullable\":false,\"type\":\"timestamp\"}],\"type\":\"struct\"}",
+              "source_rows": 4,
+              "existing_tables": {
+                "smartcity_dev.config.acceptance_batch_20261229t071821z_8e97285b_audit": 18,
+                "smartcity_dev.config.acceptance_batch_20261229t071821z_8e97285b_registry": 4,
+                "smartcity_dev.config.acceptance_batch_20261229t071821z_8e97285b_profiles": 9,
+                "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_taxi_csv": 8,
+                "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_311_json": 8,
+                "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_taxi_parquet": 8,
+                "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_311_public": 8
+              },
+              "write": "passed",
+              "rows": 4
+            }
+          },
+          "truncated": false
+        }
+      ]
+    },
+    "retained_tables": {
+      "smartcity_dev.config.acceptance_batch_20261229t071821z_8e97285b_audit": 18,
+      "smartcity_dev.config.acceptance_batch_20261229t071821z_8e97285b_registry": 4,
+      "smartcity_dev.config.acceptance_batch_20261229t071821z_8e97285b_profiles": 9,
+      "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_taxi_csv": 8,
+      "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_311_json": 8,
+      "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_taxi_parquet": 8,
+      "smartcity_dev.bronze.acceptance_batch_20261229t071821z_8e97285b_nyc_311_public": 8
+    },
+    "additional_retained_diagnostic_table": "smartcity_dev.bronze.write_diagnostic_1000fd68",
+    "correction": "Map framework errorifexists intention to canonical Spark error mode; publish new 0.2.0.dev3 wheel."
+  },
+  "publication_redactions": [
+    "Workspace user paths redacted; original receipt retained in ignored local archive."
+  ]
+}

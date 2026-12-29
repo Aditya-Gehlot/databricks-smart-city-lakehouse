@@ -1,5 +1,9 @@
 # Reusable Python framework foundation
 
+Current development extends this foundation at `0.2.0.dev3`; see the
+[grouped foundation/profiling milestone](foundation_profiling_milestone.md).
+The Step 1.4 contracts and historical acceptance below remain unchanged.
+
 Step 1.3 corrects repository naming and notebook formats. Step 1.4 implements
 the common Python foundation at version `0.1.0`. Phase 1 remains in progress.
 Owner-reported Databricks artifact and Spark results are recorded in the
@@ -217,7 +221,7 @@ For `file://`, only empty authority or `localhost` is supported. HTTP, FTP, DBFS
 root paths, query strings, fragments, credentials in authorities, wildcard patterns,
 controls, surrounding whitespace and drive-relative Windows paths are rejected.
 Volume paths require forward slashes. Catalog, schema and volume names are each
-1–255 characters and cannot contain periods, ASCII spaces, slashes or ASCII
+1â€“255 characters and cannot contain periods, ASCII spaces, slashes or ASCII
 controls (including DEL), following the
 [Databricks object naming rules](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-names).
 Hyphenated and Unicode object names are allowed. These checks apply only to the

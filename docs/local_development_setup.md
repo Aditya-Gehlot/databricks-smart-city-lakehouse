@@ -1,5 +1,11 @@
 # Local development in Windows PowerShell
 
+## Current development milestone
+
+For `0.2.0.dev3`, follow the [foundation/profiling milestone guide](foundation_profiling_milestone.md)
+for whole-framework coverage, isolated optional Spark tests and the consolidated
+wheel. Earlier `0.1.0` build identities and verification results below are historical.
+
 Run these commands from the repository root on the `develop` branch. Python
 3.11+ is required; Python 3.12.10 was used for this implementation. No local Spark,
 Java, cloud account or Databricks connection is needed for the common modules.
@@ -162,7 +168,7 @@ policy, new demonstration and manual acceptance requirements are recorded in
 [configuration_framework.md](configuration_framework.md). The dated records below
 remain historical; the Step 1.4 wheel and its runtime evidence are preserved.
 
-## Verification record — 22 December 2026
+## Verification record â€” 22 December 2026
 
 Historical results before the independent review fixes, on Windows/Python 3.12.10:
 The current verification results are recorded below after the fixes.
@@ -196,7 +202,7 @@ inspection and clean installation. Neither issue remains a validation blocker.
 Git reported a pre-existing inaccessible user-level global ignore file; the
 repository ignore rules and working-tree checks were still verified.
 
-## Review-fix verification — 22 December 2026
+## Review-fix verification â€” 22 December 2026
 
 All five review findings were reproduced and corrected without changing version
 `0.1.0`. Existing source work was preserved, and all six original test files remain
@@ -229,7 +235,7 @@ the sandbox; verification succeeded without changing global or file permissions.
 No Databricks connection, production resources, Step 1.5 work, staging, commits,
 pushes or merges were performed. The branch remains `develop` at `79c645f`.
 
-## N1/N2 verification — 24 December 2026
+## N1/N2 verification â€” 24 December 2026
 
 The final review fixes were developed from a clean `develop` branch at `b335ea9`.
 Package version remains `0.1.0`; Phase 1 is still open. The earlier verification
@@ -253,7 +259,7 @@ literal POSIX backslashes. See the foundation guide for the complete contracts.
 | Coverage threshold | Existing 90% minimum preserved; no exclusions added |
 | N1 coverage | Six ordinary exception types; direct, nested read-only mapping and list payloads; safe framework diagnostics; all three process-control exceptions; errors outside snapshot boundary |
 | N2 coverage | Explicit POSIX/Windows and concrete Path objects; literal backslashes; string separator inference; suffix normalization; URIs; Volume/DBFS paths; invalid inputs; no filesystem access |
-| Previous F1–F5 regressions | Passed, including same-version wheel replacement and strict notebook modes |
+| Previous F1â€“F5 regressions | Passed, including same-version wheel replacement and strict notebook modes |
 | Ruff lint and format | Passed for package, all tests, script and both notebooks |
 | Python 3.11 grammar | All 28 Python files parsed successfully; runtime tests used Windows/Python 3.12.10 |
 | Isolated wheel build | Passed with setuptools 84.2.1; version 0.1.0, Python >=3.11 |

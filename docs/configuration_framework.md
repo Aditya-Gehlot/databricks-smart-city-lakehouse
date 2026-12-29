@@ -1,4 +1,9 @@
-# Reusable Configuration Management Framework — Step 1.5
+# Reusable Configuration Management Framework â€” Step 1.5
+
+The current development branch packages these unchanged configuration contracts
+with the `0.2.0.dev3` [foundation/profiling milestone](foundation_profiling_milestone.md).
+The `0.1.0` artifact identities and Step 1.5 evidence below remain historical;
+Step 1.5 subsequently passed [automated acceptance](step15_automated_verification.md). The pending statements below describe the earlier historical baseline.
 
 Version `0.1.0`. Implemented and tested locally; the new configuration notebook has
 not been executed on Databricks. **Step 1.5 acceptance remains pending manual
@@ -312,7 +317,7 @@ Target at least 90% line and branch coverage of `config` independently; common
 coverage must retain the established foundation result. Final measured results are
 recorded below after implementation verification, not inferred from the target.
 
-### Actual local verification — 24 December 2026
+### Actual local verification â€” 24 December 2026
 
 Baseline: clean `develop` at `f989d47` (`docs: record Databricks verification and
 close Step 1.4`). The baseline suite passed 454 tests with common coverage of
@@ -359,7 +364,7 @@ implemented. No production resource was accessed or provisioned. The framework
 version and Git HEAD remain unchanged. Step 1.5 is **implemented and verified
 locally, pending Databricks runtime acceptance**, and Phase 1 remains open.
 
-### Actual local remediation verification — 29 December 2026
+### Actual local remediation verification â€” 29 December 2026
 
 Started from clean `develop` at `9d1d1b814d30cf978560919e102ac9c60b2189bf`.
 The baseline passed 637 tests with the previously reported common and configuration
