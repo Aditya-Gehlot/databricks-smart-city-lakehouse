@@ -11,13 +11,15 @@ from lakehouse_framework.config.models import (
     ExecutionConfig,
     SourceConfig,
 )
+from lakehouse_framework.quality.models import QualityConfig
+from lakehouse_framework.transformations.models import TransformationConfig
 
 
 def validate_configuration(value: Mapping[str, Any]) -> DatasetConfig:
     result = fields(
         value,
         {"name", "source", "destination", "environment"},
-        {"execution", "metadata"},
+        {"execution", "metadata", "quality", "transformations"},
         "dataset",
     )
     return DatasetConfig(
@@ -27,4 +29,8 @@ def validate_configuration(value: Mapping[str, Any]) -> DatasetConfig:
         environment=EnvironmentConfig.from_dict(result["environment"]),
         execution=ExecutionConfig.from_dict(result.get("execution", {})),
         metadata=result.get("metadata", {}),
+        quality=QualityConfig.from_dict(result["quality"]) if "quality" in result else None,
+        transformations=TransformationConfig.from_dict(result["transformations"])
+        if "transformations" in result
+        else None,
     )
