@@ -1,0 +1,297 @@
+{
+  "connection": {
+    "host": "https://dbc-55a80da0-202b.cloud.databricks.com",
+    "authenticated": true,
+    "catalogs": [
+      "metastore",
+      "samples",
+      "smartcity_dev",
+      "system",
+      "workspace"
+    ],
+    "schemas": [
+      "audit",
+      "bronze",
+      "checkpoints",
+      "config",
+      "default",
+      "gold",
+      "information_schema",
+      "landing",
+      "quarantine",
+      "silver"
+    ],
+    "volumes": [
+      "smartcity_dev.config.framework_artifacts"
+    ],
+    "volume_read": true,
+    "volume_entries": [
+      "/Volumes/smartcity_dev/config/framework_artifacts/wheels/"
+    ],
+    "jobs_list": true,
+    "existing_job_count": 0,
+    "repos_api": [],
+    "git_cli_folders": [
+      "/Users/[workspace-user]/databricks-smart-city-lakehouse"
+    ],
+    "workspace_list": true
+  },
+  "source_verification": {
+    "commit": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+    "version": "0.1.0",
+    "modules": 24,
+    "wheel_sha256": "477a95a7c90286cbb43960537581b9c92a09838d9cbc69c3eca29adbd088b654",
+    "status": "passed"
+  },
+  "job_id": 280924898984056,
+  "run_id": 215065130559131,
+  "runtime": {
+    "run_id": 215065130559131,
+    "url": "https://dbc-55a80da0-202b.cloud.databricks.com/?o=7474654410532212#job/280924898984056/run/215065130559131",
+    "state": {
+      "life_cycle_state": "TERMINATED",
+      "result_state": "SUCCESS",
+      "state_message": "",
+      "user_cancelled_or_timedout": false
+    },
+    "tasks": [
+      {
+        "task": "git_connection",
+        "run_id": 373915391551303,
+        "state": {
+          "life_cycle_state": "TERMINATED",
+          "result_state": "SUCCESS",
+          "state_message": "",
+          "user_cancelled_or_timedout": false
+        },
+        "result": {
+          "status": "passed",
+          "check": "git_connection",
+          "spark_rows": 5,
+          "python": "3.11.10",
+          "git": {
+            "path": "/Workspace/Users/[workspace-user]/databricks-smart-city-lakehouse",
+            "synchronization": "blocked_existing_changes_preserved",
+            "clean": false,
+            "branch": "develop",
+            "head_before": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+            "expected_origin": false
+          }
+        },
+        "truncated": false
+      },
+      {
+        "task": "acceptance",
+        "run_id": 943210950123227,
+        "state": {
+          "life_cycle_state": "TERMINATED",
+          "result_state": "SUCCESS",
+          "state_message": "",
+          "user_cancelled_or_timedout": false
+        },
+        "result": {
+          "status": "passed",
+          "check": "acceptance",
+          "approved_commit": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+          "version": "0.1.0",
+          "python": "3.11.10",
+          "yaml_version": "6.0.5",
+          "module_count": 24,
+          "module_origin": "/local_disk0/.ephemeral_nfs/envs/pythonEnv-121c7971-c5a8-4802-8ef4-8c7f4c7bf5b7/lib/python3.11/site-packages/lakehouse_framework/__init__.py",
+          "wheel_sha256": "477a95a7c90286cbb43960537581b9c92a09838d9cbc69c3eca29adbd088b654",
+          "verified_files": 8,
+          "datasets": {
+            "nyc_311": {
+              "format": "json",
+              "dev_batch": 100,
+              "test_batch": 10,
+              "runtime_batch": 7,
+              "prod_disabled": true
+            },
+            "nyc_taxi": {
+              "format": "yaml",
+              "dev_batch": 100,
+              "test_batch": 10,
+              "runtime_batch": 7,
+              "prod_disabled": true
+            }
+          }
+        },
+        "truncated": false
+      },
+      {
+        "task": "foundation",
+        "run_id": 890398792155308,
+        "state": {
+          "life_cycle_state": "TERMINATED",
+          "result_state": "SUCCESS",
+          "state_message": "",
+          "user_cancelled_or_timedout": false
+        },
+        "result": {
+          "status": "passed",
+          "check": "foundation",
+          "spark_rows": 2,
+          "python": "3.11.10"
+        },
+        "truncated": false
+      },
+      {
+        "task": "configuration",
+        "run_id": 1059167682088386,
+        "state": {
+          "life_cycle_state": "TERMINATED",
+          "result_state": "SUCCESS",
+          "state_message": "",
+          "user_cancelled_or_timedout": false
+        },
+        "result": {
+          "status": "passed",
+          "check": "configuration",
+          "python": "3.11.10"
+        },
+        "truncated": false
+      }
+    ]
+  },
+  "git_status": {
+    "run_id": 411807092685237,
+    "state": {
+      "life_cycle_state": "TERMINATED",
+      "result_state": "SUCCESS",
+      "state_message": "",
+      "user_cancelled_or_timedout": false
+    },
+    "url": "https://dbc-55a80da0-202b.cloud.databricks.com/?o=7474654410532212#job/549929110501380/run/411807092685237",
+    "result": {
+      "status": "passed",
+      "check": "git_connection",
+      "spark_rows": 5,
+      "python": "3.11.10",
+      "git": {
+        "path": "/Workspace/Users/[workspace-user]/databricks-smart-city-lakehouse",
+        "synchronization": "blocked_existing_changes_preserved",
+        "clean": false,
+        "branch": "develop",
+        "head_before": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+        "origin": {
+          "host": "github.com",
+          "path": "/Aditya-Gehlot/databricks-smart-city-lakehouse"
+        },
+        "expected_origin": true,
+        "changed_files": [
+          "notebooks/demos/configuration_framework_test.py",
+          "notebooks/demos/git_connection_test.py"
+        ]
+      }
+    }
+  },
+  "deployment_verification": {
+    "status": "passed_with_pending_git_synchronization",
+    "framework_runtime_status": "passed",
+    "git_synchronization": "blocked_existing_changes_preserved",
+    "git_inspection": {
+      "path": "/Workspace/Users/[workspace-user]/databricks-smart-city-lakehouse",
+      "synchronization": "blocked_existing_changes_preserved",
+      "clean": false,
+      "branch": "develop",
+      "head_before": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+      "origin": {
+        "host": "github.com",
+        "path": "/Aditya-Gehlot/databricks-smart-city-lakehouse"
+      },
+      "expected_origin": true,
+      "changed_files": [
+        "notebooks/demos/configuration_framework_test.py",
+        "notebooks/demos/git_connection_test.py"
+      ]
+    },
+    "verified_utc": "2026-12-29T06:50:02.022323+00:00",
+    "remote_files": 8,
+    "tasks": [
+      "acceptance",
+      "configuration",
+      "foundation",
+      "git_connection"
+    ]
+  },
+  "artifact_files": {
+    "lakehouse_framework-0.1.0-py3-none-any.whl": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/approved-step15-9cfb5b5-a8af3caa/lakehouse_framework-0.1.0-py3-none-any.whl",
+      "sha256": "477a95a7c90286cbb43960537581b9c92a09838d9cbc69c3eca29adbd088b654",
+      "remote_verified": true
+    },
+    "artifact_manifest.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/approved-step15-9cfb5b5-a8af3caa/artifact_manifest.json",
+      "sha256": "aca2f6eef6eba5b73ca2b37416a311a6cce8cf0f9b8bb9069ae8fecbc9f4378e",
+      "remote_verified": true
+    },
+    "configs/base.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/approved-step15-9cfb5b5-a8af3caa/configs/base.json",
+      "sha256": "364380424c0a1b98b08a9242f32108c3ca55ccdca727b16fdcefcbd11c7b9c6c",
+      "remote_verified": true
+    },
+    "configs/datasets/nyc_311.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/approved-step15-9cfb5b5-a8af3caa/configs/datasets/nyc_311.json",
+      "sha256": "a15239a4dd44f72beb65deea48706aa43d62a26b138cf07de11ead10a3341b77",
+      "remote_verified": true
+    },
+    "configs/datasets/nyc_taxi.yaml": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/approved-step15-9cfb5b5-a8af3caa/configs/datasets/nyc_taxi.yaml",
+      "sha256": "3032c0135a59b3d1366e5cee844df5ca65e62414c74b1897baa0ae95c2d44ad2",
+      "remote_verified": true
+    },
+    "configs/environments/dev.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/approved-step15-9cfb5b5-a8af3caa/configs/environments/dev.json",
+      "sha256": "b5b90fb839db0ef527c31c2ea3a80f1122b26ea900b3a52813488440a361b9ae",
+      "remote_verified": true
+    },
+    "configs/environments/test.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/approved-step15-9cfb5b5-a8af3caa/configs/environments/test.json",
+      "sha256": "6f62ed8817051fb61ec469c460ccc2bfb6f08296433552415486e50cf28eccbf",
+      "remote_verified": true
+    },
+    "configs/environments/prod.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/approved-step15-9cfb5b5-a8af3caa/configs/environments/prod.json",
+      "sha256": "2899c3b1fdc68f6df5cc20adf95294ce42faa223a3c064a6f8c6fe8ec6c4045e",
+      "remote_verified": true
+    }
+  },
+  "build_validation": {
+    "status": "passed",
+    "approved_commit": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+    "unit_tests_passed": 1004,
+    "source_aware_installed_verifier": "passed",
+    "module_count": 24,
+    "wheel_sha256": "ea2ff77c7e6d4f3d071208aaaa65bcc8e1e4cf2b878eb865c86eb00027590f2c",
+    "directory": "D:\\DataEngineering\\databricks-smart-city-lakehouse\\.databricks\\deployments\\20261229T064150Z-f16d3728\\fresh-build-89a6704e"
+  },
+  "tools": {
+    "databricks_cli": "1.33.0",
+    "databricks_sdk": "0.180.0",
+    "automation_contract_tests_passed": 27,
+    "bundle_validation": "passed; not deployed"
+  },
+  "observed_job_settings": {
+    "schedule": null,
+    "continuous": null,
+    "trigger": null,
+    "max_concurrent_runs": 1,
+    "environments": [
+      {
+        "environment_key": "verification",
+        "spec": {
+          "dependencies": [
+            "/Volumes/smartcity_dev/config/framework_artifacts/wheels/approved-step15-9cfb5b5-a8af3caa/lakehouse_framework-0.1.0-py3-none-any.whl",
+            "PyYAML==6.0.5"
+          ],
+          "environment_version": "2"
+        }
+      }
+    ],
+    "task_count": 4
+  },
+  "publication_redactions": [
+    "Workspace user paths redacted; original receipt retained in ignored local archive."
+  ]
+}
