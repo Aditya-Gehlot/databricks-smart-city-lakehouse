@@ -18,7 +18,8 @@ from lakehouse_framework.storage.merge import merge_frame
 
 MANAGED_SCHEMA = QUARANTINE_SCHEMA + (
     ", rejection_id STRING, failed_rules ARRAY<STRING>, payload_json STRING, "
-    "schema_json STRING, occurrence_count BIGINT, input_id STRING, source_ingested_at TIMESTAMP"
+    "schema_json STRING, occurrence_count BIGINT, input_id STRING, source_ingested_at TIMESTAMP, "
+    "destination_table STRING, ingestion_metadata_json STRING"
 )
 EVENT_SCHEMA = (
     "event_id STRING, rejection_id STRING, sequence BIGINT, state STRING, recorded_at TIMESTAMP, "
@@ -26,7 +27,7 @@ EVENT_SCHEMA = (
 )
 TRANSITIONS = {
     "PENDING": {"PENDING", "CORRECTED"},
-    "CORRECTED": {"CORRECTED", "REPLAY_REQUESTED"},
+    "CORRECTED": {"CORRECTED", "REPLAY_REQUESTED", "RECONCILIATION_REQUIRED"},
     "REPLAY_REQUESTED": {"RESOLVED", "RECONCILIATION_REQUIRED"},
     "RESOLVED": set(),
     "RECONCILIATION_REQUIRED": set(),
@@ -49,8 +50,12 @@ class ManagedQuarantineStore(DeltaQuarantineStore):
         super().setup()
         self.events.setup()
 
-    def capture(self, rejected, context, dataset, payload_columns):
+    def capture(self, rejected, context, dataset, payload_columns, *, destination):
         from pyspark.sql import functions as F
+
+        from lakehouse_framework.common.validators import validate_table_identifier
+
+        validate_table_identifier(destination)
 
         if not payload_columns or any(n not in rejected.columns for n in payload_columns):
             raise ValidationError("Quarantine requires an explicit existing payload allowlist.")
@@ -87,6 +92,11 @@ class ManagedQuarantineStore(DeltaQuarantineStore):
             F.lit(schema_json).alias("schema_json"),
             qcol("_sl_input_id").alias("input_id"),
             qcol("_lh_ingested_at").cast("timestamp").alias("source_ingested_at"),
+            F.lit(destination).alias("destination_table"),
+            F.to_json(
+                F.struct(*[qcol(n) for n in sorted(rejected.columns) if n.startswith("_lh_")]),
+                {"ignoreNullFields": "false"},
+            ).alias("ingestion_metadata_json"),
         )
         # Identical physical rows share immutable evidence plus an explicit multiplicity.
         grouped = (
@@ -188,14 +198,24 @@ class ManagedQuarantineStore(DeltaQuarantineStore):
             correction_stored = True
             audit.complete(1)
         except Exception as error:
-            if not correction_stored:
-                previous = self.latest(rejection_id)
+            if correction_stored:
                 self.transition(
                     rejection_id,
-                    previous["state"],
+                    "RECONCILIATION_REQUIRED",
+                    context,
+                    reason="CORRECTION_AUDIT_UNCERTAIN",
+                )
+            else:
+                previous = self.latest(rejection_id)
+                uncertain = (
+                    previous.get("run_id") == context.run_id and previous["state"] == "CORRECTED"
+                )
+                self.transition(
+                    rejection_id,
+                    "RECONCILIATION_REQUIRED" if uncertain else previous["state"],
                     context,
                     correction_json=previous["correction_json"],
-                    reason="CORRECTION_REJECTED",
+                    reason="CORRECTION_OUTCOME_UNCERTAIN" if uncertain else "CORRECTION_REJECTED",
                 )
             audit.fail(error)
             raise DataQualityError(
@@ -223,6 +243,15 @@ class ManagedQuarantineStore(DeltaQuarantineStore):
                 "Replay requires a validated correction and no uncertain prior write."
             )
         record, replay_id = selected[0], generate_run_id()
+        if (
+            configuration.name != record["dataset_name"]
+            or configuration.destination.table != record["destination_table"]
+            or context.environment != record["environment"]
+            or configuration.environment.name != record["environment"]
+        ):
+            raise ValidationError(
+                "Replay configuration must match the rejected dataset and destination."
+            )
         frame = self.spark.createDataFrame(
             [json.loads(state["correction_json"])],
             StructType.fromJson(json.loads(record["schema_json"])),
@@ -237,6 +266,15 @@ class ManagedQuarantineStore(DeltaQuarantineStore):
             frame = frame.withColumn(name, F.lit(record[field]).cast("string"))
         frame = frame.withColumn("_sl_input_id", F.lit(record["input_id"]))
         frame = frame.withColumn("_lh_ingested_at", F.lit(record["source_ingested_at"]))
+        for name, value in json.loads(record["ingestion_metadata_json"]).items():
+            kind = (
+                "timestamp"
+                if name in {"_lh_ingested_at", "_lh_source_modified_at"}
+                else "bigint"
+                if name == "_lh_source_size"
+                else "string"
+            )
+            frame = frame.withColumn(name, F.lit(value).cast(kind))
         self.transition(rejection_id, "REPLAY_REQUESTED", context, replay_id=replay_id)
         try:
             result = pipeline.run(

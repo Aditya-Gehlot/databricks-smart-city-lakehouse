@@ -148,7 +148,7 @@ class SilverPipeline:
             if result.metrics.status == "failed":
                 result.require_success()
             self.quarantine_store.capture(
-                result.rejected_records, context, dataset, payload_columns
+                result.rejected_records, context, dataset, payload_columns, destination=destination
             )
             record("QUARANTINE", {"records": result.metrics.quarantined_records})
             # Always order by original ingestion time before configured business tie-breakers.
@@ -181,13 +181,22 @@ class SilverPipeline:
                 .count()
             ):
                 raise ConfigurationError("Changed Silver rules require a new policy version.")
+            metadata = {
+                "_lh_run_id": "string",
+                "_lh_batch_id": "string",
+                "_lh_dataset": "string",
+                "_lh_source_file": "string",
+                "_lh_source_size": "bigint",
+                "_lh_source_modified_at": "timestamp",
+                "_lh_attempt_id": "string",
+                "_lh_ingested_at": "timestamp",
+            }
             selected = selected.select(
                 *canonical_fields,
                 *[
-                    qcol(n).cast("string").alias(n)
-                    for n in ("_lh_run_id", "_lh_batch_id", "_lh_source_file")
+                    (qcol(n) if n in selected.columns else F.lit(None)).cast(kind).alias(n)
+                    for n, kind in metadata.items()
                 ],
-                qcol("_lh_ingested_at").cast("timestamp"),
                 qcol("_sl_input_id"),
             )
             selected = selected.withColumn("_sl_policy_version", F.lit(version).cast("bigint"))
