@@ -64,11 +64,21 @@ class SilverPipeline:
                 "Silver requires enabled matching-environment quality, transformations and MERGE."
             )
         policy = configuration.execution.parameters.get("silver", {})
-        if set(policy) != {"policy_version", "payload_columns"}:
+        if not isinstance(policy, dict) or set(policy) != {"policy_version", "payload_columns"}:
             raise ConfigurationError("Silver policy requires version and explicit payload columns.")
         version = policy["policy_version"]
         if isinstance(version, bool) or not isinstance(version, int) or version < 1:
             raise ConfigurationError("Silver policy version must be a positive integer.")
+        payload_columns = policy["payload_columns"]
+        if (
+            not isinstance(payload_columns, list)
+            or not payload_columns
+            or any(not isinstance(n, str) for n in payload_columns)
+            or len(set(payload_columns)) != len(payload_columns)
+        ):
+            raise ConfigurationError(
+                "Silver payload columns must be a unique non-empty string list."
+            )
         tf = configuration.transformations
         if not tf.keys or not tf.order_by:
             raise ConfigurationError("Silver requires explicit keys and deterministic ordering.")
@@ -81,10 +91,11 @@ class SilverPipeline:
         from pyspark.sql import functions as F
 
         destination, dataset = configuration.destination.table, configuration.name
+        operation_id = operation_id or generate_run_id()
         self.operation_store.assert_available(dataset, destination)
+        self.operation_store.assert_new(operation_id)
         audit = AuditExecution(context, dataset, self.audit_sink)
         audit.start()
-        operation_id = operation_id or generate_run_id()
         sequence, intent_written = 0, False
 
         def record(phase, evidence=None):
@@ -104,6 +115,13 @@ class SilverPipeline:
                 raise ConfigurationError(
                     "Silver requires batch input with original ingestion lineage."
                 )
+            incomplete = F.lit(False)
+            for name in required:
+                incomplete = incomplete | qcol(name).isNull()
+            if dataframe.filter(incomplete).limit(1).count():
+                raise ConfigurationError(
+                    "Silver input contains incomplete original ingestion lineage."
+                )
             if not canonical and any(
                 n.startswith(("_sl_", "_tf_", "_dq_")) for n in dataframe.columns
             ):
@@ -122,7 +140,6 @@ class SilverPipeline:
                 )
             transformer = TransformationEngine()
             standard = dataframe if canonical else transformer.standardize(dataframe, tf)
-            payload_columns = policy["payload_columns"]
             if (
                 not isinstance(payload_columns, list)
                 or not payload_columns

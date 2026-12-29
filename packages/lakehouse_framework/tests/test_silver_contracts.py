@@ -43,3 +43,32 @@ def test_silver_rejects_invalid_execution_before_any_write():
     )
     with pytest.raises(ConfigurationError):
         pipeline.run(cfg, ExecutionContext("p", "c"))
+
+
+@pytest.mark.parametrize(
+    "policy",
+    [
+        None,
+        [],
+        {},
+        {"policy_version": True, "payload_columns": ["id"]},
+        {"policy_version": 1, "payload_columns": ["id", "id"]},
+        {"policy_version": 1, "payload_columns": [1]},
+        {"policy_version": 1, "payload_columns": []},
+    ],
+)
+def test_silver_policy_preflight_rejects_bad_contracts(policy):
+    raw = json.loads((fixtures() / "nyc_taxi_silver.json").read_text())
+    raw["execution"]["parameters"]["silver"] = policy
+    cfg = validate_configuration(raw)
+    operations = Mock()
+    pipeline = SilverPipeline(
+        Mock(),
+        quality_store=Mock(),
+        quarantine_store=Mock(),
+        operation_store=operations,
+        audit_sink=Mock(),
+    )
+    with pytest.raises(ConfigurationError):
+        pipeline.run(cfg, ExecutionContext("p", "c"))
+    operations.record.assert_not_called()

@@ -14,13 +14,28 @@ class DeltaOperationStore(_DeltaTable):
         "recorded_at TIMESTAMP, evidence_json STRING"
     )
 
+    def assert_new(self, operation_id):
+        from pyspark.sql import functions as F
+
+        if not isinstance(operation_id, str) or not operation_id.strip() or len(operation_id) > 128:
+            raise ValidationError("A bounded new operation identity is required.")
+        if (
+            self.spark.table(self.table)
+            .filter(F.col("operation_id") == operation_id)
+            .limit(1)
+            .count()
+        ):
+            raise ValidationError(
+                "Operation identity already exists; do not reuse evaluation evidence."
+            )
+
     def assert_available(self, dataset, destination):
         from pyspark.sql import Window
         from pyspark.sql import functions as F
 
         latest = (
             self.spark.table(self.table)
-            .filter((F.col("dataset_name") == dataset) & (F.col("destination") == destination))
+            .filter(F.col("destination") == destination)
             .withColumn(
                 "latest",
                 F.row_number().over(
@@ -43,7 +58,12 @@ class DeltaOperationStore(_DeltaTable):
             "COMPLETE",
             "RECONCILIATION_REQUIRED",
         }
-        if phase not in allowed or not isinstance(sequence, int) or sequence < 0:
+        if (
+            phase not in allowed
+            or isinstance(sequence, bool)
+            or not isinstance(sequence, int)
+            or sequence < 0
+        ):
             raise ValidationError("Invalid operation phase or sequence.")
         # Only operational counts/identifiers belong here, never record payloads.
         evidence = {} if evidence is None else evidence

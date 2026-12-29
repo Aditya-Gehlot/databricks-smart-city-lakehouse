@@ -5,6 +5,32 @@ import pytest
 pytest.importorskip("pyspark")
 pytest_plugins = ["test_spark_milestone"]
 
+
+def test_operation_blocking_cannot_be_bypassed_by_dataset_rename(spark):
+    from types import SimpleNamespace
+
+    from lakehouse_framework.common.exceptions import StorageError
+    from lakehouse_framework.monitoring.operations import DeltaOperationStore
+
+    events = spark.sql("""SELECT * FROM VALUES
+        ('old_dataset', 'dev.silver.inventory', 'operation', 0, 'INTENT'),
+        ('old_dataset', 'dev.silver.inventory', 'operation', 1, 'RECONCILIATION_REQUIRED'),
+        ('closed_dataset', 'dev.silver.other', 'closed', 0, 'INTENT'),
+        ('closed_dataset', 'dev.silver.other', 'closed', 1, 'COMPLETE')
+        AS t(dataset_name,destination,operation_id,sequence,phase)""")
+    store = DeltaOperationStore(
+        SimpleNamespace(table=lambda _: events), "dev.audit.operations"
+    )
+    with pytest.raises(StorageError, match="Unresolved"):
+        store.assert_available("renamed_dataset", "dev.silver.inventory")
+    store.assert_available("any_dataset", "dev.silver.other")
+    from lakehouse_framework.common.exceptions import ValidationError
+
+    with pytest.raises(ValidationError, match="already exists"):
+        store.assert_new("closed")
+    store.assert_new("new_operation")
+
+
 from lakehouse_framework.common import ExecutionContext
 from lakehouse_framework.common.exceptions import ConfigurationError, DataQualityError
 from lakehouse_framework.quality import (

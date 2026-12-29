@@ -74,7 +74,12 @@ with zipfile.ZipFile(wheel) as archive:
 
 
 from lakehouse_framework.common import ExecutionContext
-from lakehouse_framework.common.exceptions import DataQualityError, StorageError
+from lakehouse_framework.common.exceptions import (
+    ConfigurationError,
+    DataQualityError,
+    StorageError,
+    ValidationError,
+)
 from lakehouse_framework.config import ConfigurationManager, validate_configuration
 from lakehouse_framework.ingestion import BatchFileIngestion
 from lakehouse_framework.ingestion.delta import (
@@ -127,6 +132,7 @@ for name in (
     "replay_failure",
     "metrics_failure",
     "quarantine_failure",
+    "lineage_failure",
 ):
     for layer in ("bronze", "silver"):
         tables[layer + "_" + name] = (
@@ -271,7 +277,7 @@ taxi_bronze = spark.table(tables["bronze_taxi"])
 changed = (
     taxi_bronze.filter("trip_id=1").limit(1).withColumn("fare_amount", F.lit(15.0))
 )
-changed = changed.withColumn("_lh_ingested_at", F.current_timestamp())
+changed = changed.withColumn("_lh_ingested_at", F.lit(context().start_time))
 new = changed.withColumn("trip_id", F.lit(4).cast("bigint"))
 changed.unionByName(new).write.format("delta").mode("append").saveAsTable(
     tables["bronze_taxi"]
@@ -394,6 +400,21 @@ except DataQualityError:
 assert not spark.catalog.tableExists(tables["silver_fail"])
 results["actions"] = {"warn": warn_result.metrics.to_dict(), "fail": "no_silver_table"}
 
+raw = configs["taxi"].to_dict()
+raw["name"] = "incomplete_lineage"
+raw["destination"]["table"] = tables["silver_lineage_failure"]
+try:
+    pipeline.run(
+        validate_configuration(raw),
+        context(),
+        dataframe=changed.withColumn("_lh_source_file", F.lit(None).cast("string")),
+    )
+    raise AssertionError("Incomplete ingestion lineage was accepted")
+except ConfigurationError:
+    pass
+assert not spark.catalog.tableExists(tables["silver_lineage_failure"])
+results["lineage_preflight"] = {"status": "rejected", "silver_exists": False}
+
 
 # Fault after a real Silver commit, before audit completion: journal blocks retries.
 class FailAfterSilver(DeltaOperationStore):
@@ -425,6 +446,16 @@ for implementation in (faulty, pipeline):
     except StorageError:
         pass
 assert spark.table(tables["silver_blocked"]).count() == 1
+try:
+    operations.assert_available("renamed_dataset", tables["silver_blocked"])
+    raise AssertionError("Renaming a dataset bypassed destination reconciliation")
+except StorageError:
+    pass
+try:
+    operations.assert_new(updated.operation_id)
+    raise AssertionError("Operation identity reuse was accepted")
+except ValidationError:
+    pass
 results["failure_blocking"] = {
     "destination_rows": 1,
     "retry": "blocked",
