@@ -2,7 +2,7 @@
 # MAGIC %md
 # MAGIC # Configuration framework verification â€” Step 1.5
 # MAGIC Install the newly built framework wheel in the standard Serverless Environment
-# MAGIC pane, Apply, and restart Python. Version remains 0.2.0.dev5; reset cached dependencies
+# MAGIC pane, Apply, and restart Python. Version remains 0.2.0.dev6; reset cached dependencies
 # MAGIC when replacing an older same-version wheel. This notebook uses strict installed
 # MAGIC distribution verification, with no repository-source fallback.
 # MAGIC JSON/in-memory examples need only the base wheel. YAML examples additionally
@@ -39,9 +39,9 @@ if (
 import lakehouse_framework
 import lakehouse_framework.config
 
-if distribution.version != "0.2.0.dev5" or lakehouse_framework.__version__ != "0.2.0.dev5":
+if distribution.version != "0.2.0.dev6" or lakehouse_framework.__version__ != "0.2.0.dev6":
     raise RuntimeError(
-        "Expected framework version 0.2.0.dev5. Install the intended wheel and restart."
+        "Expected framework version 0.2.0.dev6. Install the intended wheel and restart."
     )
 for module in (lakehouse_framework, lakehouse_framework.config):
     relative = module.__name__.replace(".", "/") + "/__init__.py"
