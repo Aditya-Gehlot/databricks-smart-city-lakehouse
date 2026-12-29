@@ -42,6 +42,7 @@ class WriteMode(StrEnum):
     """Write intentions; MERGE is not a DataFrameWriter mode."""
 
     APPEND = "append"
+    ERROR_IF_EXISTS = "errorifexists"
     OVERWRITE = "overwrite"
     MERGE = "merge"
 
