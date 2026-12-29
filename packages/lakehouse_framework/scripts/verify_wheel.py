@@ -216,7 +216,7 @@ def verify_wheel(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("wheel", type=Path)
-    parser.add_argument("--expected-version", default="0.2.0.dev4")
+    parser.add_argument("--expected-version", default="0.2.0.dev5")
     parser.add_argument("--check-installed", action="store_true", help=argparse.SUPPRESS)
     inventory = parser.add_mutually_exclusive_group()
     inventory.add_argument(

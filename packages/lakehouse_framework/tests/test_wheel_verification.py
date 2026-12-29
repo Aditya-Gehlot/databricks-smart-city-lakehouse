@@ -32,7 +32,7 @@ def run(python, *arguments, cwd):
 
 def write_wheel(wheel, files):
     files = dict(files)
-    info = "lakehouse_framework-0.2.0.dev4.dist-info"
+    info = "lakehouse_framework-0.2.0.dev5.dist-info"
     files.pop(f"{info}/RECORD", None)
     record = io.StringIO(newline="")
     writer = csv.writer(record)
@@ -78,13 +78,13 @@ def make_wheel(directory, marker, *, historical=False):
         path = source / "src" / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    info = "lakehouse_framework-0.2.0.dev4.dist-info"
+    info = "lakehouse_framework-0.2.0.dev5.dist-info"
     files[f"{info}/METADATA"] = (
         b"Metadata-Version: 2.1\nName: lakehouse-framework\n"
-        b"Version: 0.2.0.dev4\nRequires-Python: >=3.11\n"
+        b"Version: 0.2.0.dev5\nRequires-Python: >=3.11\n"
     )
     files[f"{info}/WHEEL"] = b"Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
-    wheel = directory / "lakehouse_framework-0.2.0.dev4-py3-none-any.whl"
+    wheel = directory / "lakehouse_framework-0.2.0.dev5-py3-none-any.whl"
     write_wheel(wheel, files)
     return wheel
 
@@ -143,7 +143,7 @@ def test_same_version_workflow_verifies_the_selected_artifact(installed_wheels):
         report = next(
             json.loads(line) for line in result.stdout.splitlines() if line.startswith('{"version"')
         )
-        assert report["version"] == "0.2.0.dev4"
+        assert report["version"] == "0.2.0.dev5"
         intended_modules = {
             path.relative_to(PACKAGE / "src").as_posix()
             for path in (PACKAGE / "src" / "lakehouse_framework").rglob("*.py")
@@ -215,7 +215,7 @@ def test_strict_notebook_rejects_invalid_imports(installed_wheels, case, message
             "import sys\nsys.path[:] = [p for p in sys.path if 'site-packages' not in p]\n" + source
         )
     elif case == "wrong_version":
-        source = source.replace('EXPECTED_VERSION = "0.2.0.dev4"', 'EXPECTED_VERSION = "0.2.0"')
+        source = source.replace('EXPECTED_VERSION = "0.2.0.dev5"', 'EXPECTED_VERSION = "0.2.0"')
     elif case == "source_shadow":
         source = (
             f"import sys\nsys.path.insert(0, {str(PACKAGE / 'src')!r})\n"
@@ -247,7 +247,7 @@ def test_strict_notebook_rejects_editable_installation_metadata(installed_wheels
         "from pathlib import Path\n"
         "dist = importlib.metadata.distribution('lakehouse-framework')\n"
         "path = Path(dist.locate_file(\n"
-        "    'lakehouse_framework-0.2.0.dev4.dist-info/direct_url.json'))\n"
+        "    'lakehouse_framework-0.2.0.dev5.dist-info/direct_url.json'))\n"
         "original = path.read_bytes()\n"
         'path.write_text(\'{"dir_info": {"editable": true}}\')\n'
         "try:\n"
@@ -388,7 +388,7 @@ def test_verifier_still_detects_modified_installed_sources(installed_wheels):
         "path.write_bytes(original + b'\\n# Changed installation\\n')\n"
         "try:\n"
         f"    verify = runpy.run_path({str(VERIFIER)!r})['check_installed']\n"
-        f"    verify(Path({str(first)!r}), '0.2.0.dev4', "
+        f"    verify(Path({str(first)!r}), '0.2.0.dev5', "
         f"expected_source=Path({str(first.parent / 'expected-source')!r}))\n"
         "finally:\n    path.write_bytes(original)\n"
     )

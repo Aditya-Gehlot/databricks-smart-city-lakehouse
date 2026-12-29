@@ -8,7 +8,7 @@ import lakehouse_framework
 
 
 def test_distribution_version_matches_single_source():
-    assert lakehouse_framework.__version__ == "0.2.0.dev4"
+    assert lakehouse_framework.__version__ == "0.2.0.dev5"
     assert importlib.metadata.version("lakehouse-framework") == lakehouse_framework.__version__
 
 
