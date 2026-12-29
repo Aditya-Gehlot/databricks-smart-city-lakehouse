@@ -71,3 +71,44 @@ def test_existing_framework_coverage_policy_is_still_ninety():
         tomllib.loads(path.read_text())["tool"]["coverage"]["report"]["fail_under"]
         == 90
     )
+
+
+def test_combination_preserves_measured_lines_with_relative_paths(
+    tmp_path, monkeypatch
+):
+    import runpy
+
+    from coverage import Coverage
+
+    import deployment.coverage_report as module
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.chdir(tmp_path)
+    project = tmp_path / "packages/lakehouse_framework"
+    source = project / "src/lakehouse_framework/__init__.py"
+    source.parent.mkdir(parents=True)
+    content = b"answer = 42\n"
+    source.write_bytes(content)
+    config = project / "pyproject.toml"
+    config.write_text(
+        "[tool.coverage.run]\nrelative_files = true\n"
+        "[tool.coverage.report]\nfail_under = 90\n"
+    )
+    data = tmp_path / "local-coverage"
+    measured = Coverage(config_file=str(config), data_file=str(data), branch=True)
+    measured.start()
+    runpy.run_path(str(source))
+    measured.stop()
+    measured.save()
+    manifest = {
+        "wheel": {"sha256": "synthetic-unit-fixture"},
+        "source_sha256": {
+            "lakehouse_framework/__init__.py": hashlib.sha256(content).hexdigest()
+        },
+    }
+    synthetic_contract = {
+        "status": "passed",
+        "wheel_sha256": "synthetic-unit-fixture",
+        "coverage": {},
+    }
+    assert combine([data], synthetic_contract, manifest, tmp_path / "combined") == 100

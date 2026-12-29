@@ -42,7 +42,7 @@ def combine(local_data, runtime_result, manifest, output):
             raise ValueError(
                 "Working source differs from committed runtime source: " + module
             )
-        sources[module] = str(path.resolve())
+        sources[module] = str(path.relative_to(ROOT))
     arcs = {path: set() for path in sources.values()}
     for filename in local_data:
         data = CoverageData(basename=str(Path(filename).resolve()))
