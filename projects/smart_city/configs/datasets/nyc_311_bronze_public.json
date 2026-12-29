@@ -1,0 +1,31 @@
+{
+  "name": "nyc_311_public",
+  "source": {
+    "type": "file",
+    "path": "/Volumes/smartcity_dev/config/framework_artifacts/bronze_milestone/fixtures/public/nyc_311_public_sample.json",
+    "format": "json",
+    "options": {}
+  },
+  "destination": {
+    "table": "smartcity_dev.bronze.acceptance_nyc_311_public",
+    "write_mode": "append"
+  },
+  "execution": {
+    "parameters": {
+      "profiling": {
+        "distinct": "exact",
+        "duplicates": true
+      },
+      "discovery": {
+        "max_files": 100,
+        "pattern": "*.json"
+      }
+    }
+  },
+  "metadata": {
+    "project": "smart_city",
+    "data_classification": "genuine_public_data",
+    "publisher": "NYC Open Data",
+    "purpose": "development_acceptance"
+  }
+}

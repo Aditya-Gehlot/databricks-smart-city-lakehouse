@@ -1,0 +1,55 @@
+{
+  "profile": "smartcity-dev",
+  "host": "https://dbc-55a80da0-202b.cloud.databricks.com",
+  "catalog": "smartcity_dev",
+  "schema": "config",
+  "volume": "framework_artifacts",
+  "approved_commit": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+  "package_version": "0.2.0.dev3",
+  "artifact_directory": "packages/lakehouse_framework/dist/bronze-0.2.0.dev3-31a5688f",
+  "volume_subdirectory": "wheels/bronze-0.2.0.dev3-31a5688f",
+  "workspace_root": "/Shared/smartcity_dev_verification",
+  "git_folder": "/Workspace/Users/{workspace_user}/databricks-smart-city-lakehouse",
+  "git_url": "https://github.com/Aditya-Gehlot/databricks-smart-city-lakehouse.git",
+  "git_branch": "develop",
+  "environment_version": "2",
+  "yaml_dependency": "PyYAML==6.0.5",
+  "task_timeout_seconds": 2400,
+  "configuration_files": [
+    "base.json",
+    "environments/dev.json",
+    "datasets/nyc_taxi_csv_bronze_synthetic.json",
+    "datasets/nyc_311_json_bronze_synthetic.json",
+    "datasets/nyc_taxi_parquet_bronze_synthetic.json",
+    "datasets/nyc_311_bronze_public.json"
+  ],
+  "source_mode": "snapshot",
+  "source_snapshot_directory": ".databricks/snapshots/bronze-0.2.0.dev3-31a5688f",
+  "verification_kind": "bronze",
+  "additional_files": [
+    {
+      "source": "projects/smart_city/fixtures/nyc_taxi_synthetic.csv",
+      "destination": "fixtures/nyc_taxi_synthetic.csv"
+    },
+    {
+      "source": "projects/smart_city/fixtures/nyc_311_synthetic.json",
+      "destination": "fixtures/nyc_311_synthetic.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/nyc_taxi_synthetic.parquet",
+      "destination": "fixtures/nyc_taxi_synthetic.parquet"
+    },
+    {
+      "source": "projects/smart_city/fixtures/acceptance/malformed.json",
+      "destination": "fixtures/acceptance/malformed.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/public/nyc_311_public_sample.json",
+      "destination": "fixtures/public/nyc_311_public_sample.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/public/nyc_311_public_sample.provenance.json",
+      "destination": "fixtures/public/nyc_311_public_sample.provenance.json"
+    }
+  ]
+}

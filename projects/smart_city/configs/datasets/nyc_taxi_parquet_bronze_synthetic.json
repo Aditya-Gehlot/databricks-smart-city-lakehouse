@@ -1,0 +1,30 @@
+{
+  "name": "nyc_taxi_parquet",
+  "source": {
+    "type": "file",
+    "path": "/Volumes/smartcity_dev/config/framework_artifacts/bronze_milestone/fixtures/nyc_taxi_synthetic.parquet",
+    "format": "parquet",
+    "options": {}
+  },
+  "destination": {
+    "table": "smartcity_dev.bronze.acceptance_nyc_taxi_parquet",
+    "write_mode": "append"
+  },
+  "execution": {
+    "parameters": {
+      "profiling": {
+        "distinct": "exact",
+        "duplicates": true
+      },
+      "discovery": {
+        "max_files": 100,
+        "pattern": "*.parquet"
+      }
+    }
+  },
+  "metadata": {
+    "project": "smart_city",
+    "data_classification": "synthetic",
+    "purpose": "development_acceptance"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "nyc_taxi_synthetic",
+  "source": {"type": "file", "path": "projects/smart_city/fixtures/nyc_taxi_synthetic.csv", "format": "csv", "options": {"header": true, "inferSchema": true}},
+  "destination": {"table": "example_catalog.bronze.nyc_taxi_synthetic"},
+  "metadata": {"synthetic": true, "owner": "smart_city", "ingestion_policy": {"mode": "batch", "purpose": "profiling_only"}}
+}
