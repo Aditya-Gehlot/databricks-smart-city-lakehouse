@@ -42,6 +42,7 @@ class _DeltaTable:
     def __init__(self, spark, table: str) -> None:
         self.spark = spark
         self.table = _quoted_table(table)
+        self.table_name = table
 
     def setup(self) -> None:
         try:
