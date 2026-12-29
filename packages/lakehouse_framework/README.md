@@ -7,7 +7,7 @@ The version is defined only in `src/lakehouse_framework/__init__.py`.
 Implemented: exceptions, string enums, syntax validators, IDs, UTC timestamps,
 column normalization, safe diagnostics, JSON conversion, execution context and
 configuration loading, merging, models, environment selection and validation.
-Development version `0.2.0.dev3` additionally implements structured logging, audit
+The preceding `0.2.0.dev3` milestone additionally implements structured logging, audit
 lifecycle records, a configuration-backed registry, optional injected-Spark Delta
 adapters, native file discovery, Spark schema inspection and aggregate profiling.
 The initial reusable batch file engine and Delta profile persistence are implemented.
@@ -34,8 +34,8 @@ python -m pip install -e ".[dev]"
 python -m pytest
 python -m ruff check .
 $packageBuildId = [guid]::NewGuid().ToString('N').Substring(0,8)
-python -m build --wheel --outdir "dist/milestone-0.2.0.dev3-$packageBuildId"
-python -I scripts/verify_wheel.py "dist/milestone-0.2.0.dev3-$packageBuildId/lakehouse_framework-0.2.0.dev3-py3-none-any.whl"
+python -m build --wheel --outdir "dist/milestone-0.2.0.dev4-$packageBuildId"
+python -I scripts/verify_wheel.py "dist/milestone-0.2.0.dev4-$packageBuildId/lakehouse_framework-0.2.0.dev4-py3-none-any.whl"
 ```
 
 Use a virtual environment for development. Install the resulting wheel without
@@ -47,3 +47,5 @@ See [the grouped milestone guide](../../docs/foundation_profiling_milestone.md) 
 the new interfaces, synthetic end-to-end notebook, optional Spark tests and Delta
 setup. Base imports remain Spark-independent; install `[spark-test]` only in an
 isolated local testing environment, never on Databricks Serverless.
+
+Current `0.2.0.dev4` adds opt-in incremental tracking, replay/recovery, count reconciliation and JSON Lines quarantine. Actual Serverless verification passed; see [the contracts](../../docs/incremental_ingestion.md) and [runtime receipt](../../docs/incremental_runtime_verification.md). Existing append behavior remains available.

@@ -206,3 +206,26 @@ directories. After review and approval, use normal committed-source mode for a
 release build. No git staging, commit, push, reset or merge is part of snapshots.
 
 Published evidence redacts workspace user paths; original receipts remain in the ignored local archive. The `{workspace_user}` Git folder setting is resolved with Spark current_user at runtime. Existing interactive Git notebook edits are exported under `.databricks/workspace-preserved` and remain untouched.
+
+## Incremental acceptance milestone
+
+`incremental-dev.json` selects the consolidated `0.2.0.dev4` snapshot and
+`verification_kind=incremental`. Its independent notebook passed actual Serverless
+acceptance, including Delta controls, repeat skip, changed/new input, intentional
+replay, quarantine, retry/recovery and injected post-write control failures. All
+new fixtures are synthetic. A deliberately partial write is retained and blocked
+for investigation. No workspace Git edits or historical artifacts were overwritten.
+
+Resume result collection with the existing commands:
+
+```powershell
+.\.venv\Scripts\python.exe -m deployment.deploy collect --settings deployment/incremental-dev.json --state .databricks/deployments/incremental.json
+.\.venv\Scripts\python.exe -m deployment.deploy verify --settings deployment/incremental-dev.json --state .databricks/deployments/incremental.json
+```
+
+For future changes, increment the development version, choose new snapshot/artifact
+directories and a fresh state, then run snapshot/build/deploy/wait. The published
+settings document this immutable historical run. After cloning, its ignored local
+state/snapshot/build outputs must be supplied or a fresh deployment prepared.
+See [the contracts](../docs/incremental_ingestion.md) and
+[verified runtime record](../docs/incremental_runtime_verification.md).

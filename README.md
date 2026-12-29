@@ -7,13 +7,17 @@ Python framework and a separate Smart City implementation. The planned platform
 will process transportation, public service, weather, demographic and geographical
 data to produce city-level insights.
 
-**Current development:** `0.2.0.dev3` on `feature/foundation-discovery-profiling`,
-based on approved Step 1.5 commit `9cfb5b5` plus a checksummed development-source
-snapshot. The milestone integrates structured logging, execution audit, registry
-and Delta controls, Volume file discovery, Spark schema inspection and profiling,
-and reusable CSV/JSON/Parquet batch ingestion. It includes a dedicated Bronze
-acceptance workflow with three synthetic fixtures and a separate four-record
-genuine NYC Open Data 311 sample. Actual Databricks Serverless acceptance passed on 29 December 2026.
+**Current development:** `0.2.0.dev4` on `feature/incremental-ingestion-recovery`,
+from pushed clean baseline `0b9f48b`. File tracking, incremental selection,
+replay/recovery, count reconciliation and JSON Lines quarantine passed actual
+Databricks Serverless acceptance. The eight uploaded artifacts and all 39 packaged
+modules were verified. This milestone uses synthetic fixtures only.
+See [the contracts](docs/incremental_ingestion.md) and
+[actual runtime results](docs/incremental_runtime_verification.md).
+
+The preceding `0.2.0.dev3` foundation/profiling/initial Bronze milestone also passed
+Serverless acceptance, including three synthetic fixtures and a separate genuine
+four-record NYC 311 sample. Its historical artifacts and results are preserved.
 
 Step 1.4 remains accepted. Step 1.5 passed actual automated Databricks verification
 on 29 December 2026; see [its acceptance record](docs/step15_automated_verification.md).
@@ -32,7 +36,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -c packages/lakehouse_framework/pyproject.toml packages/lakehouse_framework/tests
 .\.venv\Scripts\python.exe -m ruff check packages/lakehouse_framework
 $milestoneBuildId = [guid]::NewGuid().ToString('N').Substring(0,8)
-.\.venv\Scripts\python.exe -m build --wheel --outdir "packages/lakehouse_framework/dist/milestone-0.2.0.dev3-$milestoneBuildId" packages/lakehouse_framework
+.\.venv\Scripts\python.exe -m build --wheel --outdir "packages/lakehouse_framework/dist/milestone-0.2.0.dev4-$milestoneBuildId" packages/lakehouse_framework
 ```
 
 The base package has **no third-party runtime dependencies**. Spark is injected by
@@ -147,7 +151,7 @@ acceptance is captured by the deployment notebooks and runtime receipts. `resour
 - [x] Phase 2 - Native file discovery, CSV/JSON/Parquet schema inspection and persisted profiling
 - [ ] Phase 3 - In progress: initial reusable batch file engine delivered; broader ingestion remains
 - [ ] Phase 4 - In progress: first working Bronze Delta pipeline delivered; broader source coverage remains
-- [ ] Phase 5 - Data quality framework
+- [ ] Phase 5 - Quality rules remain planned; initial JSON Lines quarantine verified
 - [ ] Phase 6 - Silver transformations
 - [ ] Phase 7 - Document processing
 - [ ] Phase 8 - Gold modeling
@@ -166,11 +170,12 @@ acceptance is captured by the deployment notebooks and runtime receipts. `resour
 | Phase 2 - Discovery, schema inspection and profiling | Completed for requested native Volume CSV/JSON/Parquet scope; profiles/inventories persisted to Delta |
 | Initial Phase 3 - Reusable batch file ingestion | Delivered; append and create-only behavior, metadata and controlled failures verified |
 | Initial Phase 4 - First Bronze pipeline | Delivered; four datasets processed twice, including a genuine NYC 311 sample; source/destination counts verified |
+| Incremental ingestion milestone | Delivered and Databricks-verified: file ledger, repeat suppression, explicit replay/recovery, count reconciliation and initial JSON Lines quarantine; 16 dedicated Delta tables |
 
-The consolidated final artifact is `0.2.0.dev3`, with 34 verified modules, 14
+The earlier consolidated Bronze artifact is `0.2.0.dev3`, with 34 verified modules, 14
 checksummed uploaded files and actual Serverless acceptance. Each main source has
 four rows; append produced four then eight Bronze rows. Nine successful and three
-controlled failed executions produced 24 audit lifecycle events. There is no
+controlled failed executions produced 24 audit lifecycle events. That earlier artifact has no
 exactly-once or file-deduplication guarantee.
 
 [Successful runtime record and all created tables](docs/bronze_runtime_verification.md)
@@ -179,8 +184,12 @@ contains the actual job/run link, schemas, profiles, tests and checksum. The
 retained and corrected in the newly versioned final artifact. Historical Step 1.4
 and Step 1.5 evidence remains unchanged.
 
-Next: design processed-file tracking and replay/reconciliation, implement rejected
-row quarantine/data quality, then extend source-specific incremental Bronze
-coverage. Production REST ingestion, streaming, Auto Loader, schema evolution,
+Processed-file tracking, replay/recovery, count reconciliation and initial JSON
+Lines quarantine are now delivered and Databricks-verified in `0.2.0.dev4`. The
+unchanged-file repeat added zero rows; explicit changed-version and replay policies
+appended intentionally. One controlled partial-write mismatch remains blocked for
+investigation. Full ingestion and data quality phases remain incomplete. Next:
+implement scoped quality rules and controlled quarantine remediation, then extend
+source-specific incremental Bronze coverage. Production REST ingestion, streaming, Auto Loader, schema evolution,
 Silver/Gold and production schedules remain later milestones. No production
 readiness or completion of the full Phase 3/4 scope is claimed.
