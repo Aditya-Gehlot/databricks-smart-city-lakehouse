@@ -1,5 +1,10 @@
 # Databricks framework verification
 
+The current `0.2.0.dev3` development milestone uses the
+[foundation/profiling setup and acceptance guide](foundation_profiling_milestone.md).
+The earlier Step 1.4 artifact and owner evidence referenced below remain historical;
+use its approved commit for the separate 0.1.0 verification notebooks.
+
 These are repeatable manual verification instructions. The project owner reported
 actual Databricks Serverless artifact verification and successful execution of both
 Spark demonstrations on 24 December 2026. See the
@@ -15,7 +20,7 @@ environment. The framework uses standard-library Python only and produces a
 `py3-none-any` wheel without native extensions or mandatory PySpark dependencies.
 It needs no paid feature, cluster init script, persistent table or Databricks API call.
 
-The documented Serverless environment 2 uses Python 3.11.10; environments 3–6
+The documented Serverless environment 2 uses Python 3.11.10; environments 3â€“6
 use Python 3.12.3. Environment 1 uses Python 3.10 and is outside this package's
 supported range. Confirm the selected workspace environment before running.
 See [Databricks environment versions](https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/).

@@ -23,7 +23,7 @@ from lakehouse_framework.common.constants import (
             {"pending", "running", "success", "failed", "partial_success", "skipped"},
         ),
         (DataQualityAction, {"warn", "quarantine", "fail"}),
-        (WriteMode, {"append", "overwrite", "merge"}),
+        (WriteMode, {"append", "errorifexists", "overwrite", "merge"}),
         (DataLayer, {"landing", "bronze", "silver", "gold"}),
         (Environment, {"dev", "test", "prod"}),
     ],

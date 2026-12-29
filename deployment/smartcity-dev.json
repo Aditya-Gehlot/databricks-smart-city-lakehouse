@@ -1,0 +1,26 @@
+{
+  "profile": "smartcity-dev",
+  "host": "https://dbc-55a80da0-202b.cloud.databricks.com",
+  "catalog": "smartcity_dev",
+  "schema": "config",
+  "volume": "framework_artifacts",
+  "approved_commit": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+  "package_version": "0.1.0",
+  "artifact_directory": "packages/lakehouse_framework/dist/approved-step15-9cfb5b5-a8af3caa",
+  "volume_subdirectory": "wheels/approved-step15-9cfb5b5-a8af3caa",
+  "workspace_root": "/Shared/smartcity_dev_verification",
+  "git_folder": "/Workspace/Users/{workspace_user}/databricks-smart-city-lakehouse",
+  "git_url": "https://github.com/Aditya-Gehlot/databricks-smart-city-lakehouse.git",
+  "git_branch": "develop",
+  "environment_version": "2",
+  "yaml_dependency": "PyYAML==6.0.5",
+  "task_timeout_seconds": 1200,
+  "configuration_files": [
+    "base.json",
+    "datasets/nyc_311.json",
+    "datasets/nyc_taxi.yaml",
+    "environments/dev.json",
+    "environments/test.json",
+    "environments/prod.json"
+  ]
+}

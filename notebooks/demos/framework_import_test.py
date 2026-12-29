@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 IMPORT_MODE = "development"  # Change to "wheel" after installing the wheel and restarting Python.
-EXPECTED_VERSION = "0.1.0"
+EXPECTED_VERSION = "0.2.0.dev4"
 
 if IMPORT_MODE not in {"development", "wheel"}:
     raise ValueError('IMPORT_MODE must be "development" or "wheel".')
@@ -104,7 +104,10 @@ from lakehouse_framework.common import (
     normalize_column_names,
 )
 from lakehouse_framework.common.exceptions import ValidationError
-from lakehouse_framework.common.validators import validate_file_format, validate_table_identifier
+from lakehouse_framework.common.validators import (
+    validate_file_format,
+    validate_table_identifier,
+)
 
 print("Framework version:", lakehouse_framework.__version__)
 print("Imported from:", lakehouse_framework.__file__)
@@ -131,7 +134,10 @@ context = ExecutionContext(
     metadata={"record_count": 2, "connection": {"api_token": "demo-only-placeholder"}},
 )
 print("Format:", validate_file_format("csv"))
-print("Table name:", validate_table_identifier("example_catalog.example_schema.example_table"))
+print(
+    "Table name:",
+    validate_table_identifier("example_catalog.example_schema.example_table"),
+)
 columns = normalize_column_names(["Record ID", "DisplayName"])
 print("Normalized columns:", columns)
 print(json.dumps(context.to_dict(), indent=2))

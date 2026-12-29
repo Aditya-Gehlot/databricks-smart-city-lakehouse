@@ -1,0 +1,33 @@
+{
+  "name": "nyc_taxi_csv",
+  "source": {
+    "type": "file",
+    "path": "/Volumes/smartcity_dev/config/framework_artifacts/bronze_milestone/fixtures/nyc_taxi_synthetic.csv",
+    "format": "csv",
+    "options": {
+      "header": true,
+      "inferSchema": true
+    }
+  },
+  "destination": {
+    "table": "smartcity_dev.bronze.acceptance_nyc_taxi_csv",
+    "write_mode": "append"
+  },
+  "execution": {
+    "parameters": {
+      "profiling": {
+        "distinct": "exact",
+        "duplicates": true
+      },
+      "discovery": {
+        "max_files": 100,
+        "pattern": "*.csv"
+      }
+    }
+  },
+  "metadata": {
+    "project": "smart_city",
+    "data_classification": "synthetic",
+    "purpose": "development_acceptance"
+  }
+}

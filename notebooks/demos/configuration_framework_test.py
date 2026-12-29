@@ -1,8 +1,8 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Configuration framework verification — Step 1.5
+# MAGIC # Configuration framework verification â€” Step 1.5
 # MAGIC Install the newly built framework wheel in the standard Serverless Environment
-# MAGIC pane, Apply, and restart Python. Version remains 0.1.0; reset cached dependencies
+# MAGIC pane, Apply, and restart Python. Version remains 0.2.0.dev4; reset cached dependencies
 # MAGIC when replacing an older same-version wheel. This notebook uses strict installed
 # MAGIC distribution verification, with no repository-source fallback.
 # MAGIC JSON/in-memory examples need only the base wheel. YAML examples additionally
@@ -39,8 +39,10 @@ if (
 import lakehouse_framework
 import lakehouse_framework.config
 
-if distribution.version != "0.1.0" or lakehouse_framework.__version__ != "0.1.0":
-    raise RuntimeError("Expected framework version 0.1.0. Install the intended wheel and restart.")
+if distribution.version != "0.2.0.dev4" or lakehouse_framework.__version__ != "0.2.0.dev4":
+    raise RuntimeError(
+        "Expected framework version 0.2.0.dev4. Install the intended wheel and restart."
+    )
 for module in (lakehouse_framework, lakehouse_framework.config):
     relative = module.__name__.replace(".", "/") + "/__init__.py"
     if Path(module.__file__).resolve() != Path(distribution.locate_file(relative)).resolve():
@@ -66,7 +68,11 @@ for module_name, module in tuple(sys.modules.items()):
         if not Path(module.__file__).resolve().is_relative_to(package_directory):
             raise RuntimeError("Mixed framework imports detected. Restart Python and rerun.")
 
-from lakehouse_framework.config import ConfigurationLoader, ConfigurationManager, SecretReference
+from lakehouse_framework.config import (
+    ConfigurationLoader,
+    ConfigurationManager,
+    SecretReference,
+)
 
 print("Strict installed configuration framework verification passed.")
 print("Framework version:", lakehouse_framework.__version__)

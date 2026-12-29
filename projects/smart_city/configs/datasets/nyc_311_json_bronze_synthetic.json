@@ -1,0 +1,31 @@
+{
+  "name": "nyc_311_json",
+  "source": {
+    "type": "file",
+    "path": "/Volumes/smartcity_dev/config/framework_artifacts/bronze_milestone/fixtures/nyc_311_synthetic.json",
+    "format": "json",
+    "options": {}
+  },
+  "destination": {
+    "table": "smartcity_dev.bronze.acceptance_nyc_311_json",
+    "write_mode": "append"
+  },
+  "execution": {
+    "parameters": {
+      "profiling": {
+        "distinct": "exact",
+        "duplicates": true
+      },
+      "discovery": {
+        "max_files": 100,
+        "pattern": "*.json"
+      },
+      "schema_ddl": "request_id LONG, borough STRING, complaint_type STRING, resolution_hours DOUBLE"
+    }
+  },
+  "metadata": {
+    "project": "smart_city",
+    "data_classification": "synthetic",
+    "purpose": "development_acceptance"
+  }
+}

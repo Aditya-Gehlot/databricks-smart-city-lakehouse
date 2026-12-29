@@ -1,0 +1,15 @@
+{
+  "classification": "genuine_public_data",
+  "source_url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24limit=4&%24select=unique_key%2Cagency%2Ccomplaint_type%2Cborough&%24order=unique_key+DESC",
+  "retrieved_utc": "2026-12-29T07:12:48.066263+00:00",
+  "records": 4,
+  "fields": [
+    "unique_key",
+    "agency",
+    "complaint_type",
+    "borough"
+  ],
+  "transformations": "API JSON array converted losslessly to JSON Lines; no values invented",
+  "publisher": "NYC Open Data",
+  "dataset": "311 Service Requests 2020 to Present"
+}

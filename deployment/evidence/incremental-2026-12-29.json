@@ -1,0 +1,2584 @@
+{
+  "connection": {
+    "host": "https://dbc-55a80da0-202b.cloud.databricks.com",
+    "authenticated": true,
+    "catalogs": [
+      "metastore",
+      "samples",
+      "smartcity_dev",
+      "system",
+      "workspace"
+    ],
+    "schemas": [
+      "audit",
+      "bronze",
+      "checkpoints",
+      "config",
+      "default",
+      "gold",
+      "information_schema",
+      "landing",
+      "quarantine",
+      "silver"
+    ],
+    "volumes": [
+      "smartcity_dev.config.framework_artifacts"
+    ],
+    "volume_read": true,
+    "volume_entries": [
+      "/Volumes/smartcity_dev/config/framework_artifacts/wheels/"
+    ],
+    "jobs_list": true,
+    "existing_job_count": 5,
+    "repos_api": [],
+    "git_cli_folders": [
+      "/Users/[workspace-user]/databricks-smart-city-lakehouse"
+    ],
+    "workspace_list": true
+  },
+  "source_verification": {
+    "source_mode": "snapshot",
+    "snapshot_sha256": "1117bb539b0acedaf2321567831d0b0bc68d4781766dfa0930c73f1b2809b83f",
+    "commit": "0b9f48be015188e00a3a06a349d89fc84d04a828",
+    "version": "0.2.0.dev4",
+    "modules": 39,
+    "wheel_sha256": "4dbd3d893d148992ece44df38c8a3b5d58ed2d07001de9a958852205b8b116e4",
+    "status": "passed"
+  },
+  "job_id": 226606687727516,
+  "run_id": 450270178703465,
+  "runtime": {
+    "run_id": 450270178703465,
+    "url": "https://dbc-55a80da0-202b.cloud.databricks.com/?o=7474654410532212#job/226606687727516/run/450270178703465",
+    "state": {
+      "life_cycle_state": "TERMINATED",
+      "result_state": "SUCCESS",
+      "state_message": "",
+      "user_cancelled_or_timedout": false
+    },
+    "tasks": [
+      {
+        "task": "incremental_integration",
+        "run_id": 228578537149466,
+        "state": {
+          "life_cycle_state": "TERMINATED",
+          "result_state": "SUCCESS",
+          "state_message": "",
+          "user_cancelled_or_timedout": false
+        },
+        "result": {
+          "status": "passed",
+          "check": "incremental_integration",
+          "classification": "synthetic_only",
+          "version": "0.2.0.dev4",
+          "wheel_sha256": "4dbd3d893d148992ece44df38c8a3b5d58ed2d07001de9a958852205b8b116e4",
+          "module_count": 39,
+          "verified_artifacts": 8,
+          "python": "3.11.10",
+          "spark": "4.2.0",
+          "tables": {
+            "audit": "smartcity_dev.config.acceptance_incremental_20261229t091935z_6f387586_audit",
+            "registry": "smartcity_dev.config.acceptance_incremental_20261229t091935z_6f387586_registry",
+            "profiles": "smartcity_dev.config.acceptance_incremental_20261229t091935z_6f387586_profiles",
+            "tracker": "smartcity_dev.config.acceptance_incremental_20261229t091935z_6f387586_tracker",
+            "reconciliation": "smartcity_dev.config.acceptance_incremental_20261229t091935z_6f387586_reconciliation",
+            "quarantine": "smartcity_dev.quarantine.acceptance_incremental_20261229t091935z_6f387586_records",
+            "main": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_main",
+            "mixed": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_mixed",
+            "retry": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_retry",
+            "late": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_late",
+            "audit_failure": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_audit_failure",
+            "mismatch": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_mismatch",
+            "empty": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_empty",
+            "csv": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_csv",
+            "parquet": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_parquet",
+            "interrupted": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_interrupted"
+          },
+          "table_counts": {
+            "audit": 44,
+            "registry": 11,
+            "profiles": 11,
+            "tracker": 73,
+            "reconciliation": 21,
+            "quarantine": 3,
+            "main": 16,
+            "mixed": 2,
+            "retry": 1,
+            "late": 4,
+            "audit_failure": 4,
+            "mismatch": 3,
+            "empty": 0,
+            "csv": 4,
+            "parquet": 4,
+            "interrupted": 4
+          },
+          "scenarios": {
+            "new_and_unchanged": {
+              "first": {
+                "dataset_name": "main",
+                "attempts": [
+                  {
+                    "event_id": "909b4c88-f184-4c99-af4a-afa2f6c64de6",
+                    "event_at": "2026-12-29T09:21:45.850772Z",
+                    "attempt_id": "7375cc15-3aed-446a-9728-638d5c181584",
+                    "environment": "dev",
+                    "dataset_name": "main",
+                    "identity": {
+                      "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T091935Z-6f387586/landing/first.json",
+                      "file_id": "30674a4159a4a40f91949156526955ffd365652a2aa20b71642fd75fdd041d04",
+                      "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                      "identity_kind": "sha256",
+                      "size_bytes": 340,
+                      "modified_at": "2026-12-29T09:21:11.000000Z",
+                      "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+                    },
+                    "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_main",
+                    "first_discovered_at": "2026-12-29T09:21:21.040378Z",
+                    "run_id": "95d72ef0-9e22-4a07-a786-7337af00279b",
+                    "batch_id": "43043868-a38f-495d-bf4c-706f3530cee6",
+                    "status": "SUCCEEDED",
+                    "phase": "COMPLETE",
+                    "previous_attempt_id": null,
+                    "replay_reason": null,
+                    "retry_count": 0,
+                    "source_records": 4,
+                    "parsed_records": 4,
+                    "accepted_records": 4,
+                    "rejected_records": 0,
+                    "completed_at": "2026-12-29T09:21:45.850738Z",
+                    "failure_type": null,
+                    "sequence": 5,
+                    "selection_reason": "new",
+                    "data_attempt_id": "7375cc15-3aed-446a-9728-638d5c181584"
+                  }
+                ],
+                "skipped_files": 0,
+                "accepted_records": 4,
+                "rejected_records": 0,
+                "audit": {
+                  "event_id": "6183c146-48bc-457f-a033-aa1d2d6a2c9a",
+                  "run_id": "95d72ef0-9e22-4a07-a786-7337af00279b",
+                  "batch_id": "43043868-a38f-495d-bf4c-706f3530cee6",
+                  "dataset_name": "main",
+                  "component": "batch",
+                  "environment": "dev",
+                  "status": "success",
+                  "started_at": "2026-12-29T09:21:18.183234Z",
+                  "completed_at": "2026-12-29T09:21:43.992608Z",
+                  "duration_seconds": 25.809375600999942,
+                  "processed_records": 4,
+                  "successful_records": 4,
+                  "rejected_records": 0,
+                  "failure_type": null,
+                  "metadata_json": "{}"
+                }
+              },
+              "repeat": {
+                "dataset_name": "main",
+                "attempts": [
+                  {
+                    "event_id": "24a742dd-cc50-408c-9b93-41b7a80c1b9a",
+                    "event_at": "2026-12-29T09:21:55.982738Z",
+                    "attempt_id": "26398d04-f288-4816-8760-614889e4b33b",
+                    "environment": "dev",
+                    "dataset_name": "main",
+                    "identity": {
+                      "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T091935Z-6f387586/landing/first.json",
+                      "file_id": "30674a4159a4a40f91949156526955ffd365652a2aa20b71642fd75fdd041d04",
+                      "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                      "identity_kind": "sha256",
+                      "size_bytes": 340,
+                      "modified_at": "2026-12-29T09:21:11.000000Z",
+                      "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+                    },
+                    "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_main",
+                    "first_discovered_at": "2026-12-29T09:21:21.040378Z",
+                    "run_id": "0634628f-7dbe-4139-b97a-db4d61a8a6b8",
+                    "batch_id": "6c81167b-b6ad-43cb-97e7-4b2afeb97967",
+                    "status": "SKIPPED",
+                    "phase": "COMPLETE",
+                    "previous_attempt_id": "7375cc15-3aed-446a-9728-638d5c181584",
+                    "replay_reason": null,
+                    "retry_count": 0,
+                    "source_records": 0,
+                    "parsed_records": 0,
+                    "accepted_records": 0,
+                    "rejected_records": 0,
+                    "completed_at": "2026-12-29T09:21:55.982706Z",
+                    "failure_type": null,
+                    "sequence": 7,
+                    "selection_reason": "skip",
+                    "data_attempt_id": "7375cc15-3aed-446a-9728-638d5c181584"
+                  }
+                ],
+                "skipped_files": 1,
+                "accepted_records": 0,
+                "rejected_records": 0,
+                "audit": {
+                  "event_id": "a55a0ec7-05b7-4040-a7cc-20335a4bc7eb",
+                  "run_id": "0634628f-7dbe-4139-b97a-db4d61a8a6b8",
+                  "batch_id": "6c81167b-b6ad-43cb-97e7-4b2afeb97967",
+                  "dataset_name": "main",
+                  "component": "batch",
+                  "environment": "dev",
+                  "status": "success",
+                  "started_at": "2026-12-29T09:21:48.890285Z",
+                  "completed_at": "2026-12-29T09:22:01.418357Z",
+                  "duration_seconds": 12.528071597999997,
+                  "processed_records": 0,
+                  "successful_records": 0,
+                  "rejected_records": 0,
+                  "failure_type": null,
+                  "metadata_json": "{}"
+                }
+              },
+              "bronze_rows": 4
+            },
+            "new_path": {
+              "dataset_name": "main",
+              "attempts": [
+                {
+                  "event_id": "c5f75f63-5c0d-4c07-838e-cf3f27739864",
+                  "event_at": "2026-12-29T09:22:11.807663Z",
+                  "attempt_id": "1a45b181-d05d-4984-a11b-cae97c83c4cf",
+                  "environment": "dev",
+                  "dataset_name": "main",
+                  "identity": {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T091935Z-6f387586/landing/first.json",
+                    "file_id": "30674a4159a4a40f91949156526955ffd365652a2aa20b71642fd75fdd041d04",
+                    "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                    "identity_kind": "sha256",
+                    "size_bytes": 340,
+                    "modified_at": "2026-12-29T09:21:11.000000Z",
+                    "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+                  },
+                  "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_main",
+                  "first_discovered_at": "2026-12-29T09:21:21.040378Z",
+                  "run_id": "5d18a2f1-4520-4b95-9bce-0796dc679432",
+                  "batch_id": "abb799fa-aba6-42df-b3e8-674dd91cfa7f",
+                  "status": "SKIPPED",
+                  "phase": "COMPLETE",
+                  "previous_attempt_id": "26398d04-f288-4816-8760-614889e4b33b",
+                  "replay_reason": null,
+                  "retry_count": 0,
+                  "source_records": 0,
+                  "parsed_records": 0,
+                  "accepted_records": 0,
+                  "rejected_records": 0,
+                  "completed_at": "2026-12-29T09:22:11.807632Z",
+                  "failure_type": null,
+                  "sequence": 9,
+                  "selection_reason": "skip",
+                  "data_attempt_id": "7375cc15-3aed-446a-9728-638d5c181584"
+                },
+                {
+                  "event_id": "ff8a9a99-ab07-4ba0-b76f-8a32075066fe",
+                  "event_at": "2026-12-29T09:22:36.187670Z",
+                  "attempt_id": "d5786bca-c9c1-4d60-adc7-c5aee4a27004",
+                  "environment": "dev",
+                  "dataset_name": "main",
+                  "identity": {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T091935Z-6f387586/landing/second.json",
+                    "file_id": "1cd886a061fa6b2fdc1507d724d2db96ae811dbe51ac09b8d0e900a736962587",
+                    "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                    "identity_kind": "sha256",
+                    "size_bytes": 340,
+                    "modified_at": "2026-12-29T09:22:05.000000Z",
+                    "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+                  },
+                  "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_main",
+                  "first_discovered_at": "2026-12-29T09:22:17.038627Z",
+                  "run_id": "5d18a2f1-4520-4b95-9bce-0796dc679432",
+                  "batch_id": "abb799fa-aba6-42df-b3e8-674dd91cfa7f",
+                  "status": "SUCCEEDED",
+                  "phase": "COMPLETE",
+                  "previous_attempt_id": null,
+                  "replay_reason": null,
+                  "retry_count": 0,
+                  "source_records": 4,
+                  "parsed_records": 4,
+                  "accepted_records": 4,
+                  "rejected_records": 0,
+                  "completed_at": "2026-12-29T09:22:36.187640Z",
+                  "failure_type": null,
+                  "sequence": 5,
+                  "selection_reason": "new",
+                  "data_attempt_id": "d5786bca-c9c1-4d60-adc7-c5aee4a27004"
+                }
+              ],
+              "skipped_files": 1,
+              "accepted_records": 4,
+              "rejected_records": 0,
+              "audit": {
+                "event_id": "b7f07471-dae2-4fcb-9578-823cacefa736",
+                "run_id": "5d18a2f1-4520-4b95-9bce-0796dc679432",
+                "batch_id": "abb799fa-aba6-42df-b3e8-674dd91cfa7f",
+                "dataset_name": "main",
+                "component": "batch",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T09:22:05.025275Z",
+                "completed_at": "2026-12-29T09:22:34.349721Z",
+                "duration_seconds": 29.324445116999982,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{}"
+              }
+            },
+            "changed_rejected": {
+              "type": "IngestionError",
+              "code": null
+            },
+            "changed_accepted": {
+              "dataset_name": "main",
+              "attempts": [
+                {
+                  "event_id": "c461b36a-2155-40f0-882a-772fc25d332f",
+                  "event_at": "2026-12-29T09:23:12.402175Z",
+                  "attempt_id": "6d70f065-84c4-45fb-9fec-745aed16b9dd",
+                  "environment": "dev",
+                  "dataset_name": "main",
+                  "identity": {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T091935Z-6f387586/landing/first.json",
+                    "file_id": "30674a4159a4a40f91949156526955ffd365652a2aa20b71642fd75fdd041d04",
+                    "signature": "70c0ecee104c8982c22e6dccc946200115ffc263b73c2944f76fdd1c6ea8cbdd",
+                    "identity_kind": "sha256",
+                    "size_bytes": 368,
+                    "modified_at": "2026-12-29T09:22:40.000000Z",
+                    "fingerprint": "70c0ecee104c8982c22e6dccc946200115ffc263b73c2944f76fdd1c6ea8cbdd"
+                  },
+                  "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_main",
+                  "first_discovered_at": "2026-12-29T09:21:21.040378Z",
+                  "run_id": "c87776de-93b3-4d8a-9d9b-94031fd1753e",
+                  "batch_id": "8e1badce-97ae-4833-b3bc-a06c1b7dae00",
+                  "status": "SUCCEEDED",
+                  "phase": "COMPLETE",
+                  "previous_attempt_id": "1a45b181-d05d-4984-a11b-cae97c83c4cf",
+                  "replay_reason": null,
+                  "retry_count": 0,
+                  "source_records": 4,
+                  "parsed_records": 4,
+                  "accepted_records": 4,
+                  "rejected_records": 0,
+                  "completed_at": "2026-12-29T09:23:12.402143Z",
+                  "failure_type": null,
+                  "sequence": 15,
+                  "selection_reason": "changed",
+                  "data_attempt_id": "6d70f065-84c4-45fb-9fec-745aed16b9dd"
+                },
+                {
+                  "event_id": "a1736351-40e7-4de4-a0fb-887ae8b9200b",
+                  "event_at": "2026-12-29T09:23:06.195439Z",
+                  "attempt_id": "a54fcc65-f736-4b5c-a295-c6f8dd20c4a3",
+                  "environment": "dev",
+                  "dataset_name": "main",
+                  "identity": {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T091935Z-6f387586/landing/second.json",
+                    "file_id": "1cd886a061fa6b2fdc1507d724d2db96ae811dbe51ac09b8d0e900a736962587",
+                    "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                    "identity_kind": "sha256",
+                    "size_bytes": 340,
+                    "modified_at": "2026-12-29T09:22:05.000000Z",
+                    "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+                  },
+                  "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_main",
+                  "first_discovered_at": "2026-12-29T09:22:17.038627Z",
+                  "run_id": "c87776de-93b3-4d8a-9d9b-94031fd1753e",
+                  "batch_id": "8e1badce-97ae-4833-b3bc-a06c1b7dae00",
+                  "status": "SKIPPED",
+                  "phase": "COMPLETE",
+                  "previous_attempt_id": "d5786bca-c9c1-4d60-adc7-c5aee4a27004",
+                  "replay_reason": null,
+                  "retry_count": 0,
+                  "source_records": 0,
+                  "parsed_records": 0,
+                  "accepted_records": 0,
+                  "rejected_records": 0,
+                  "completed_at": "2026-12-29T09:23:06.195407Z",
+                  "failure_type": null,
+                  "sequence": 7,
+                  "selection_reason": "skip",
+                  "data_attempt_id": "d5786bca-c9c1-4d60-adc7-c5aee4a27004"
+                }
+              ],
+              "skipped_files": 1,
+              "accepted_records": 4,
+              "rejected_records": 0,
+              "audit": {
+                "event_id": "b48b3eaf-ffed-4249-b421-8da572b66f4b",
+                "run_id": "c87776de-93b3-4d8a-9d9b-94031fd1753e",
+                "batch_id": "8e1badce-97ae-4833-b3bc-a06c1b7dae00",
+                "dataset_name": "main",
+                "component": "batch",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T09:22:44.215055Z",
+                "completed_at": "2026-12-29T09:23:10.829405Z",
+                "duration_seconds": 26.614349245000085,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{}"
+              }
+            },
+            "intentional_replay": {
+              "dataset_name": "main",
+              "attempts": [
+                {
+                  "event_id": "a27a2768-2b36-4ba2-b82b-841d3f3c2fb5",
+                  "event_at": "2026-12-29T09:23:34.865488Z",
+                  "attempt_id": "1fe4f89b-77b7-4e97-b7db-d6e94ecb8ac7",
+                  "environment": "dev",
+                  "dataset_name": "main",
+                  "identity": {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T091935Z-6f387586/landing/first.json",
+                    "file_id": "30674a4159a4a40f91949156526955ffd365652a2aa20b71642fd75fdd041d04",
+                    "signature": "70c0ecee104c8982c22e6dccc946200115ffc263b73c2944f76fdd1c6ea8cbdd",
+                    "identity_kind": "sha256",
+                    "size_bytes": 368,
+                    "modified_at": "2026-12-29T09:22:40.000000Z",
+                    "fingerprint": "70c0ecee104c8982c22e6dccc946200115ffc263b73c2944f76fdd1c6ea8cbdd"
+                  },
+                  "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_main",
+                  "first_discovered_at": "2026-12-29T09:21:21.040378Z",
+                  "run_id": "ac5164b4-5d6d-425b-8ee7-96e1ae1bbec0",
+                  "batch_id": "4e9107f0-33f9-43c5-afdc-de7899121fc0",
+                  "status": "SUCCEEDED",
+                  "phase": "COMPLETE",
+                  "previous_attempt_id": "6d70f065-84c4-45fb-9fec-745aed16b9dd",
+                  "replay_reason": "Synthetic acceptance intentional replay",
+                  "retry_count": 0,
+                  "source_records": 4,
+                  "parsed_records": 4,
+                  "accepted_records": 4,
+                  "rejected_records": 0,
+                  "completed_at": "2026-12-29T09:23:34.865453Z",
+                  "failure_type": null,
+                  "sequence": 21,
+                  "selection_reason": "replay",
+                  "data_attempt_id": "1fe4f89b-77b7-4e97-b7db-d6e94ecb8ac7"
+                }
+              ],
+              "skipped_files": 0,
+              "accepted_records": 4,
+              "rejected_records": 0,
+              "audit": {
+                "event_id": "6e891c03-343c-4e95-bfd3-f4aae17943e5",
+                "run_id": "ac5164b4-5d6d-425b-8ee7-96e1ae1bbec0",
+                "batch_id": "4e9107f0-33f9-43c5-afdc-de7899121fc0",
+                "dataset_name": "main",
+                "component": "batch",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T09:23:15.237328Z",
+                "completed_at": "2026-12-29T09:23:33.157358Z",
+                "duration_seconds": 17.920031043999984,
+                "processed_records": 4,
+                "successful_records": 4,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{}"
+              }
+            },
+            "quarantine": {
+              "dataset_name": "mixed",
+              "attempts": [
+                {
+                  "event_id": "e47a033f-288a-4c1c-9492-1067296e812c",
+                  "event_at": "2026-12-29T09:24:02.526940Z",
+                  "attempt_id": "2cb06752-5eb5-4b23-8af3-d6bc7895694a",
+                  "environment": "dev",
+                  "dataset_name": "mixed",
+                  "identity": {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_mixed.json",
+                    "file_id": "6c33fd091bca2ef24aafeef761c9a3b5b3f213f04953ae07d9ab05cd75a336eb",
+                    "signature": "59e76a6abebc581d8ea748551cf29e50934b188cce808ed3cb0ec2a2bba8c2b9",
+                    "identity_kind": "sha256",
+                    "size_bytes": 233,
+                    "modified_at": "2026-12-29T09:20:09.000000Z",
+                    "fingerprint": "59e76a6abebc581d8ea748551cf29e50934b188cce808ed3cb0ec2a2bba8c2b9"
+                  },
+                  "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_mixed",
+                  "first_discovered_at": "2026-12-29T09:23:39.793597Z",
+                  "run_id": "01d7941e-4c97-4b7d-9f49-a0d35c9566fa",
+                  "batch_id": "a756a8bc-5571-4184-873f-058a60869798",
+                  "status": "SUCCEEDED",
+                  "phase": "COMPLETE",
+                  "previous_attempt_id": null,
+                  "replay_reason": null,
+                  "retry_count": 0,
+                  "source_records": 4,
+                  "parsed_records": 4,
+                  "accepted_records": 2,
+                  "rejected_records": 2,
+                  "completed_at": "2026-12-29T09:24:02.526855Z",
+                  "failure_type": null,
+                  "sequence": 5,
+                  "selection_reason": "new",
+                  "data_attempt_id": "2cb06752-5eb5-4b23-8af3-d6bc7895694a"
+                }
+              ],
+              "skipped_files": 0,
+              "accepted_records": 2,
+              "rejected_records": 2,
+              "audit": {
+                "event_id": "186129d4-23cc-4351-ae10-df2794b3e671",
+                "run_id": "01d7941e-4c97-4b7d-9f49-a0d35c9566fa",
+                "batch_id": "a756a8bc-5571-4184-873f-058a60869798",
+                "dataset_name": "mixed",
+                "component": "batch",
+                "environment": "dev",
+                "status": "partial_success",
+                "started_at": "2026-12-29T09:23:37.675107Z",
+                "completed_at": "2026-12-29T09:24:00.953344Z",
+                "duration_seconds": 23.278237576000038,
+                "processed_records": 4,
+                "successful_records": 2,
+                "rejected_records": 2,
+                "failure_type": null,
+                "metadata_json": "{}"
+              }
+            },
+            "strict_file_failure": {
+              "type": "IngestionError",
+              "code": null
+            },
+            "failed_retry": {
+              "dataset_name": "retry",
+              "attempts": [
+                {
+                  "event_id": "f569a098-b4c4-406d-ad82-1a4b0896cecf",
+                  "event_at": "2026-12-29T09:24:38.360053Z",
+                  "attempt_id": "b474e64a-6016-402f-8f85-cf865a46e984",
+                  "environment": "dev",
+                  "dataset_name": "retry",
+                  "identity": {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_failure.json",
+                    "file_id": "2fa6e572ad54e12aa847471aea6a3c7bc75bdf29e755fca31fbe43589103cc60",
+                    "signature": "ba24ebbdf882c75017b85054428f173f0608e22451c1645eed39a4d5f2fd2d85",
+                    "identity_kind": "sha256",
+                    "size_bytes": 87,
+                    "modified_at": "2026-12-29T09:20:12.000000Z",
+                    "fingerprint": "ba24ebbdf882c75017b85054428f173f0608e22451c1645eed39a4d5f2fd2d85"
+                  },
+                  "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_retry",
+                  "first_discovered_at": "2026-12-29T09:24:07.369375Z",
+                  "run_id": "bc19790f-1474-4e43-b10e-a0f2f357bc2b",
+                  "batch_id": "ab984ebb-66d1-4dd7-9d48-3b2a75f9dfa8",
+                  "status": "SUCCEEDED",
+                  "phase": "COMPLETE",
+                  "previous_attempt_id": "8d3f0596-2776-40f5-8af0-c2b043ff2d23",
+                  "replay_reason": null,
+                  "retry_count": 1,
+                  "source_records": 2,
+                  "parsed_records": 2,
+                  "accepted_records": 1,
+                  "rejected_records": 1,
+                  "completed_at": "2026-12-29T09:24:38.359982Z",
+                  "failure_type": null,
+                  "sequence": 8,
+                  "selection_reason": "retry",
+                  "data_attempt_id": "b474e64a-6016-402f-8f85-cf865a46e984"
+                }
+              ],
+              "skipped_files": 0,
+              "accepted_records": 1,
+              "rejected_records": 1,
+              "audit": {
+                "event_id": "cef8cfce-33d0-41fd-948a-d11e9ac64a4e",
+                "run_id": "bc19790f-1474-4e43-b10e-a0f2f357bc2b",
+                "batch_id": "ab984ebb-66d1-4dd7-9d48-3b2a75f9dfa8",
+                "dataset_name": "retry",
+                "component": "batch",
+                "environment": "dev",
+                "status": "partial_success",
+                "started_at": "2026-12-29T09:24:15.717057Z",
+                "completed_at": "2026-12-29T09:24:36.751189Z",
+                "duration_seconds": 21.03413194699999,
+                "processed_records": 2,
+                "successful_records": 1,
+                "rejected_records": 1,
+                "failure_type": null,
+                "metadata_json": "{}"
+              }
+            },
+            "post_bronze_tracker_failure": {
+              "type": "IngestionError",
+              "code": "RECONCILIATION_REQUIRED"
+            },
+            "uncertain_retry_blocked": {
+              "type": "IngestionError",
+              "code": "RECONCILIATION_REQUIRED"
+            },
+            "post_write_recovery": {
+              "before": {
+                "event_id": "7b9a9a80-db37-45f3-ae12-f2023f854d69",
+                "event_at": "2026-12-29T09:24:48.899839Z",
+                "attempt_id": "32feb425-48a9-4928-9b58-dcd96e2810ff",
+                "environment": "dev",
+                "dataset_name": "late",
+                "identity": {
+                  "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_four.json",
+                  "file_id": "5ffa60ef0d91f84302f43ddc0e082c29aa6c028621b3ae75373c88c8aaba1da7",
+                  "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                  "identity_kind": "sha256",
+                  "size_bytes": 340,
+                  "modified_at": "2026-12-29T09:20:06.000000Z",
+                  "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+                },
+                "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_late",
+                "first_discovered_at": "2026-12-29T09:24:42.951684Z",
+                "run_id": "6064b70c-ad6d-4f84-8a51-e8352a9e59a1",
+                "batch_id": "9f2b01b6-eaac-42b5-8ca7-0def76c2e8fd",
+                "status": "PROCESSING",
+                "phase": "WRITE_INTENT",
+                "previous_attempt_id": null,
+                "replay_reason": null,
+                "retry_count": 0,
+                "source_records": 4,
+                "parsed_records": 4,
+                "accepted_records": 4,
+                "rejected_records": 0,
+                "completed_at": null,
+                "failure_type": null,
+                "sequence": 2,
+                "selection_reason": "new",
+                "data_attempt_id": "32feb425-48a9-4928-9b58-dcd96e2810ff"
+              },
+              "after": {
+                "event_id": "096ad562-0772-4ec8-a6aa-7f93e0b1d5c0",
+                "event_at": "2026-12-29T09:25:06.942609Z",
+                "attempt_id": "32feb425-48a9-4928-9b58-dcd96e2810ff",
+                "environment": "dev",
+                "dataset_name": "late",
+                "identity": {
+                  "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_four.json",
+                  "file_id": "5ffa60ef0d91f84302f43ddc0e082c29aa6c028621b3ae75373c88c8aaba1da7",
+                  "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                  "identity_kind": "sha256",
+                  "size_bytes": 340,
+                  "modified_at": "2026-12-29T09:20:06.000000Z",
+                  "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+                },
+                "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_late",
+                "first_discovered_at": "2026-12-29T09:24:42.951684Z",
+                "run_id": "6064b70c-ad6d-4f84-8a51-e8352a9e59a1",
+                "batch_id": "9f2b01b6-eaac-42b5-8ca7-0def76c2e8fd",
+                "status": "SUCCEEDED",
+                "phase": "COMPLETE",
+                "previous_attempt_id": null,
+                "replay_reason": null,
+                "retry_count": 0,
+                "source_records": 4,
+                "parsed_records": 4,
+                "accepted_records": 4,
+                "rejected_records": 0,
+                "completed_at": "2026-12-29T09:25:06.942528Z",
+                "failure_type": null,
+                "sequence": 3,
+                "selection_reason": "new",
+                "data_attempt_id": "32feb425-48a9-4928-9b58-dcd96e2810ff"
+              },
+              "repeat": {
+                "dataset_name": "late",
+                "attempts": [
+                  {
+                    "event_id": "c0cd26f6-20f6-4f19-93e9-b3061e46764b",
+                    "event_at": "2026-12-29T09:25:14.880257Z",
+                    "attempt_id": "c350d422-ac99-43f1-8849-221216b1dc2a",
+                    "environment": "dev",
+                    "dataset_name": "late",
+                    "identity": {
+                      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_four.json",
+                      "file_id": "5ffa60ef0d91f84302f43ddc0e082c29aa6c028621b3ae75373c88c8aaba1da7",
+                      "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                      "identity_kind": "sha256",
+                      "size_bytes": 340,
+                      "modified_at": "2026-12-29T09:20:06.000000Z",
+                      "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+                    },
+                    "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_late",
+                    "first_discovered_at": "2026-12-29T09:24:42.951684Z",
+                    "run_id": "8f248066-2f7c-488f-b839-73f6a445eec3",
+                    "batch_id": "b4ab46a9-4e23-45de-a197-f202ba586cf9",
+                    "status": "SKIPPED",
+                    "phase": "COMPLETE",
+                    "previous_attempt_id": "32feb425-48a9-4928-9b58-dcd96e2810ff",
+                    "replay_reason": null,
+                    "retry_count": 0,
+                    "source_records": 0,
+                    "parsed_records": 0,
+                    "accepted_records": 0,
+                    "rejected_records": 0,
+                    "completed_at": "2026-12-29T09:25:14.880225Z",
+                    "failure_type": null,
+                    "sequence": 5,
+                    "selection_reason": "skip",
+                    "data_attempt_id": "32feb425-48a9-4928-9b58-dcd96e2810ff"
+                  }
+                ],
+                "skipped_files": 1,
+                "accepted_records": 0,
+                "rejected_records": 0,
+                "audit": {
+                  "event_id": "aa6db284-35f5-4080-9e53-8d892a5a98a0",
+                  "run_id": "8f248066-2f7c-488f-b839-73f6a445eec3",
+                  "batch_id": "b4ab46a9-4e23-45de-a197-f202ba586cf9",
+                  "dataset_name": "late",
+                  "component": "batch",
+                  "environment": "dev",
+                  "status": "success",
+                  "started_at": "2026-12-29T09:25:09.015763Z",
+                  "completed_at": "2026-12-29T09:25:19.573358Z",
+                  "duration_seconds": 10.557596032999982,
+                  "processed_records": 0,
+                  "successful_records": 0,
+                  "rejected_records": 0,
+                  "failure_type": null,
+                  "metadata_json": "{}"
+                }
+              }
+            },
+            "audit_failure": {
+              "type": "IngestionError",
+              "code": null
+            },
+            "audit_recovery": {
+              "event_id": "027be2ee-3b08-4f34-93a9-7a66fe95b483",
+              "event_at": "2026-12-29T09:25:50.058505Z",
+              "attempt_id": "0538d2de-6f4a-466a-8f73-8f736debd2a2",
+              "environment": "dev",
+              "dataset_name": "audit_failure",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_four.json",
+                "file_id": "5ffa60ef0d91f84302f43ddc0e082c29aa6c028621b3ae75373c88c8aaba1da7",
+                "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                "identity_kind": "sha256",
+                "size_bytes": 340,
+                "modified_at": "2026-12-29T09:20:06.000000Z",
+                "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_audit_failure",
+              "first_discovered_at": "2026-12-29T09:25:23.805474Z",
+              "run_id": "6067f138-cf9c-411b-bd0a-9d08b15f18e3",
+              "batch_id": "6d3828ad-8140-4e42-a163-270b77f42dd7",
+              "status": "SUCCEEDED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": null,
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 4,
+              "parsed_records": 4,
+              "accepted_records": 4,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T09:25:50.058474Z",
+              "failure_type": null,
+              "sequence": 5,
+              "selection_reason": "new",
+              "data_attempt_id": "0538d2de-6f4a-466a-8f73-8f736debd2a2"
+            },
+            "controlled_count_mismatch": {
+              "type": "IngestionError",
+              "code": "RECONCILIATION_REQUIRED"
+            },
+            "mismatch_retained_for_investigation": {
+              "event_id": "aa1dd4ed-20af-4586-864e-f10cca94d0fc",
+              "event_at": "2026-12-29T09:26:17.589032Z",
+              "attempt_id": "2f926bbe-4bf4-4dcf-b821-e70c6e63f086",
+              "environment": "dev",
+              "dataset_name": "mismatch",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_four.json",
+                "file_id": "5ffa60ef0d91f84302f43ddc0e082c29aa6c028621b3ae75373c88c8aaba1da7",
+                "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                "identity_kind": "sha256",
+                "size_bytes": 340,
+                "modified_at": "2026-12-29T09:20:06.000000Z",
+                "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_mismatch",
+              "first_discovered_at": "2026-12-29T09:25:54.070960Z",
+              "run_id": "1da685f8-94cd-4f59-bb10-053dd31f817a",
+              "batch_id": "4d7df314-58d5-4d01-b6cf-4feb60ab5fcf",
+              "status": "RECONCILIATION_REQUIRED",
+              "phase": "BRONZE_COMMITTED",
+              "previous_attempt_id": null,
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 4,
+              "parsed_records": 4,
+              "accepted_records": 4,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T09:26:08.687535Z",
+              "failure_type": "CountReconciliationFailed",
+              "sequence": 5,
+              "selection_reason": "new",
+              "data_attempt_id": "2f926bbe-4bf4-4dcf-b821-e70c6e63f086"
+            },
+            "pre_write_interruption": {
+              "closed": {
+                "event_id": "ce80049c-1fa4-4c73-8a08-927b8c6ab3c7",
+                "event_at": "2026-12-29T09:26:24.311776Z",
+                "attempt_id": "cad3ffd2-e252-47af-9292-0a85f45bf7be",
+                "environment": "dev",
+                "dataset_name": "interrupted",
+                "identity": {
+                  "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_four.json",
+                  "file_id": "5ffa60ef0d91f84302f43ddc0e082c29aa6c028621b3ae75373c88c8aaba1da7",
+                  "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                  "identity_kind": "sha256",
+                  "size_bytes": 340,
+                  "modified_at": "2026-12-29T09:20:06.000000Z",
+                  "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+                },
+                "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_interrupted",
+                "first_discovered_at": "2026-12-29T09:26:20.894237Z",
+                "run_id": "89d1da26-ddaf-4832-be3d-efde02620f28",
+                "batch_id": "0d0bed02-ff8f-4391-8842-eaf71192b4fb",
+                "status": "FAILED",
+                "phase": "PREPARED",
+                "previous_attempt_id": null,
+                "replay_reason": null,
+                "retry_count": 0,
+                "source_records": null,
+                "parsed_records": null,
+                "accepted_records": null,
+                "rejected_records": null,
+                "completed_at": "2026-12-29T09:26:24.311744Z",
+                "failure_type": "InterruptedBeforeWrite",
+                "sequence": 1,
+                "selection_reason": "new",
+                "data_attempt_id": null
+              },
+              "retry": {
+                "dataset_name": "interrupted",
+                "attempts": [
+                  {
+                    "event_id": "f6a24966-a4ec-4da8-b077-5734eda3bb08",
+                    "event_at": "2026-12-29T09:26:46.986683Z",
+                    "attempt_id": "cc0686a5-110f-4a7d-a089-85288506f03c",
+                    "environment": "dev",
+                    "dataset_name": "interrupted",
+                    "identity": {
+                      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_four.json",
+                      "file_id": "5ffa60ef0d91f84302f43ddc0e082c29aa6c028621b3ae75373c88c8aaba1da7",
+                      "signature": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+                      "identity_kind": "sha256",
+                      "size_bytes": 340,
+                      "modified_at": "2026-12-29T09:20:06.000000Z",
+                      "fingerprint": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892"
+                    },
+                    "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_interrupted",
+                    "first_discovered_at": "2026-12-29T09:26:20.894237Z",
+                    "run_id": "0f512e40-60c3-4b46-988f-858ff2a2a49b",
+                    "batch_id": "208f566f-1545-4007-86d9-c28ee05c9d91",
+                    "status": "SUCCEEDED",
+                    "phase": "COMPLETE",
+                    "previous_attempt_id": "cad3ffd2-e252-47af-9292-0a85f45bf7be",
+                    "replay_reason": null,
+                    "retry_count": 1,
+                    "source_records": 4,
+                    "parsed_records": 4,
+                    "accepted_records": 4,
+                    "rejected_records": 0,
+                    "completed_at": "2026-12-29T09:26:46.986542Z",
+                    "failure_type": null,
+                    "sequence": 7,
+                    "selection_reason": "retry",
+                    "data_attempt_id": "cc0686a5-110f-4a7d-a089-85288506f03c"
+                  }
+                ],
+                "skipped_files": 0,
+                "accepted_records": 4,
+                "rejected_records": 0,
+                "audit": {
+                  "event_id": "81549c5e-0e27-42bf-9d09-229efd3aeff7",
+                  "run_id": "0f512e40-60c3-4b46-988f-858ff2a2a49b",
+                  "batch_id": "208f566f-1545-4007-86d9-c28ee05c9d91",
+                  "dataset_name": "interrupted",
+                  "component": "batch",
+                  "environment": "dev",
+                  "status": "success",
+                  "started_at": "2026-12-29T09:26:27.484249Z",
+                  "completed_at": "2026-12-29T09:26:45.529730Z",
+                  "duration_seconds": 18.045481381999934,
+                  "processed_records": 4,
+                  "successful_records": 4,
+                  "rejected_records": 0,
+                  "failure_type": null,
+                  "metadata_json": "{}"
+                }
+              }
+            },
+            "empty": {
+              "dataset_name": "empty",
+              "attempts": [
+                {
+                  "event_id": "01f44ae5-6b9c-4d16-9c65-363cfe44191f",
+                  "event_at": "2026-12-29T09:27:08.817471Z",
+                  "attempt_id": "527ca221-e365-4ae1-9a1b-5569777f4caa",
+                  "environment": "dev",
+                  "dataset_name": "empty",
+                  "identity": {
+                    "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T091935Z-6f387586/empty.json",
+                    "file_id": "5493218c444d93f31cd50ff6cb18325ab4df0b60d9c7046c1f81a31c00aee7e4",
+                    "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "identity_kind": "sha256",
+                    "size_bytes": 0,
+                    "modified_at": "2026-12-29T09:26:49.000000Z",
+                    "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_empty",
+                  "first_discovered_at": "2026-12-29T09:26:51.032976Z",
+                  "run_id": "f2fe675a-0c62-43e1-aca3-729af80d9107",
+                  "batch_id": "840d201b-1601-419a-adf0-fa8ce3708acf",
+                  "status": "SUCCEEDED",
+                  "phase": "COMPLETE",
+                  "previous_attempt_id": null,
+                  "replay_reason": null,
+                  "retry_count": 0,
+                  "source_records": 0,
+                  "parsed_records": 0,
+                  "accepted_records": 0,
+                  "rejected_records": 0,
+                  "completed_at": "2026-12-29T09:27:08.817440Z",
+                  "failure_type": null,
+                  "sequence": 5,
+                  "selection_reason": "new",
+                  "data_attempt_id": "527ca221-e365-4ae1-9a1b-5569777f4caa"
+                }
+              ],
+              "skipped_files": 0,
+              "accepted_records": 0,
+              "rejected_records": 0,
+              "audit": {
+                "event_id": "2dc86d4b-2d3b-4753-92d3-5f43a8d15f1b",
+                "run_id": "f2fe675a-0c62-43e1-aca3-729af80d9107",
+                "batch_id": "840d201b-1601-419a-adf0-fa8ce3708acf",
+                "dataset_name": "empty",
+                "component": "batch",
+                "environment": "dev",
+                "status": "success",
+                "started_at": "2026-12-29T09:26:49.023471Z",
+                "completed_at": "2026-12-29T09:27:06.323003Z",
+                "duration_seconds": 17.299531995000052,
+                "processed_records": 0,
+                "successful_records": 0,
+                "rejected_records": 0,
+                "failure_type": null,
+                "metadata_json": "{}"
+              }
+            },
+            "append_regression_csv": {
+              "rows": 4,
+              "schema": {
+                "mode": "inferred",
+                "columns": [
+                  {
+                    "name": "trip_id",
+                    "data_type": "int",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "passenger_count",
+                    "data_type": "int",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "trip_distance",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "fare_amount",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  }
+                ],
+                "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"trip_id\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"passenger_count\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"trip_distance\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"fare_amount\",\"nullable\":true,\"type\":\"double\"}],\"type\":\"struct\"}"
+              }
+            },
+            "append_regression_parquet": {
+              "rows": 4,
+              "schema": {
+                "mode": "stored",
+                "columns": [
+                  {
+                    "name": "trip_id",
+                    "data_type": "bigint",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "passenger_count",
+                    "data_type": "bigint",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "trip_distance",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  },
+                  {
+                    "name": "fare_amount",
+                    "data_type": "double",
+                    "nullable": true,
+                    "metadata": {}
+                  }
+                ],
+                "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"trip_id\",\"nullable\":true,\"type\":\"long\"},{\"metadata\":{},\"name\":\"passenger_count\",\"nullable\":true,\"type\":\"long\"},{\"metadata\":{},\"name\":\"trip_distance\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"fare_amount\",\"nullable\":true,\"type\":\"double\"}],\"type\":\"struct\"}"
+              }
+            }
+          },
+          "schemas": {
+            "main": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "request_id",
+                  "nullable": true,
+                  "type": "long"
+                },
+                {
+                  "metadata": {},
+                  "name": "borough",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "complaint_type",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_run_id",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_batch_id",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_dataset",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_source_file",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_source_size",
+                  "nullable": true,
+                  "type": "long"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_source_modified_at",
+                  "nullable": true,
+                  "type": "timestamp"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_attempt_id",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_ingested_at",
+                  "nullable": true,
+                  "type": "timestamp"
+                }
+              ],
+              "type": "struct"
+            },
+            "mixed": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "request_id",
+                  "nullable": true,
+                  "type": "long"
+                },
+                {
+                  "metadata": {},
+                  "name": "borough",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "complaint_type",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_run_id",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_batch_id",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_dataset",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_source_file",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_source_size",
+                  "nullable": true,
+                  "type": "long"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_source_modified_at",
+                  "nullable": true,
+                  "type": "timestamp"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_attempt_id",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "_lh_ingested_at",
+                  "nullable": true,
+                  "type": "timestamp"
+                }
+              ],
+              "type": "struct"
+            },
+            "quarantine": {
+              "fields": [
+                {
+                  "metadata": {},
+                  "name": "environment",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "dataset_name",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "file_id",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "source_path",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "run_id",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "batch_id",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "attempt_id",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "reason_code",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "safe_description",
+                  "nullable": true,
+                  "type": "string"
+                },
+                {
+                  "metadata": {},
+                  "name": "rejected_at",
+                  "nullable": true,
+                  "type": "timestamp"
+                },
+                {
+                  "metadata": {},
+                  "name": "remediation_status",
+                  "nullable": true,
+                  "type": "string"
+                }
+              ],
+              "type": "struct"
+            }
+          },
+          "reconciliation_statuses": {
+            "MISMATCH": 2,
+            "MATCHED": 19
+          },
+          "audit_statuses": {
+            "success": 12,
+            "running": 22,
+            "partial_success": 2,
+            "failed": 8
+          },
+          "controlled_unresolved_attempt": {
+            "attempt_id": "2f926bbe-4bf4-4dcf-b821-e70c6e63f086",
+            "expected": 4,
+            "actual": 3,
+            "status": "RECONCILIATION_REQUIRED"
+          },
+          "guarantees": "single-writer file-level repeat suppression; count reconciliation; no cross-table exactly-once; intentional replay appends"
+        },
+        "truncated": false
+      }
+    ]
+  },
+  "deployment_verification": {
+    "status": "passed",
+    "framework_runtime_status": "passed",
+    "git_synchronization": "not_requested_independent_deployment",
+    "git_inspection": {},
+    "verified_utc": "2026-12-29T09:53:22.031252+00:00",
+    "remote_files": 8,
+    "tasks": [
+      "incremental_integration"
+    ]
+  },
+  "artifact_manifest": {
+    "approved_commit": null,
+    "package_version": "0.2.0.dev4",
+    "wheel": {
+      "filename": "lakehouse_framework-0.2.0.dev4-py3-none-any.whl",
+      "sha256": "4dbd3d893d148992ece44df38c8a3b5d58ed2d07001de9a958852205b8b116e4",
+      "size_bytes": 57802
+    },
+    "source_sha256": {
+      "lakehouse_framework/__init__.py": "0eed9f8d26efdfe2d0a74e0748fded62476200dc2c123329b42d6bd2d0030e2f",
+      "lakehouse_framework/common/__init__.py": "69a0d80d3a6ef1365df36b524b6b48cec94275b470a1d45423fb0c2e4f967195",
+      "lakehouse_framework/common/_diagnostics.py": "36cfa7a44936d5e0cac3e72b0ea26adbe704f6d8b8b92fc0624fb9e2326bf976",
+      "lakehouse_framework/common/constants.py": "cbfe4d3e1f77b06d806d8858f378914e692a72ee2c8d45367f2b14ccb992b336",
+      "lakehouse_framework/common/exceptions.py": "3b4e38ef59830bd2b952c8bad8550f6e33d2d2ba7e71cce81530d77266eb3bb8",
+      "lakehouse_framework/common/execution_context.py": "6c1674da959f06a2cb99203314f7c34c964ca4751da446f775c1c75e70e4b344",
+      "lakehouse_framework/common/helpers.py": "4b19999328047a33c110a900e0027e08bbdb7de50e45ea1393f6d53a46941ea7",
+      "lakehouse_framework/common/validators.py": "0f2db68cb4830450ee6f204bd7b67a9e3dd70856e3d3c929485315a611137e3c",
+      "lakehouse_framework/config/__init__.py": "0d0376fdf1b13b357602daa317113f0048eb6b2f2921956c837d3cd1686be67c",
+      "lakehouse_framework/config/_values.py": "ef90f911fe5c41feeee9d4e62ff8cd433870983179d366a86c9ee373f1ea652a",
+      "lakehouse_framework/config/environment.py": "f5a8586af5a70095b29c4087f57d2aa9b161375cd0be5b7287f6078b025cd027",
+      "lakehouse_framework/config/loader.py": "b87d42a21ebfc829fec3186958626aef45260a2940241f3fa42e1cac4dad82b0",
+      "lakehouse_framework/config/manager.py": "b6a9c45d84c38dc62995e902a2a0fee9bae8b8a967162ff70a033860b2949090",
+      "lakehouse_framework/config/merger.py": "38815e5702fb7c7ea2c61d5f971fb0a428da48e6928b39fdf460518fa16cae95",
+      "lakehouse_framework/config/models.py": "6db3533d3390fad3d9d571b8c3869d9f000178dd782540a4a0a651f0197844c0",
+      "lakehouse_framework/config/secret_reference.py": "d299d3a99b947e4df45c2fd2a053700bc038a5ad9a292f000974e7e19bd05522",
+      "lakehouse_framework/config/validator.py": "f3522ee2dd56d6d7e941b329fd9d9da6193c45bb89129a29c6ee04ab2263d2c4",
+      "lakehouse_framework/documents/__init__.py": "e1dcbf4557f410c0a4f707b8ab03aefad1c4fd16e2d28b767c3c03722c459ab1",
+      "lakehouse_framework/geospatial/__init__.py": "73920537fbbd5a496fe6b84cffd3b461362d0a623abdfa86f5f22dbfd139a1bc",
+      "lakehouse_framework/ingestion/__init__.py": "2381e615a82ea6be745929dbbb2425f3830279b77bbb743abd3197978813102a",
+      "lakehouse_framework/ingestion/batch.py": "cbc4ba98c4b47f45e2efd42a5274dd755ba4a01d6ff7562d8be847042c4c4ba0",
+      "lakehouse_framework/ingestion/delta.py": "5376536c6c26bab8d038b2d0514cccd98fd9527532ef6163750a97ac681657f0",
+      "lakehouse_framework/ingestion/discovery.py": "81000e01fa481b1ff4128794cc6d13c83ac1cb0bb3f4ac7399bd4c2081f7d1c4",
+      "lakehouse_framework/ingestion/incremental.py": "ce2fc76b0d07628eaae8bbead715643690362ae41bd249dd58875c4ed5a8cf35",
+      "lakehouse_framework/ingestion/quarantine.py": "573d1633e299d9219f19ce3a8212cba7f94030df185fd030fd757bc3dd070620",
+      "lakehouse_framework/ingestion/reconciliation.py": "ba5d53783ffa56a5629050ae052a5ce8d30f9b98cb90b363dead326c88b2e711",
+      "lakehouse_framework/ingestion/tracking.py": "169a121a2562a7faf397534cdfd717dadfb7794d30a622a4fd85a536d8e5ace0",
+      "lakehouse_framework/monitoring/__init__.py": "3750cee9e24ca839b37e53412d0493515ad2370bc87a15a774b3ede0b41ec16b",
+      "lakehouse_framework/monitoring/audit.py": "f61206868f3a25c3806bfada5e48569f9c3e19d0c89964a30f06d70c92157dac",
+      "lakehouse_framework/monitoring/delta.py": "dfa6a5176a4c3e2422e983f70e8e60bebac34be43cb75163fba96347d716c289",
+      "lakehouse_framework/monitoring/logging.py": "895e0e6b5ffee69966dc10490b9573551f78ed2c1e817d5445a526045c54e083",
+      "lakehouse_framework/monitoring/registry.py": "433d67ddbdb57ce09ebec3015f7799be90d84acc5e2e3383d6d9b0f7bfb666c7",
+      "lakehouse_framework/profiling/__init__.py": "04aa393e1c3d17ad3ab0555d036c0c9cb3a54d6f492ad898ebb8f45f7d677ac9",
+      "lakehouse_framework/profiling/delta.py": "880dbf15e33700dd716bfaa40a0278b4a4f534607845386eb532357cfd6eba15",
+      "lakehouse_framework/profiling/engine.py": "1cc4f5ed918942e7105a3698526d8e62e5b13eb7a4a5813a9525c9cc5f5ca514",
+      "lakehouse_framework/profiling/pipeline.py": "771ad25a40276c82d7a74b4dcf6c74fc05bc8d716b1aecf569d148382f31c76a",
+      "lakehouse_framework/profiling/schema.py": "2902c9f004ee8a459c744b8f29db13dbbb2ec45a91272ffd446c1afaf59a0089",
+      "lakehouse_framework/quality/__init__.py": "bf66a8f4092ee550a27212972b08e29ad56a3d311899030c531501a220ffbfac",
+      "lakehouse_framework/transformations/__init__.py": "0f70f0fce952427912b4e9aa80d4b638db63e306d96502d3ebd241e753ecd0fd"
+    },
+    "expected_modules": [
+      "lakehouse_framework/__init__.py",
+      "lakehouse_framework/common/__init__.py",
+      "lakehouse_framework/common/_diagnostics.py",
+      "lakehouse_framework/common/constants.py",
+      "lakehouse_framework/common/exceptions.py",
+      "lakehouse_framework/common/execution_context.py",
+      "lakehouse_framework/common/helpers.py",
+      "lakehouse_framework/common/validators.py",
+      "lakehouse_framework/config/__init__.py",
+      "lakehouse_framework/config/_values.py",
+      "lakehouse_framework/config/environment.py",
+      "lakehouse_framework/config/loader.py",
+      "lakehouse_framework/config/manager.py",
+      "lakehouse_framework/config/merger.py",
+      "lakehouse_framework/config/models.py",
+      "lakehouse_framework/config/secret_reference.py",
+      "lakehouse_framework/config/validator.py",
+      "lakehouse_framework/documents/__init__.py",
+      "lakehouse_framework/geospatial/__init__.py",
+      "lakehouse_framework/ingestion/__init__.py",
+      "lakehouse_framework/ingestion/batch.py",
+      "lakehouse_framework/ingestion/delta.py",
+      "lakehouse_framework/ingestion/discovery.py",
+      "lakehouse_framework/ingestion/incremental.py",
+      "lakehouse_framework/ingestion/quarantine.py",
+      "lakehouse_framework/ingestion/reconciliation.py",
+      "lakehouse_framework/ingestion/tracking.py",
+      "lakehouse_framework/monitoring/__init__.py",
+      "lakehouse_framework/monitoring/audit.py",
+      "lakehouse_framework/monitoring/delta.py",
+      "lakehouse_framework/monitoring/logging.py",
+      "lakehouse_framework/monitoring/registry.py",
+      "lakehouse_framework/profiling/__init__.py",
+      "lakehouse_framework/profiling/delta.py",
+      "lakehouse_framework/profiling/engine.py",
+      "lakehouse_framework/profiling/pipeline.py",
+      "lakehouse_framework/profiling/schema.py",
+      "lakehouse_framework/quality/__init__.py",
+      "lakehouse_framework/transformations/__init__.py"
+    ],
+    "expected_module_count": 39,
+    "base_commit": "0b9f48be015188e00a3a06a349d89fc84d04a828",
+    "source_mode": "uncommitted_worktree_snapshot",
+    "snapshot_sha256": "1117bb539b0acedaf2321567831d0b0bc68d4781766dfa0930c73f1b2809b83f"
+  },
+  "artifacts": {
+    "lakehouse_framework-0.2.0.dev4-py3-none-any.whl": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/lakehouse_framework-0.2.0.dev4-py3-none-any.whl",
+      "sha256": "4dbd3d893d148992ece44df38c8a3b5d58ed2d07001de9a958852205b8b116e4",
+      "remote_verified": true
+    },
+    "artifact_manifest.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/artifact_manifest.json",
+      "sha256": "99956fdb28f5116eb1cc599dd50ba47d21c743a4d811035dee5b83dc6da17914",
+      "remote_verified": true
+    },
+    "configs/datasets/nyc_311_incremental_synthetic.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/configs/datasets/nyc_311_incremental_synthetic.json",
+      "sha256": "bfcd9c5635a322d664cbe86957fcc7c76eed2bb9e53109ec42566874263a6cb5",
+      "remote_verified": true
+    },
+    "fixtures/acceptance/incremental_four.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_four.json",
+      "sha256": "a6863c40a6b332456a961997aa294a50c1eb2347479cbe2c87ad9f17bbc10892",
+      "remote_verified": true
+    },
+    "fixtures/acceptance/incremental_mixed.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_mixed.json",
+      "sha256": "59e76a6abebc581d8ea748551cf29e50934b188cce808ed3cb0ec2a2bba8c2b9",
+      "remote_verified": true
+    },
+    "fixtures/acceptance/incremental_failure.json": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/acceptance/incremental_failure.json",
+      "sha256": "ba24ebbdf882c75017b85054428f173f0608e22451c1645eed39a4d5f2fd2d85",
+      "remote_verified": true
+    },
+    "fixtures/nyc_taxi_synthetic.csv": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/nyc_taxi_synthetic.csv",
+      "sha256": "a5d39d6dcdacba6241eecb85476c0a6f15d3d8078022bb651dbee2e171db43a3",
+      "remote_verified": true
+    },
+    "fixtures/nyc_taxi_synthetic.parquet": {
+      "remote": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/incremental-0.2.0.dev4-f58a20f5/fixtures/nyc_taxi_synthetic.parquet",
+      "sha256": "ed0864262b72651845688cb626100589aa7fff1bd0ade24ec330190762a6c26a",
+      "remote_verified": true
+    }
+  },
+  "readback": {
+    "run_state": {
+      "life_cycle_state": "TERMINATED",
+      "result_state": "SUCCESS",
+      "state_message": "",
+      "user_cancelled_or_timedout": false
+    },
+    "tables": {
+      "audit": {
+        "name": "smartcity_dev.config.acceptance_incremental_20261229t091935z_6f387586_audit",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "event_id",
+            "type": "string"
+          },
+          {
+            "name": "run_id",
+            "type": "string"
+          },
+          {
+            "name": "batch_id",
+            "type": "string"
+          },
+          {
+            "name": "dataset_name",
+            "type": "string"
+          },
+          {
+            "name": "component",
+            "type": "string"
+          },
+          {
+            "name": "environment",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "started_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "completed_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "duration_seconds",
+            "type": "double"
+          },
+          {
+            "name": "processed_records",
+            "type": "bigint"
+          },
+          {
+            "name": "successful_records",
+            "type": "bigint"
+          },
+          {
+            "name": "rejected_records",
+            "type": "bigint"
+          },
+          {
+            "name": "failure_type",
+            "type": "string"
+          },
+          {
+            "name": "metadata_json",
+            "type": "string"
+          }
+        ]
+      },
+      "registry": {
+        "name": "smartcity_dev.config.acceptance_incremental_20261229t091935z_6f387586_registry",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "registration_id",
+            "type": "string"
+          },
+          {
+            "name": "registered_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "environment",
+            "type": "string"
+          },
+          {
+            "name": "dataset_name",
+            "type": "string"
+          },
+          {
+            "name": "enabled",
+            "type": "boolean"
+          },
+          {
+            "name": "configuration_json",
+            "type": "string"
+          }
+        ]
+      },
+      "profiles": {
+        "name": "smartcity_dev.config.acceptance_incremental_20261229t091935z_6f387586_profiles",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "profile_id",
+            "type": "string"
+          },
+          {
+            "name": "run_id",
+            "type": "string"
+          },
+          {
+            "name": "batch_id",
+            "type": "string"
+          },
+          {
+            "name": "environment",
+            "type": "string"
+          },
+          {
+            "name": "dataset_name",
+            "type": "string"
+          },
+          {
+            "name": "profiled_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "record_count",
+            "type": "bigint"
+          },
+          {
+            "name": "column_count",
+            "type": "bigint"
+          },
+          {
+            "name": "schema_json",
+            "type": "string"
+          },
+          {
+            "name": "inventory_json",
+            "type": "string"
+          },
+          {
+            "name": "profile_json",
+            "type": "string"
+          }
+        ]
+      },
+      "tracker": {
+        "name": "smartcity_dev.config.acceptance_incremental_20261229t091935z_6f387586_tracker",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "event_id",
+            "type": "string"
+          },
+          {
+            "name": "event_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "environment",
+            "type": "string"
+          },
+          {
+            "name": "dataset_name",
+            "type": "string"
+          },
+          {
+            "name": "source_path",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "event_sequence",
+            "type": "bigint"
+          },
+          {
+            "name": "payload_json",
+            "type": "string"
+          }
+        ]
+      },
+      "reconciliation": {
+        "name": "smartcity_dev.config.acceptance_incremental_20261229t091935z_6f387586_reconciliation",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "reconciliation_id",
+            "type": "string"
+          },
+          {
+            "name": "attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "run_id",
+            "type": "string"
+          },
+          {
+            "name": "batch_id",
+            "type": "string"
+          },
+          {
+            "name": "environment",
+            "type": "string"
+          },
+          {
+            "name": "dataset_name",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "reconciled_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "payload_json",
+            "type": "string"
+          }
+        ]
+      },
+      "quarantine": {
+        "name": "smartcity_dev.quarantine.acceptance_incremental_20261229t091935z_6f387586_records",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "environment",
+            "type": "string"
+          },
+          {
+            "name": "dataset_name",
+            "type": "string"
+          },
+          {
+            "name": "file_id",
+            "type": "string"
+          },
+          {
+            "name": "source_path",
+            "type": "string"
+          },
+          {
+            "name": "run_id",
+            "type": "string"
+          },
+          {
+            "name": "batch_id",
+            "type": "string"
+          },
+          {
+            "name": "attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "reason_code",
+            "type": "string"
+          },
+          {
+            "name": "safe_description",
+            "type": "string"
+          },
+          {
+            "name": "rejected_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "remediation_status",
+            "type": "string"
+          }
+        ]
+      },
+      "main": {
+        "name": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_main",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "request_id",
+            "type": "bigint"
+          },
+          {
+            "name": "borough",
+            "type": "string"
+          },
+          {
+            "name": "complaint_type",
+            "type": "string"
+          },
+          {
+            "name": "_lh_run_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_batch_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_dataset",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_file",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_size",
+            "type": "bigint"
+          },
+          {
+            "name": "_lh_source_modified_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "_lh_attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_ingested_at",
+            "type": "timestamp"
+          }
+        ]
+      },
+      "mixed": {
+        "name": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_mixed",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "request_id",
+            "type": "bigint"
+          },
+          {
+            "name": "borough",
+            "type": "string"
+          },
+          {
+            "name": "complaint_type",
+            "type": "string"
+          },
+          {
+            "name": "_lh_run_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_batch_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_dataset",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_file",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_size",
+            "type": "bigint"
+          },
+          {
+            "name": "_lh_source_modified_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "_lh_attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_ingested_at",
+            "type": "timestamp"
+          }
+        ]
+      },
+      "retry": {
+        "name": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_retry",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "request_id",
+            "type": "bigint"
+          },
+          {
+            "name": "borough",
+            "type": "string"
+          },
+          {
+            "name": "complaint_type",
+            "type": "string"
+          },
+          {
+            "name": "_lh_run_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_batch_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_dataset",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_file",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_size",
+            "type": "bigint"
+          },
+          {
+            "name": "_lh_source_modified_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "_lh_attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_ingested_at",
+            "type": "timestamp"
+          }
+        ]
+      },
+      "late": {
+        "name": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_late",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "request_id",
+            "type": "bigint"
+          },
+          {
+            "name": "borough",
+            "type": "string"
+          },
+          {
+            "name": "complaint_type",
+            "type": "string"
+          },
+          {
+            "name": "_lh_run_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_batch_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_dataset",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_file",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_size",
+            "type": "bigint"
+          },
+          {
+            "name": "_lh_source_modified_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "_lh_attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_ingested_at",
+            "type": "timestamp"
+          }
+        ]
+      },
+      "audit_failure": {
+        "name": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_audit_failure",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "request_id",
+            "type": "bigint"
+          },
+          {
+            "name": "borough",
+            "type": "string"
+          },
+          {
+            "name": "complaint_type",
+            "type": "string"
+          },
+          {
+            "name": "_lh_run_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_batch_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_dataset",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_file",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_size",
+            "type": "bigint"
+          },
+          {
+            "name": "_lh_source_modified_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "_lh_attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_ingested_at",
+            "type": "timestamp"
+          }
+        ]
+      },
+      "mismatch": {
+        "name": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_mismatch",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "request_id",
+            "type": "bigint"
+          },
+          {
+            "name": "borough",
+            "type": "string"
+          },
+          {
+            "name": "complaint_type",
+            "type": "string"
+          },
+          {
+            "name": "_lh_run_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_batch_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_dataset",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_file",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_size",
+            "type": "bigint"
+          },
+          {
+            "name": "_lh_source_modified_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "_lh_attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_ingested_at",
+            "type": "timestamp"
+          }
+        ]
+      },
+      "empty": {
+        "name": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_empty",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "request_id",
+            "type": "bigint"
+          },
+          {
+            "name": "borough",
+            "type": "string"
+          },
+          {
+            "name": "complaint_type",
+            "type": "string"
+          },
+          {
+            "name": "_lh_run_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_batch_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_dataset",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_file",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_size",
+            "type": "bigint"
+          },
+          {
+            "name": "_lh_source_modified_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "_lh_attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_ingested_at",
+            "type": "timestamp"
+          }
+        ]
+      },
+      "csv": {
+        "name": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_csv",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "trip_id",
+            "type": "int"
+          },
+          {
+            "name": "passenger_count",
+            "type": "int"
+          },
+          {
+            "name": "trip_distance",
+            "type": "double"
+          },
+          {
+            "name": "fare_amount",
+            "type": "double"
+          },
+          {
+            "name": "_lh_run_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_batch_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_dataset",
+            "type": "string"
+          },
+          {
+            "name": "_lh_ingested_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "_lh_source_file",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_size",
+            "type": "bigint"
+          },
+          {
+            "name": "_lh_source_modified_at",
+            "type": "timestamp"
+          }
+        ]
+      },
+      "parquet": {
+        "name": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_parquet",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "trip_id",
+            "type": "bigint"
+          },
+          {
+            "name": "passenger_count",
+            "type": "bigint"
+          },
+          {
+            "name": "trip_distance",
+            "type": "double"
+          },
+          {
+            "name": "fare_amount",
+            "type": "double"
+          },
+          {
+            "name": "_lh_run_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_batch_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_dataset",
+            "type": "string"
+          },
+          {
+            "name": "_lh_ingested_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "_lh_source_file",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_size",
+            "type": "bigint"
+          },
+          {
+            "name": "_lh_source_modified_at",
+            "type": "timestamp"
+          }
+        ]
+      },
+      "interrupted": {
+        "name": "smartcity_dev.bronze.acceptance_incremental_20261229t091935z_6f387586_interrupted",
+        "format": "DELTA",
+        "columns": [
+          {
+            "name": "request_id",
+            "type": "bigint"
+          },
+          {
+            "name": "borough",
+            "type": "string"
+          },
+          {
+            "name": "complaint_type",
+            "type": "string"
+          },
+          {
+            "name": "_lh_run_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_batch_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_dataset",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_file",
+            "type": "string"
+          },
+          {
+            "name": "_lh_source_size",
+            "type": "bigint"
+          },
+          {
+            "name": "_lh_source_modified_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "_lh_attempt_id",
+            "type": "string"
+          },
+          {
+            "name": "_lh_ingested_at",
+            "type": "timestamp"
+          }
+        ]
+      }
+    },
+    "job_controls": {
+      "schedule": false,
+      "continuous": false,
+      "trigger": false,
+      "job_clusters": false
+    },
+    "max_concurrent_runs": 1,
+    "workspace_edits": {
+      "configuration_framework_test": {
+        "unchanged_since_preservation": true,
+        "sha256": "6e84025fe54519b0c314cde5b8c4d166237881ff06f35e38e66fabc44622ad28"
+      },
+      "git_connection_test": {
+        "unchanged_since_preservation": true,
+        "sha256": "b562bca52626c684a7d5d01cdde8938e4edeb76e843adff777383b54643c690d"
+      }
+    }
+  },
+  "local_tests": {
+    "framework": {
+      "passed": 1101,
+      "source": "isolated source snapshot build"
+    },
+    "deployment": {
+      "passed": 32
+    },
+    "spark": {
+      "passed": 20,
+      "local_version": "4.0.5"
+    },
+    "ruff": "passed",
+    "format": "passed",
+    "pip_check": "passed"
+  },
+  "publication_redactions": [
+    "Workspace user paths replaced with [workspace-user]. Original deployment state and exports retained in ignored local directories."
+  ],
+  "workspace_git_diagnostic": {
+    "run_id": 148033981200683,
+    "state": {
+      "life_cycle_state": "TERMINATED",
+      "result_state": "SUCCESS",
+      "state_message": "",
+      "user_cancelled_or_timedout": false
+    },
+    "url": "https://dbc-55a80da0-202b.cloud.databricks.com/?o=7474654410532212#job/405647146436233/run/148033981200683",
+    "result": {
+      "status": "passed",
+      "check": "git_connection",
+      "spark_rows": 5,
+      "python": "3.11.10",
+      "git": {
+        "path": "/Workspace/Users/[workspace-user]/databricks-smart-city-lakehouse",
+        "synchronization": "blocked_existing_changes_preserved",
+        "clean": false,
+        "branch": "develop",
+        "head_before": "9cfb5b51da0e3548b9d31ff7c233eefd4e6d46f2",
+        "origin": {
+          "host": "github.com",
+          "path": "/Aditya-Gehlot/databricks-smart-city-lakehouse"
+        },
+        "expected_origin": true,
+        "changed_files": [
+          "notebooks/demos/configuration_framework_test.py",
+          "notebooks/demos/git_connection_test.py"
+        ]
+      }
+    }
+  },
+  "git_source_correspondence": {
+    "framework_source_commit": "5b8703ed0805f2f8a1a8b369244ebc8876cedb57",
+    "module_count": 39,
+    "exact_byte_matches": 35,
+    "normalized_content_matches": 39,
+    "modules": [
+      {
+        "module": "lakehouse_framework/__init__.py",
+        "artifact_sha256": "0eed9f8d26efdfe2d0a74e0748fded62476200dc2c123329b42d6bd2d0030e2f",
+        "git_sha256": "50dc461595e4147995fe90979c8b6c42add3dfe8085b2f62498e75ecf0218f5b",
+        "byte_match": false,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/common/__init__.py",
+        "artifact_sha256": "69a0d80d3a6ef1365df36b524b6b48cec94275b470a1d45423fb0c2e4f967195",
+        "git_sha256": "69a0d80d3a6ef1365df36b524b6b48cec94275b470a1d45423fb0c2e4f967195",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/common/_diagnostics.py",
+        "artifact_sha256": "36cfa7a44936d5e0cac3e72b0ea26adbe704f6d8b8b92fc0624fb9e2326bf976",
+        "git_sha256": "36cfa7a44936d5e0cac3e72b0ea26adbe704f6d8b8b92fc0624fb9e2326bf976",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/common/constants.py",
+        "artifact_sha256": "cbfe4d3e1f77b06d806d8858f378914e692a72ee2c8d45367f2b14ccb992b336",
+        "git_sha256": "cbfe4d3e1f77b06d806d8858f378914e692a72ee2c8d45367f2b14ccb992b336",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/common/exceptions.py",
+        "artifact_sha256": "3b4e38ef59830bd2b952c8bad8550f6e33d2d2ba7e71cce81530d77266eb3bb8",
+        "git_sha256": "3b4e38ef59830bd2b952c8bad8550f6e33d2d2ba7e71cce81530d77266eb3bb8",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/common/execution_context.py",
+        "artifact_sha256": "6c1674da959f06a2cb99203314f7c34c964ca4751da446f775c1c75e70e4b344",
+        "git_sha256": "6c1674da959f06a2cb99203314f7c34c964ca4751da446f775c1c75e70e4b344",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/common/helpers.py",
+        "artifact_sha256": "4b19999328047a33c110a900e0027e08bbdb7de50e45ea1393f6d53a46941ea7",
+        "git_sha256": "4b19999328047a33c110a900e0027e08bbdb7de50e45ea1393f6d53a46941ea7",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/common/validators.py",
+        "artifact_sha256": "0f2db68cb4830450ee6f204bd7b67a9e3dd70856e3d3c929485315a611137e3c",
+        "git_sha256": "0f2db68cb4830450ee6f204bd7b67a9e3dd70856e3d3c929485315a611137e3c",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/config/__init__.py",
+        "artifact_sha256": "0d0376fdf1b13b357602daa317113f0048eb6b2f2921956c837d3cd1686be67c",
+        "git_sha256": "0d0376fdf1b13b357602daa317113f0048eb6b2f2921956c837d3cd1686be67c",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/config/_values.py",
+        "artifact_sha256": "ef90f911fe5c41feeee9d4e62ff8cd433870983179d366a86c9ee373f1ea652a",
+        "git_sha256": "ef90f911fe5c41feeee9d4e62ff8cd433870983179d366a86c9ee373f1ea652a",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/config/environment.py",
+        "artifact_sha256": "f5a8586af5a70095b29c4087f57d2aa9b161375cd0be5b7287f6078b025cd027",
+        "git_sha256": "f5a8586af5a70095b29c4087f57d2aa9b161375cd0be5b7287f6078b025cd027",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/config/loader.py",
+        "artifact_sha256": "b87d42a21ebfc829fec3186958626aef45260a2940241f3fa42e1cac4dad82b0",
+        "git_sha256": "b87d42a21ebfc829fec3186958626aef45260a2940241f3fa42e1cac4dad82b0",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/config/manager.py",
+        "artifact_sha256": "b6a9c45d84c38dc62995e902a2a0fee9bae8b8a967162ff70a033860b2949090",
+        "git_sha256": "b6a9c45d84c38dc62995e902a2a0fee9bae8b8a967162ff70a033860b2949090",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/config/merger.py",
+        "artifact_sha256": "38815e5702fb7c7ea2c61d5f971fb0a428da48e6928b39fdf460518fa16cae95",
+        "git_sha256": "38815e5702fb7c7ea2c61d5f971fb0a428da48e6928b39fdf460518fa16cae95",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/config/models.py",
+        "artifact_sha256": "6db3533d3390fad3d9d571b8c3869d9f000178dd782540a4a0a651f0197844c0",
+        "git_sha256": "6db3533d3390fad3d9d571b8c3869d9f000178dd782540a4a0a651f0197844c0",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/config/secret_reference.py",
+        "artifact_sha256": "d299d3a99b947e4df45c2fd2a053700bc038a5ad9a292f000974e7e19bd05522",
+        "git_sha256": "d299d3a99b947e4df45c2fd2a053700bc038a5ad9a292f000974e7e19bd05522",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/config/validator.py",
+        "artifact_sha256": "f3522ee2dd56d6d7e941b329fd9d9da6193c45bb89129a29c6ee04ab2263d2c4",
+        "git_sha256": "f3522ee2dd56d6d7e941b329fd9d9da6193c45bb89129a29c6ee04ab2263d2c4",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/documents/__init__.py",
+        "artifact_sha256": "e1dcbf4557f410c0a4f707b8ab03aefad1c4fd16e2d28b767c3c03722c459ab1",
+        "git_sha256": "e1dcbf4557f410c0a4f707b8ab03aefad1c4fd16e2d28b767c3c03722c459ab1",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/geospatial/__init__.py",
+        "artifact_sha256": "73920537fbbd5a496fe6b84cffd3b461362d0a623abdfa86f5f22dbfd139a1bc",
+        "git_sha256": "73920537fbbd5a496fe6b84cffd3b461362d0a623abdfa86f5f22dbfd139a1bc",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/ingestion/__init__.py",
+        "artifact_sha256": "2381e615a82ea6be745929dbbb2425f3830279b77bbb743abd3197978813102a",
+        "git_sha256": "2381e615a82ea6be745929dbbb2425f3830279b77bbb743abd3197978813102a",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/ingestion/batch.py",
+        "artifact_sha256": "cbc4ba98c4b47f45e2efd42a5274dd755ba4a01d6ff7562d8be847042c4c4ba0",
+        "git_sha256": "cbc4ba98c4b47f45e2efd42a5274dd755ba4a01d6ff7562d8be847042c4c4ba0",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/ingestion/delta.py",
+        "artifact_sha256": "5376536c6c26bab8d038b2d0514cccd98fd9527532ef6163750a97ac681657f0",
+        "git_sha256": "7445e42f082d75d1e914541af36932750a8cc17a9e3b369a483159516b12e7c8",
+        "byte_match": false,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/ingestion/discovery.py",
+        "artifact_sha256": "81000e01fa481b1ff4128794cc6d13c83ac1cb0bb3f4ac7399bd4c2081f7d1c4",
+        "git_sha256": "81000e01fa481b1ff4128794cc6d13c83ac1cb0bb3f4ac7399bd4c2081f7d1c4",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/ingestion/incremental.py",
+        "artifact_sha256": "ce2fc76b0d07628eaae8bbead715643690362ae41bd249dd58875c4ed5a8cf35",
+        "git_sha256": "dbd2d25f8d0f0ce0c5b611dfe324958983e5a3e7f97f93d218e88c874eeeefd3",
+        "byte_match": false,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/ingestion/quarantine.py",
+        "artifact_sha256": "573d1633e299d9219f19ce3a8212cba7f94030df185fd030fd757bc3dd070620",
+        "git_sha256": "573d1633e299d9219f19ce3a8212cba7f94030df185fd030fd757bc3dd070620",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/ingestion/reconciliation.py",
+        "artifact_sha256": "ba5d53783ffa56a5629050ae052a5ce8d30f9b98cb90b363dead326c88b2e711",
+        "git_sha256": "ba5d53783ffa56a5629050ae052a5ce8d30f9b98cb90b363dead326c88b2e711",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/ingestion/tracking.py",
+        "artifact_sha256": "169a121a2562a7faf397534cdfd717dadfb7794d30a622a4fd85a536d8e5ace0",
+        "git_sha256": "43ae941a896b426ebe45f3c4efbbbe55fa89c6990fc65b2c823636a6fecd5f8a",
+        "byte_match": false,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/monitoring/__init__.py",
+        "artifact_sha256": "3750cee9e24ca839b37e53412d0493515ad2370bc87a15a774b3ede0b41ec16b",
+        "git_sha256": "3750cee9e24ca839b37e53412d0493515ad2370bc87a15a774b3ede0b41ec16b",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/monitoring/audit.py",
+        "artifact_sha256": "f61206868f3a25c3806bfada5e48569f9c3e19d0c89964a30f06d70c92157dac",
+        "git_sha256": "f61206868f3a25c3806bfada5e48569f9c3e19d0c89964a30f06d70c92157dac",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/monitoring/delta.py",
+        "artifact_sha256": "dfa6a5176a4c3e2422e983f70e8e60bebac34be43cb75163fba96347d716c289",
+        "git_sha256": "dfa6a5176a4c3e2422e983f70e8e60bebac34be43cb75163fba96347d716c289",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/monitoring/logging.py",
+        "artifact_sha256": "895e0e6b5ffee69966dc10490b9573551f78ed2c1e817d5445a526045c54e083",
+        "git_sha256": "895e0e6b5ffee69966dc10490b9573551f78ed2c1e817d5445a526045c54e083",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/monitoring/registry.py",
+        "artifact_sha256": "433d67ddbdb57ce09ebec3015f7799be90d84acc5e2e3383d6d9b0f7bfb666c7",
+        "git_sha256": "433d67ddbdb57ce09ebec3015f7799be90d84acc5e2e3383d6d9b0f7bfb666c7",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/profiling/__init__.py",
+        "artifact_sha256": "04aa393e1c3d17ad3ab0555d036c0c9cb3a54d6f492ad898ebb8f45f7d677ac9",
+        "git_sha256": "04aa393e1c3d17ad3ab0555d036c0c9cb3a54d6f492ad898ebb8f45f7d677ac9",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/profiling/delta.py",
+        "artifact_sha256": "880dbf15e33700dd716bfaa40a0278b4a4f534607845386eb532357cfd6eba15",
+        "git_sha256": "880dbf15e33700dd716bfaa40a0278b4a4f534607845386eb532357cfd6eba15",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/profiling/engine.py",
+        "artifact_sha256": "1cc4f5ed918942e7105a3698526d8e62e5b13eb7a4a5813a9525c9cc5f5ca514",
+        "git_sha256": "1cc4f5ed918942e7105a3698526d8e62e5b13eb7a4a5813a9525c9cc5f5ca514",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/profiling/pipeline.py",
+        "artifact_sha256": "771ad25a40276c82d7a74b4dcf6c74fc05bc8d716b1aecf569d148382f31c76a",
+        "git_sha256": "771ad25a40276c82d7a74b4dcf6c74fc05bc8d716b1aecf569d148382f31c76a",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/profiling/schema.py",
+        "artifact_sha256": "2902c9f004ee8a459c744b8f29db13dbbb2ec45a91272ffd446c1afaf59a0089",
+        "git_sha256": "2902c9f004ee8a459c744b8f29db13dbbb2ec45a91272ffd446c1afaf59a0089",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/quality/__init__.py",
+        "artifact_sha256": "bf66a8f4092ee550a27212972b08e29ad56a3d311899030c531501a220ffbfac",
+        "git_sha256": "bf66a8f4092ee550a27212972b08e29ad56a3d311899030c531501a220ffbfac",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      },
+      {
+        "module": "lakehouse_framework/transformations/__init__.py",
+        "artifact_sha256": "0f70f0fce952427912b4e9aa80d4b638db63e306d96502d3ebd241e753ecd0fd",
+        "git_sha256": "0f70f0fce952427912b4e9aa80d4b638db63e306d96502d3ebd241e753ecd0fd",
+        "byte_match": true,
+        "content_match_after_line_ending_normalization": true
+      }
+    ],
+    "note": "Git normalizes CRLF to LF for some files. Artifact and snapshot hashes remain unchanged; no deployed wheel was rebuilt."
+  },
+  "historical_artifacts_preserved": [
+    {
+      "version": "0.1.0",
+      "sha256": "477a95a7c90286cbb43960537581b9c92a09838d9cbc69c3eca29adbd088b654",
+      "unchanged": true
+    },
+    {
+      "version": "0.2.0.dev2",
+      "sha256": "8d0c16ff5ac7272d0cac5e21705f788b292149da64958dbc11c9a3f0bc60c707",
+      "unchanged": true
+    },
+    {
+      "version": "0.2.0.dev3",
+      "sha256": "a2962d6d7c807794f372454608b10d20c388ef44500a4ac405d6173fc9b8511f",
+      "unchanged": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "profile": "smartcity-dev",
+  "host": "https://dbc-55a80da0-202b.cloud.databricks.com",
+  "catalog": "smartcity_dev",
+  "schema": "config",
+  "volume": "framework_artifacts",
+  "approved_commit": "0b9f48be015188e00a3a06a349d89fc84d04a828",
+  "package_version": "0.2.0.dev4",
+  "artifact_directory": "packages/lakehouse_framework/dist/incremental-0.2.0.dev4-f58a20f5",
+  "volume_subdirectory": "wheels/incremental-0.2.0.dev4-f58a20f5",
+  "workspace_root": "/Shared/smartcity_dev_verification",
+  "git_folder": "/Workspace/Users/{workspace_user}/databricks-smart-city-lakehouse",
+  "git_url": "https://github.com/Aditya-Gehlot/databricks-smart-city-lakehouse.git",
+  "git_branch": "feature/incremental-ingestion-recovery",
+  "environment_version": "2",
+  "yaml_dependency": "PyYAML==6.0.5",
+  "task_timeout_seconds": 2400,
+  "configuration_files": [
+    "datasets/nyc_311_incremental_synthetic.json"
+  ],
+  "source_mode": "snapshot",
+  "source_snapshot_directory": ".databricks/snapshots/incremental-0.2.0.dev4-f58a20f5",
+  "verification_kind": "incremental",
+  "additional_files": [
+    {
+      "source": "projects/smart_city/fixtures/acceptance/incremental_four.json",
+      "destination": "fixtures/acceptance/incremental_four.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/acceptance/incremental_mixed.json",
+      "destination": "fixtures/acceptance/incremental_mixed.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/acceptance/incremental_failure.json",
+      "destination": "fixtures/acceptance/incremental_failure.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/nyc_taxi_synthetic.csv",
+      "destination": "fixtures/nyc_taxi_synthetic.csv"
+    },
+    {
+      "source": "projects/smart_city/fixtures/nyc_taxi_synthetic.parquet",
+      "destination": "fixtures/nyc_taxi_synthetic.parquet"
+    }
+  ]
+}

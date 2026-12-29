@@ -1,0 +1,3 @@
+# Local deployment tools only; never installed into the framework base package.
+databricks-sdk==0.180.0
+build>=1.2.2,<2

@@ -1,0 +1,4 @@
+{"request_id":1,"borough":"Queens","complaint_type":"Noise","resolution_hours":2.0}
+{"request_id":2,"borough":"Brooklyn","complaint_type":"Street Light","resolution_hours":null}
+{"request_id":2,"borough":"Brooklyn","complaint_type":"Street Light","resolution_hours":null}
+{"request_id":3,"borough":null,"complaint_type":"Noise","resolution_hours":6.0}

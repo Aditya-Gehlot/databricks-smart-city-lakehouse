@@ -1,0 +1,35 @@
+{
+  "name": "nyc_311_incremental_synthetic",
+  "source": {
+    "type": "file",
+    "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/example/landing",
+    "format": "json"
+  },
+  "destination": {
+    "table": "smartcity_dev.bronze.nyc_311_incremental_synthetic",
+    "write_mode": "append"
+  },
+  "execution": {
+    "parameters": {
+      "strategy": "incremental",
+      "schema_ddl": "request_id BIGINT, borough STRING, complaint_type STRING",
+      "discovery": {
+        "pattern": "*.json",
+        "max_files": 100
+      },
+      "incremental": {
+        "changed_policy": "reject",
+        "retry_failed": false,
+        "rejection_policy": "fail_batch"
+      },
+      "profiling": {
+        "distinct": "exact",
+        "duplicates": true
+      }
+    }
+  },
+  "metadata": {
+    "data_classification": "synthetic",
+    "description": "Invented incremental ingestion fixture; no genuine NYC records."
+  }
+}
