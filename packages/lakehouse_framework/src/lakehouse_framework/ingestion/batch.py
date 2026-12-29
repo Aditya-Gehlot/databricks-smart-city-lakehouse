@@ -152,11 +152,24 @@ class BatchFileIngestion:
     DATA_COMMITTED_CONTROL_FAILURE so operators reconcile before any retry.
     """
 
-    def __init__(self, spark, *, discovery=None, audit_sink=None, profile_store=None):
+    def __init__(
+        self,
+        spark,
+        *,
+        discovery=None,
+        audit_sink=None,
+        profile_store=None,
+        tracker=None,
+        reconciliation_store=None,
+        quarantine_store=None,
+    ):
         self.spark = spark
         self.discovery = FileDiscovery() if discovery is None else discovery
         self.audit_sink = audit_sink
         self.profile_store = profile_store
+        self.tracker = tracker
+        self.reconciliation_store = reconciliation_store
+        self.quarantine_store = quarantine_store
 
     def run(
         self,
@@ -167,8 +180,34 @@ class BatchFileIngestion:
         schema=None,
         profile_options: ProfileOptions | None = None,
         logger=None,
+        replay=None,
     ):
         configuration = registry.get(dataset_name, environment=context.environment)
+        strategy = configuration.execution.parameters.get("strategy", "append")
+        if strategy == "incremental":
+            from lakehouse_framework.ingestion.incremental import IncrementalFileIngestion
+
+            return IncrementalFileIngestion(
+                self.spark,
+                tracker=self.tracker,
+                reconciliation_store=self.reconciliation_store,
+                quarantine_store=self.quarantine_store,
+                discovery=self.discovery,
+                audit_sink=self.audit_sink,
+                profile_store=self.profile_store,
+            ).run(
+                registry,
+                dataset_name,
+                context,
+                schema=schema,
+                profile_options=profile_options,
+                replay=replay,
+                logger=logger,
+            )
+        if strategy != "append" or replay is not None:
+            raise ConfigurationError(
+                "Unsupported ingestion strategy or replay outside incremental mode."
+            )
         audit = AuditExecution(context, dataset_name, self.audit_sink)
         audit.start()
         committed = False
