@@ -124,7 +124,12 @@ class TransformationConfig:
             values = getattr(self, name)
             if not isinstance(values, (list, tuple)):
                 raise ConfigurationError("Deduplication columns must be a sequence.")
-            object.__setattr__(self, name, tuple(names(values)) if values else ())
+            if name == "order_by":
+                if len(set(values)) != len(values):
+                    raise ConfigurationError("Ordering columns cannot repeat.")
+                object.__setattr__(self, name, tuple(column_name(v) for v in values))
+            else:
+                object.__setattr__(self, name, tuple(names(values)) if values else ())
         if bool(self.keys) != bool(self.order_by):
             raise ConfigurationError("Deduplication requires keys and deterministic ordering.")
 
