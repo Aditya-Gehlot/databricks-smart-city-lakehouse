@@ -1,0 +1,39 @@
+{
+  "classification": "genuine_official_bounded_samples",
+  "usage_information": "https://www.nyc.gov/opendata/get-started/what-is-open-data-",
+  "service_requests": {
+    "name": "nyc_311_genuine_sample",
+    "environment": {"name": "dev"},
+    "source": {
+      "type": "api",
+      "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json",
+      "options": {
+        "query": {
+          "$select": "unique_key,created_date,closed_date,agency,complaint_type,borough,status",
+          "$where": "created_date >= '2025-01-01T00:00:00' AND created_date < '2025-02-01T00:00:00'",
+          "$order": "created_date ASC,unique_key ASC"
+        },
+        "size_parameter": "$limit", "position_parameter": "$offset",
+        "page_size": 1000, "max_pages": 6, "max_records": 5000,
+        "rate_delay_seconds": 0.2, "timeout_seconds": 60
+      }
+    },
+    "destination": {"table": "smartcity_dev.bronze.advanced_311_placeholder"}
+  },
+  "taxi": {
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet",
+    "publisher": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "max_download_bytes": 67108864,
+    "sample_records": 20000,
+    "selection": "First 20000 physical rows from the January 2025 official Yellow Taxi Parquet object; nonrandom prefix, not the full month",
+    "columns": ["VendorID", "tpep_pickup_datetime", "tpep_dropoff_datetime", "passenger_count", "trip_distance", "PULocationID", "DOLocationID", "fare_amount", "total_amount", "payment_type"],
+    "identity": "SHA-256 of the downloaded official object plus zero-based physical row ordinal; technical identity, not a publisher trip identifier"
+  },
+  "taxi_zones": {
+    "url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+    "publisher": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "max_download_bytes": 1048576,
+    "columns": ["LocationID", "Borough", "Zone", "service_zone"],
+    "selection": "Complete official manageable CSV lookup"
+  }
+}
