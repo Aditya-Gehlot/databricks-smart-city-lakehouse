@@ -151,8 +151,8 @@ acceptance is captured by the deployment notebooks and runtime receipts. `resour
 - [x] Phase 2 - Native file discovery, CSV/JSON/Parquet schema inspection and persisted profiling
 - [ ] Phase 3 - In progress: initial reusable batch file engine delivered; broader ingestion remains
 - [ ] Phase 4 - In progress: first working Bronze Delta pipeline delivered; broader source coverage remains
-- [ ] Phase 5 - Quality rules remain planned; initial JSON Lines quarantine verified
-- [ ] Phase 6 - Silver transformations
+- [x] Phase 5 - Scoped native quality rules, Delta metrics and managed JSON-scalar quarantine remediation
+- [ ] Phase 6 - Initial quality-gated Silver pipelines delivered; advanced transformations and SCD remain
 - [ ] Phase 7 - Document processing
 - [ ] Phase 8 - Gold modeling
 - [ ] Phase 9 - Broader orchestration; initial unscheduled development jobs and result collection delivered
@@ -188,8 +188,36 @@ Processed-file tracking, replay/recovery, count reconciliation and initial JSON
 Lines quarantine are now delivered and Databricks-verified in `0.2.0.dev4`. The
 unchanged-file repeat added zero rows; explicit changed-version and replay policies
 appended intentionally. One controlled partial-write mismatch remains blocked for
-investigation. Full ingestion and data quality phases remain incomplete. Next:
-implement scoped quality rules and controlled quarantine remediation, then extend
-source-specific incremental Bronze coverage. Production REST ingestion, streaming, Auto Loader, schema evolution,
-Silver/Gold and production schedules remain later milestones. No production
-readiness or completion of the full Phase 3/4 scope is claimed.
+investigation. The subsequent quality/Silver milestone implements the scoped Phase 5
+contracts and initial Phase 6 pipelines; see the current status below. Broader
+Phase 3/4 ingestion, production REST, streaming, Auto Loader, schema evolution,
+advanced Silver/SCD, Gold and production schedules remain future scope.
+No production readiness or completion of full Phase 3/4/6 is claimed.
+
+
+## Quality and initial Silver delivery
+
+The consolidated development framework is `0.2.0.dev6`, built from committed
+source with a complete 52-module inventory. It adds configurable native Spark
+quality rules, typed configuration, Delta metrics, managed quarantine with
+validated correction/replay, reusable transformations and deterministic Silver
+MERGE. The original ingestion, profiling, audit and registry components are reused.
+
+Three dataset-owned pipelines distinguish synthetic taxi and synthetic 311 from
+the previously verified genuine four-row NYC 311 sample. Repeated unchanged input
+preserves Silver identities; newer source records update by an explicit policy.
+Warnings, rejected records, duplicates and held FAIL batches have separate counts.
+Historical evidence and artifacts remain unchanged.
+
+- [Quality rules, metrics and quarantine lifecycle](docs/data_quality_framework.md)
+- [Transformation contracts](docs/transformation_framework.md)
+- [Silver identity, update policy and operational limitations](docs/silver_pipeline.md)
+- [Actual runtime report, artifacts, test results and Git delivery](docs/quality_silver_runtime_verification.md)
+
+Phase 5 is complete for the documented serialized-writer, canonical JSON-scalar
+remediation scope. Phase 6 remains partial: advanced transformations, SCD Type 2,
+source watermarks and CDC are not implemented. Uncertain multi-table outcomes
+remain explicitly blocked for operator reconciliation; there is no distributed
+lock, cross-table transaction, automatic journal clearance or exactly-once claim.
+The recommended next milestone is reviewed reconciliation/remediation operations
+and broader dataset contracts before advanced Silver history or production use.

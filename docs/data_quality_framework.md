@@ -108,9 +108,11 @@ identity with `occurrence_count`; multiple rule failures never multiply them.
 Subsequent evaluations retain first-observed rejection evidence.
 
 Payload/schema access requires explicit `retrieve(ids, include_payload=True)`.
-Selection is bounded to 100 identifiers, with a 64 KiB per-record payload bound.
+Selection is bounded to 100 identifiers. Captured payload JSON is bounded to
+65,536 characters; corrections are separately bounded to 64 KiB serialized JSON.
 Ordinary retrieval omits payload/schema; ordinary audits contain only operational
-metadata. This is an application access boundary, not a substitute for existing
+metadata. `retrieve` returns immutable original evidence, whose initial
+`remediation_status` remains PENDING; use `latest(id)` for the current lifecycle state. This is an application access boundary, not a substitute for existing
 Unity Catalog access controls. Deployment changes no permissions.
 
 1. `PENDING`: original evidence exists; an invalid correction is audited and
