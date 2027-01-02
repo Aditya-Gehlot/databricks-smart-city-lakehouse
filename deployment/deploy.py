@@ -292,6 +292,10 @@ class Deployment:
 
     def build(self):
         """Build only a clean extracted commit into a new directory; never reuse dist."""
+        if (ROOT / self.cfg["artifact_directory"]).exists():
+            raise ValueError(
+                "Configured artifact directory exists; preserve it and use a fresh release"
+            )
         source = self.extract_package()
         output = self.staging / ("fresh-build-" + uuid.uuid4().hex[:8])
         if self.cfg.get("source_mode") == "snapshot":
@@ -396,10 +400,33 @@ class Deployment:
             "wheel_sha256": manifest["wheel"]["sha256"],
         }
         self.save()
+        if self.cfg.get("source_mode", "commit") == "commit":
+            self.publish_build()
         print("Fresh verified build:", output)
-        print(
-            "Select it in a new settings file and use a new volume_subdirectory for deployment."
-        )
+        print("Verified artifact directory:", ROOT / self.cfg["artifact_directory"])
+
+    def publish_build(self):
+        """Publish verified bytes to a new configured path without rebuilding/replacing."""
+        output = Path(self.state["fresh_build"])
+        manifest = json.loads((output / "artifact_manifest.json").read_text())
+        receipt = self.state["fresh_build_verification"]
+        wheel_name = safe_relative(manifest["wheel"]["filename"])
+        if (
+            Path(wheel_name).name != wheel_name
+            or receipt["status"] != "passed"
+            or receipt["wheel_sha256"] != manifest["wheel"]["sha256"]
+            or manifest["approved_commit"] != self.cfg["approved_commit"]
+            or manifest["package_version"] != self.cfg["package_version"]
+            or digest((output / wheel_name).read_bytes()) != receipt["wheel_sha256"]
+        ):
+            raise ValueError("Fresh build provenance differs from deployment settings")
+        destination = ROOT / safe_relative(self.cfg["artifact_directory"])
+        destination.mkdir(parents=True, exist_ok=False)
+        for name in (wheel_name, "artifact_manifest.json"):
+            with (destination / name).open("xb") as stream:
+                stream.write((output / name).read_bytes())
+        self.state["published_build"] = str(destination)
+        self.save()
 
     @staticmethod
     def build_env(source):

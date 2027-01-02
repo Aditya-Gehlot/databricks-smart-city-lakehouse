@@ -66,6 +66,37 @@ def test_changed_settings_require_new_state(deployment, tmp_path):
         Deployment(changed, deployment.state_path)
 
 
+def test_publish_verified_build_preserves_bytes_and_refuses_replacement(
+    deployment, tmp_path, monkeypatch
+):
+    import deployment.deploy as module
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    output = tmp_path / "fresh"
+    output.mkdir()
+    name, content = "framework.whl", b"verified-wheel-bytes"
+    (output / name).write_bytes(content)
+    manifest = {
+        "approved_commit": deployment.cfg["approved_commit"],
+        "package_version": deployment.cfg["package_version"],
+        "wheel": {"filename": name, "sha256": digest(content)},
+    }
+    (output / "artifact_manifest.json").write_text(json.dumps(manifest))
+    deployment.state.update(
+        fresh_build=str(output),
+        fresh_build_verification={"status": "passed", "wheel_sha256": digest(content)},
+    )
+    deployment.publish_build()
+    published = tmp_path / deployment.cfg["artifact_directory"]
+    assert (published / name).read_bytes() == content
+    with pytest.raises(FileExistsError):
+        deployment.publish_build()
+    (output / name).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="provenance"):
+        deployment.publish_build()
+    assert (published / name).read_bytes() == content
+
+
 def test_authenticated_host_checked(deployment):
     deployment._client.config.host = "https://other.cloud.databricks.com"
     with pytest.raises(ValueError):
