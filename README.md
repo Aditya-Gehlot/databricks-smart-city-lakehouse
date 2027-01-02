@@ -7,7 +7,7 @@ Python framework and a separate Smart City implementation. The planned platform
 will process transportation, public service, weather, demographic and geographical
 data to produce city-level insights.
 
-**Current development:** `0.2.0.dev7` on `feature/advanced-silver-gold-analytics`.
+**Current development:** `0.2.0.dev8` on `feature/advanced-silver-gold-analytics`.
 The new scoped milestone adds operational reconciliation, bounded GET acquisition,
 completed-attempt Silver checkpoints, SCD 1/2, reference enrichment and initial
 Gold dimensions, facts and marts. Local regression passed; actual Serverless
@@ -37,7 +37,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -c packages/lakehouse_framework/pyproject.toml packages/lakehouse_framework/tests
 .\.venv\Scripts\python.exe -m ruff check packages/lakehouse_framework
 $milestoneBuildId = [guid]::NewGuid().ToString('N').Substring(0,8)
-.\.venv\Scripts\python.exe -m build --wheel --outdir "packages/lakehouse_framework/dist/milestone-0.2.0.dev7-$milestoneBuildId" packages/lakehouse_framework
+.\.venv\Scripts\python.exe -m build --wheel --outdir "packages/lakehouse_framework/dist/milestone-0.2.0.dev8-$milestoneBuildId" packages/lakehouse_framework
 ```
 
 The base package has **no third-party runtime dependencies**. Spark is injected by

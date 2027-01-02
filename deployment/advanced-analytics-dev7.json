@@ -1,0 +1,132 @@
+{
+  "profile": "smartcity-dev",
+  "host": "https://dbc-55a80da0-202b.cloud.databricks.com",
+  "catalog": "smartcity_dev",
+  "schema": "config",
+  "volume": "framework_artifacts",
+  "approved_commit": "48db46c81a5b434e166ce7f05f91f893a37f6e47",
+  "package_version": "0.2.0.dev7",
+  "artifact_directory": "packages/lakehouse_framework/dist/advanced-analytics-0.2.0.dev7-c6307353",
+  "volume_subdirectory": "wheels/advanced-analytics-0.2.0.dev7-c6307353",
+  "workspace_root": "/Shared/smartcity_dev_verification",
+  "git_folder": "/Workspace/Users/{workspace_user}/databricks-smart-city-lakehouse",
+  "git_url": "https://github.com/Aditya-Gehlot/databricks-smart-city-lakehouse.git",
+  "git_branch": "feature/advanced-silver-gold-analytics",
+  "environment_version": "2",
+  "yaml_dependency": "PyYAML==6.0.5",
+  "task_timeout_seconds": 3000,
+  "configuration_files": [
+    "advanced_sources.json",
+    "datasets/advanced_taxi_silver.json",
+    "datasets/advanced_service_requests_silver.json",
+    "datasets/advanced_taxi_zones_silver.json",
+    "datasets/nyc_taxi_silver.json",
+    "datasets/nyc_311_synthetic_silver.json",
+    "datasets/nyc_311_public_silver.json",
+    "datasets/nyc_311_incremental_synthetic.json"
+  ],
+  "source_mode": "commit",
+  "verification_kind": "advanced_analytics",
+  "additional_files": [
+    {
+      "source": "projects/smart_city/fixtures/acceptance/incremental_four.json",
+      "destination": "fixtures/acceptance/incremental_four.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/acceptance/incremental_mixed.json",
+      "destination": "fixtures/acceptance/incremental_mixed.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/acceptance/incremental_failure.json",
+      "destination": "fixtures/acceptance/incremental_failure.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/nyc_taxi_synthetic.csv",
+      "destination": "fixtures/nyc_taxi_synthetic.csv"
+    },
+    {
+      "source": "projects/smart_city/fixtures/nyc_taxi_synthetic.parquet",
+      "destination": "fixtures/nyc_taxi_synthetic.parquet"
+    },
+    {
+      "source": "projects/smart_city/fixtures/nyc_311_synthetic.json",
+      "destination": "fixtures/nyc_311_synthetic.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/public/nyc_311_public_sample.json",
+      "destination": "fixtures/public/nyc_311_public_sample.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/public/nyc_311_public_sample.provenance.json",
+      "destination": "fixtures/public/nyc_311_public_sample.provenance.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/advanced/stage1.json",
+      "destination": "fixtures/advanced/stage1.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/advanced/stage2.json",
+      "destination": "fixtures/advanced/stage2.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/advanced/stage3.json",
+      "destination": "fixtures/advanced/stage3.json"
+    },
+    {
+      "source": "projects/smart_city/gold/models.py",
+      "destination": "project/gold/models.py"
+    }
+  ],
+  "run_incremental_regression": false,
+  "coverage_dependency": "coverage==7.18.1",
+  "run_quality_regression": true,
+  "local_artifacts": [
+    {
+      "source": ".databricks/advanced-data/genuine-20270103-01/api/2ddcd501d877f8635abf/93149ba458cb5f454b71/records/page-00000-98ed0d31a22c8a4b.json",
+      "destination": "landing/service_requests/page-0000.json",
+      "sha256": "98ed0d31a22c8a4b209efba32852086453d221e97ccf56da13cb4f46757d3ff0",
+      "size_bytes": 199337
+    },
+    {
+      "source": ".databricks/advanced-data/genuine-20270103-01/api/2ddcd501d877f8635abf/93149ba458cb5f454b71/records/page-00001-80e1ab2df8b65ddd.json",
+      "destination": "landing/service_requests/page-0001.json",
+      "sha256": "80e1ab2df8b65ddde7497da7ef25ec334eaa6bd8c20d58ec0e343c3c83840564",
+      "size_bytes": 198963
+    },
+    {
+      "source": ".databricks/advanced-data/genuine-20270103-01/api/2ddcd501d877f8635abf/93149ba458cb5f454b71/records/page-00002-3357d2ed78ae9ac0.json",
+      "destination": "landing/service_requests/page-0002.json",
+      "sha256": "3357d2ed78ae9ac044106b3125b5c25aa61529bc92b0d57fb1b8139be5b2244d",
+      "size_bytes": 198275
+    },
+    {
+      "source": ".databricks/advanced-data/genuine-20270103-01/api/2ddcd501d877f8635abf/93149ba458cb5f454b71/records/page-00003-6af406030b67043e.json",
+      "destination": "landing/service_requests/page-0003.json",
+      "sha256": "6af406030b67043e827a52f8cceca3c396dd7012776bde3683fc81f5d251d084",
+      "size_bytes": 196988
+    },
+    {
+      "source": ".databricks/advanced-data/genuine-20270103-01/api/2ddcd501d877f8635abf/93149ba458cb5f454b71/records/page-00004-df6bcaa7f4ffddd0.json",
+      "destination": "landing/service_requests/page-0004.json",
+      "sha256": "df6bcaa7f4ffddd02b0087096eaff2b1535c3e937becf645a9b9aa70be8c0f66",
+      "size_bytes": 196427
+    },
+    {
+      "source": ".databricks/advanced-data/genuine-20270103-01/taxi_sample.parquet",
+      "destination": "landing/taxi/taxi_sample.parquet",
+      "sha256": "b87b1be1ade7f753261e295916c302f342b22650aba6446d199b4d876007cfd8",
+      "size_bytes": 475579
+    },
+    {
+      "source": ".databricks/advanced-data/genuine-20270103-01/taxi_zone_lookup.csv",
+      "destination": "landing/taxi_zones/taxi_zone_lookup.csv",
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+      "size_bytes": 12331
+    },
+    {
+      "source": ".databricks/advanced-data/genuine-20270103-01/source_manifest.json",
+      "destination": "source_manifest.json",
+      "sha256": "adcfbe365699d15ceda1ad67d72849c42bf30008238d3a8a39d35c3ba1632623"
+    }
+  ]
+}

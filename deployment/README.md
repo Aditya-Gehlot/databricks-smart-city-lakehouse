@@ -281,7 +281,7 @@ job IDs, checksums, row counts, states, limitations and the coverage invocation.
 
 ## Advanced genuine-source analytics deployment
 
-`advanced-analytics-dev.json` pins the dev7 framework source commit, all acquisition
+`advanced-analytics-dev.json` pins the dev8 framework source commit, all acquisition
 checksums and a unique immutable artifact directory. Its `verification_kind` is
 `advanced_analytics`; independent advanced and quality-regression notebooks execute
 serially in an unscheduled Serverless job. No dirty Git folder is reset or updated.
@@ -302,7 +302,7 @@ Committed configuration/fixture/project code still comes from `approved_commit`.
 
 ```powershell
 $advancedSettings = 'deployment/advanced-analytics-dev.json'
-$advancedState = '.databricks/deployments/advanced-dev7.json'
+$advancedState = '.databricks/deployments/advanced-dev8.json'
 .\.venv\Scripts\python.exe -m deployment.deploy build --settings $advancedSettings --state $advancedState
 .\.venv\Scripts\python.exe -m deployment.deploy upload --settings $advancedSettings --state $advancedState
 .\.venv\Scripts\python.exe -m deployment.deploy notebooks --settings $advancedSettings --state $advancedState

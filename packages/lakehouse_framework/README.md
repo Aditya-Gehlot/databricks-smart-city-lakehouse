@@ -34,8 +34,8 @@ python -m pip install -e ".[dev]"
 python -m pytest
 python -m ruff check .
 $packageBuildId = [guid]::NewGuid().ToString('N').Substring(0,8)
-python -m build --wheel --outdir "dist/milestone-0.2.0.dev7-$packageBuildId"
-python -I scripts/verify_wheel.py "dist/milestone-0.2.0.dev7-$packageBuildId/lakehouse_framework-0.2.0.dev7-py3-none-any.whl"
+python -m build --wheel --outdir "dist/milestone-0.2.0.dev8-$packageBuildId"
+python -I scripts/verify_wheel.py "dist/milestone-0.2.0.dev8-$packageBuildId/lakehouse_framework-0.2.0.dev8-py3-none-any.whl"
 ```
 
 Use a virtual environment for development. Install the resulting wheel without
@@ -69,7 +69,7 @@ cross-table transaction, automatic uncertainty clearance or exactly-once claim.
 
 ## Advanced Silver and initial Gold milestone
 
-`0.2.0.dev7` adds a dependency-free bounded REST landing client, read-only operation
+`0.2.0.dev8` adds a dependency-free bounded REST landing client, read-only operation
 reconciliation with evidenced finalization, completed-Bronze-attempt checkpoints,
 native SCD 1/2, unique reference enrichment, dimensions/facts, typed aggregates,
 null-safe KPI ratios and ownership-protected Delta model refresh.

@@ -22,7 +22,7 @@ from pathlib import Path
 
 # Change to wheel after installing the wheel and restarting Python.
 IMPORT_MODE = "development"
-EXPECTED_VERSION = "0.2.0.dev7"
+EXPECTED_VERSION = "0.2.0.dev8"
 
 if IMPORT_MODE not in {"development", "wheel"}:
     raise ValueError('IMPORT_MODE must be "development" or "wheel".')
