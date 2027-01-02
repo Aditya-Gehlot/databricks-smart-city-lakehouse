@@ -243,7 +243,7 @@ class SilverPipeline:
             right = "struct(" + ",".join("t." + quoted(n) for n in ordering) + ")"
             newer = f"{left} > {right}"
             if suppress_unchanged:
-                equal = " AND ".join(f"s.{quoted(n)} <=> t.{quoted(n)}" for n in canonical_fields)
+                equal = " AND ".join(f"s.{quoted(n)} <=> t.{quoted(n)}" for n in payload_columns)
                 # Retain original lineage for unchanged business payloads. A policy
                 # upgrade or an explicit correction must still apply its metadata.
                 newer += (
