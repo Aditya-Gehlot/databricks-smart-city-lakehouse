@@ -20,7 +20,8 @@ import json
 import sys
 from pathlib import Path
 
-IMPORT_MODE = "development"  # Change to "wheel" after installing the wheel and restarting Python.
+# Change to wheel after installing the wheel and restarting Python.
+IMPORT_MODE = "development"
 EXPECTED_VERSION = "0.2.0.dev7"
 
 if IMPORT_MODE not in {"development", "wheel"}:
@@ -44,7 +45,9 @@ if IMPORT_MODE == "development":
         Path(lakehouse_framework.__file__).resolve()
         != (source_directory / "lakehouse_framework" / "__init__.py").resolve()
     ):
-        raise RuntimeError("Another framework copy is already imported. Restart Python and rerun.")
+        raise RuntimeError(
+            "Another framework copy is already imported. Restart Python and rerun."
+        )
 else:
     try:
         distribution = importlib.metadata.distribution("lakehouse-framework")
@@ -64,7 +67,9 @@ else:
         distribution.version != EXPECTED_VERSION
         or lakehouse_framework.__version__ != EXPECTED_VERSION
     ):
-        raise RuntimeError("Unexpected framework version. Install the expected wheel and restart.")
+        raise RuntimeError(
+            "Unexpected framework version. Install the expected wheel and restart."
+        )
     source_records = [
         entry
         for entry in distribution.files or ()
@@ -80,18 +85,33 @@ else:
             raise RuntimeError(
                 "Wheel source checksums are missing. Rebuild and reinstall the wheel."
             )
-        digest = base64.urlsafe_b64encode(hashlib.sha256(installed_path.read_bytes()).digest())
+        digest = base64.urlsafe_b64encode(
+            hashlib.sha256(installed_path.read_bytes()).digest()
+        )
         if digest.rstrip(b"=").decode("ascii") != entry.hash.value:
             raise RuntimeError(
                 "Installed source differs from wheel records. Reinstall and restart."
             )
-    expected_origin = Path(distribution.locate_file("lakehouse_framework/__init__.py")).resolve()
+    expected_origin = Path(
+        distribution.locate_file("lakehouse_framework/__init__.py")
+    ).resolve()
     if Path(lakehouse_framework.__file__).resolve() != expected_origin:
-        raise RuntimeError("Imported source is outside the wheel distribution. Restart Python.")
+        raise RuntimeError(
+            "Imported source is outside the wheel distribution. Restart Python."
+        )
     for module_name, module in tuple(sys.modules.items()):
-        if module_name.startswith("lakehouse_framework.") and getattr(module, "__file__", None):
-            if not Path(module.__file__).resolve().is_relative_to(expected_origin.parent):
-                raise RuntimeError("Mixed framework imports detected. Restart Python and rerun.")
+        if (
+            module_name.startswith("lakehouse_framework.")
+            and getattr(module, "__file__", None)
+            and (
+                not Path(module.__file__)
+                .resolve()
+                .is_relative_to(expected_origin.parent)
+            )
+        ):
+            raise RuntimeError(
+                "Mixed framework imports detected. Restart Python and rerun."
+            )
     print("Strict installed wheel verification passed. No source fallback was used.")
 
 # COMMAND ----------

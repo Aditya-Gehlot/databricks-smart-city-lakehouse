@@ -39,14 +39,22 @@ if (
 import lakehouse_framework
 import lakehouse_framework.config
 
-if distribution.version != "0.2.0.dev7" or lakehouse_framework.__version__ != "0.2.0.dev7":
+if (
+    distribution.version != "0.2.0.dev7"
+    or lakehouse_framework.__version__ != "0.2.0.dev7"
+):
     raise RuntimeError(
         "Expected framework version 0.2.0.dev7. Install the intended wheel and restart."
     )
 for module in (lakehouse_framework, lakehouse_framework.config):
     relative = module.__name__.replace(".", "/") + "/__init__.py"
-    if Path(module.__file__).resolve() != Path(distribution.locate_file(relative)).resolve():
-        raise RuntimeError("Source imports detected. Restart Python and use the installed wheel.")
+    if (
+        Path(module.__file__).resolve()
+        != Path(distribution.locate_file(relative)).resolve()
+    ):
+        raise RuntimeError(
+            "Source imports detected. Restart Python and use the installed wheel."
+        )
 records = [
     entry
     for entry in distribution.files or ()
@@ -58,15 +66,24 @@ for entry in records:
     if not entry.hash or entry.hash.mode != "sha256":
         raise RuntimeError("Wheel source checksums are missing. Rebuild and reinstall.")
     content = Path(distribution.locate_file(entry)).read_bytes()
-    actual = base64.urlsafe_b64encode(hashlib.sha256(content).digest()).rstrip(b"=").decode()
+    actual = (
+        base64.urlsafe_b64encode(hashlib.sha256(content).digest()).rstrip(b"=").decode()
+    )
     if actual != entry.hash.value:
-        raise RuntimeError("Installed source differs from wheel records. Reset dependencies.")
+        raise RuntimeError(
+            "Installed source differs from wheel records. Reset dependencies."
+        )
 
 package_directory = Path(lakehouse_framework.__file__).resolve().parent
 for module_name, module in tuple(sys.modules.items()):
-    if module_name.startswith("lakehouse_framework.") and getattr(module, "__file__", None):
-        if not Path(module.__file__).resolve().is_relative_to(package_directory):
-            raise RuntimeError("Mixed framework imports detected. Restart Python and rerun.")
+    if (
+        module_name.startswith("lakehouse_framework.")
+        and getattr(module, "__file__", None)
+        and not Path(module.__file__).resolve().is_relative_to(package_directory)
+    ):
+        raise RuntimeError(
+            "Mixed framework imports detected. Restart Python and rerun."
+        )
 
 from lakehouse_framework.config import (
     ConfigurationLoader,
@@ -108,9 +125,14 @@ configuration = ConfigurationManager().load(
 assert configuration.environment.name == "test"
 assert configuration.execution.parameters["batch_size"] == 10
 assert configuration.source.authentication.scope == "example_scope"
-assert configuration.to_diagnostics()["source"]["authentication"]["secret_ref"] == "[REDACTED]"
+assert (
+    configuration.to_diagnostics()["source"]["authentication"]["secret_ref"]
+    == "[REDACTED]"
+)
 print(json.dumps(configuration.to_diagnostics(), indent=2))
-print("Environment and runtime precedence verified; secret references remain unresolved.")
+print(
+    "Environment and runtime precedence verified; secret references remain unresolved."
+)
 
 # COMMAND ----------
 
