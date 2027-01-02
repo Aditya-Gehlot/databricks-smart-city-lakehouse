@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from urllib.error import URLError
 from urllib.parse import parse_qs, urlsplit
 
@@ -57,6 +58,17 @@ def test_nested_records_short_page_and_empty(tmp_path):
     client = RestAcquisition(transport=lambda *a: (200, {}, b'{"data":[]}'))
     result = client.acquire(configuration(records_path=["data"]), context(), tmp_path)
     assert result.record_count == result.page_count == 0 and not result.selection_limited
+
+
+def test_explicit_execution_id_cannot_escape_landing_directory(tmp_path):
+    ctx = context()
+    ctx.run_id = "../../outside"
+    result = RestAcquisition(transport=lambda *a: (200, {}, b"[]")).acquire(
+        configuration(), ctx, tmp_path
+    )
+    root = Path(result.manifest_path).parent
+    assert len(list(root.glob("retrieval-*.json"))) == 1
+    assert all(p.resolve().is_relative_to(tmp_path.resolve()) for p in root.iterdir())
 
 
 def test_retry_rate_limits_are_bounded(tmp_path):

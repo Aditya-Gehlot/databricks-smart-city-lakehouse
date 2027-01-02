@@ -27,15 +27,18 @@ class SCDConfig:
                 not isinstance(values, (tuple, list))
                 or not values
                 or any(
-                    not isinstance(n, str) or not n or n.startswith("_scd_") or n in RESERVED
+                    not isinstance(n, str)
+                    or not n
+                    or n.casefold().startswith("_scd_")
+                    or n.casefold() in RESERVED
                     for n in values
                 )
-                or len(set(values)) != len(values)
+                or len({n.casefold() for n in values}) != len(values)
             ):
                 raise ConfigurationError("SCD keys and attributes must be nonempty unique names.")
             object.__setattr__(self, name, tuple(values))
         if (
-            set(self.keys) & set(self.attributes)
+            {n.casefold() for n in self.keys} & {n.casefold() for n in self.attributes}
             or not isinstance(self.event_time, str)
             or not self.event_time
             or self.event_time in (*self.keys, *self.attributes)

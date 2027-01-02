@@ -259,7 +259,7 @@ class RestAcquisition:
             self._immutable(manifest_path, _json(manifest))
             # Retrieval receipts are independent of stable completion identity.
             self._immutable(
-                root / f"retrieval-{context.run_id}.json",
+                root / f"retrieval-{_sha(context.run_id.encode())[:20]}.json",
                 _json(
                     {
                         "run_id": context.run_id,

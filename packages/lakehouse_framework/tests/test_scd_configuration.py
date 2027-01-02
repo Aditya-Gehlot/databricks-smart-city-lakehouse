@@ -7,6 +7,8 @@ from lakehouse_framework.modeling.scd import SCDConfig
 @pytest.mark.parametrize(
     "keys,attributes,time",
     [
+        (["ID", "id"], ["name"], "time"),
+        (["id"], ["Effective_Start"], "time"),
         ([], ["name"], "time"),
         (["id", "id"], ["name"], "time"),
         (["id"], ["id"], "time"),
