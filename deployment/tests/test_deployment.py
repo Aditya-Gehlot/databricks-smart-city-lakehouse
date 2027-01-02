@@ -180,7 +180,7 @@ def test_generated_notebooks_compile_and_preserve_git_changes(settings):
     assert "origin.read_bytes() == source" in acceptance
 
 
-@pytest.mark.parametrize("kind", ["bronze", "incremental"])
+@pytest.mark.parametrize("kind", ["bronze", "incremental", "quality_silver"])
 def test_milestone_deployment_uses_independent_notebook(deployment, kind):
     deployment.cfg["verification_kind"] = kind
     deployment.state["artifacts"] = {

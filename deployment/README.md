@@ -229,3 +229,52 @@ settings document this immutable historical run. After cloning, its ignored loca
 state/snapshot/build outputs must be supplied or a fresh deployment prepared.
 See [the contracts](../docs/incremental_ingestion.md) and
 [verified runtime record](../docs/incremental_runtime_verification.md).
+
+
+## Quality and Silver acceptance
+
+`quality-silver-dev.json` pins the final dev6 committed framework source;
+`quality-silver-dev5.json` preserves the preceding successful two-task deployment.
+`verification_kind=quality_silver` deploys an independent acceptance notebook.
+No dirty workspace Git folder is updated. The Git branch field in these receipts
+references the preserved baseline; independent deployment does not synchronize it.
+The implementation branch is `feature/data-quality-silver-pipeline`.
+
+All source modules and uploaded files are verified, not just the package version.
+`build` extracts the pinned commit, runs its tests, builds in a fresh directory,
+and verifies a fresh installed wheel. Preserve that exact wheel and manifest in
+the configured unique artifact directory before `prepare`. Do not rebuild a
+same-version artifact or overwrite a historical directory. New source changes
+require a new development version, artifact directory and deployment state.
+
+```powershell
+python -m deployment.deploy build --settings deployment/quality-silver-dev.json --state .databricks/deployments/quality-silver-dev6.json
+python -m deployment.deploy prepare --settings deployment/quality-silver-dev.json --state .databricks/deployments/quality-silver-dev6.json
+python -m deployment.deploy upload --settings deployment/quality-silver-dev.json --state .databricks/deployments/quality-silver-dev6.json
+python -m deployment.deploy notebooks --settings deployment/quality-silver-dev.json --state .databricks/deployments/quality-silver-dev6.json
+python -m deployment.deploy create-job --settings deployment/quality-silver-dev.json --state .databricks/deployments/quality-silver-dev6.json
+python -m deployment.deploy run --settings deployment/quality-silver-dev.json --state .databricks/deployments/quality-silver-dev6.json
+python -m deployment.deploy collect --settings deployment/quality-silver-dev.json --state .databricks/deployments/quality-silver-dev6.json
+python -m deployment.deploy verify --settings deployment/quality-silver-dev.json --state .databricks/deployments/quality-silver-dev6.json
+```
+
+These are immutable historical settings, not instructions to rebuild their used
+versions. To resume this deployment, start at collect/verify with its saved state.
+For a new deployment, first create new settings/version/state paths.
+
+The final quality task also verifies three incremental Bronze sources. The full
+incremental recovery regression ran in the preceding successful dev5 deployment;
+only package version, destination guards and Silver validation changed in dev6.
+The unchanged ingestion implementation is additionally covered by the final
+framework and real local Spark suites. This avoids repeating the same full
+Serverless recovery workload while preserving actual regression evidence.
+
+`deployment.coverage_report` combines measured local branch arcs and actual
+strict-wheel Databricks execution arcs. It rejects unsuccessful runtime evidence,
+wheel/source mismatches and foreign module paths, and enforces the unchanged
+framework coverage minimum of 90%. Interim data collection may disable the
+threshold while integration traces are pending; the final combined report must pass.
+Coverage is a development dependency, not a framework runtime dependency.
+
+See [the runtime record](../docs/quality_silver_runtime_verification.md) for actual
+job IDs, checksums, row counts, states, limitations and the coverage invocation.

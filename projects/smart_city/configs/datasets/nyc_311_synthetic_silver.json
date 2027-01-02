@@ -1,0 +1,131 @@
+{
+  "name": "nyc_311_synthetic_silver",
+  "source": {
+    "type": "table",
+    "table": "smartcity_dev.bronze.acceptance_quality_nyc_311_synthetic"
+  },
+  "destination": {
+    "table": "smartcity_dev.silver.acceptance_quality_nyc_311_synthetic",
+    "write_mode": "merge"
+  },
+  "environment": {
+    "name": "dev"
+  },
+  "execution": {
+    "parameters": {
+      "silver": {
+        "policy_version": 1,
+        "payload_columns": [
+          "request_id",
+          "borough",
+          "complaint_type",
+          "resolution_hours"
+        ]
+      }
+    }
+  },
+  "quality": {
+    "version": "1",
+    "rules": [
+      {
+        "name": "request_required",
+        "type": "not_null",
+        "column": "request_id"
+      },
+      {
+        "name": "borough_required",
+        "type": "not_null",
+        "column": "borough"
+      },
+      {
+        "name": "borough_allowed",
+        "type": "allowed_values",
+        "column": "borough",
+        "values": [
+          "QUEENS",
+          "BROOKLYN",
+          "MANHATTAN",
+          "BRONX",
+          "STATEN ISLAND"
+        ]
+      },
+      {
+        "name": "complaint_required",
+        "type": "not_null",
+        "column": "complaint_type"
+      },
+      {
+        "name": "resolution_range",
+        "type": "range",
+        "column": "resolution_hours",
+        "minimum": 0,
+        "maximum": 8760
+      },
+      {
+        "name": "resolution_missing",
+        "type": "not_null",
+        "column": "resolution_hours",
+        "action": "WARN"
+      },
+      {
+        "name": "request_duplicates",
+        "type": "unique",
+        "column": "request_id",
+        "action": "WARN"
+      }
+    ]
+  },
+  "transformations": {
+    "operations": [
+      {
+        "name": "normalize",
+        "type": "normalize_columns"
+      },
+      {
+        "name": "cast_request_id",
+        "type": "cast",
+        "column": "request_id",
+        "data_type": "bigint"
+      },
+      {
+        "name": "trim_borough",
+        "type": "trim",
+        "column": "borough"
+      },
+      {
+        "name": "upper_borough",
+        "type": "case",
+        "column": "borough",
+        "case": "upper"
+      },
+      {
+        "name": "trim_complaint_type",
+        "type": "trim",
+        "column": "complaint_type"
+      },
+      {
+        "name": "upper_complaint_type",
+        "type": "case",
+        "column": "complaint_type",
+        "case": "upper"
+      },
+      {
+        "name": "cast_resolution_hours",
+        "type": "cast",
+        "column": "resolution_hours",
+        "data_type": "double"
+      }
+    ],
+    "keys": [
+      "request_id"
+    ],
+    "order_by": [
+      "request_id"
+    ]
+  },
+  "metadata": {
+    "classification": "synthetic",
+    "scope": "development_acceptance",
+    "identity": "request_id"
+  }
+}

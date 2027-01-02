@@ -1,0 +1,3196 @@
+{
+  "schema_version": 1,
+  "classification": "development_acceptance",
+  "version": "0.2.0.dev5",
+  "approved_commit": "404fe654e9daf98697dd0544b7fc2f8572c48fd7",
+  "job_id": 128477837074613,
+  "run_id": 124940354437512,
+  "url": "https://dbc-55a80da0-202b.cloud.databricks.com/?o=7474654410532212#job/128477837074613/run/124940354437512",
+  "deployment_verification": {
+    "status": "passed",
+    "framework_runtime_status": "passed",
+    "git_synchronization": "not_requested_independent_deployment",
+    "git_inspection": {},
+    "verified_utc": "2027-01-02T18:00:59.661888+00:00",
+    "remote_files": 14,
+    "tasks": [
+      "incremental_regression",
+      "quality_silver_integration"
+    ]
+  },
+  "quality_runtime": {
+    "status": "passed",
+    "check": "quality_silver_integration",
+    "version": "0.2.0.dev5",
+    "module_count": 52,
+    "wheel_sha256": "13827a2e4b5262f884200c9cc459e0a8a3dd80bd564c99d2d08ffad3074f7e00",
+    "verified_artifacts": 14,
+    "python": "3.11.10",
+    "spark": "4.2.0",
+    "tables": {
+      "audit": "smartcity_dev.config.acceptance_quality_20261229t110128z_a104c99f_audit",
+      "registry": "smartcity_dev.config.acceptance_quality_20261229t110128z_a104c99f_registry",
+      "profiles": "smartcity_dev.config.acceptance_quality_20261229t110128z_a104c99f_profiles",
+      "tracker": "smartcity_dev.config.acceptance_quality_20261229t110128z_a104c99f_tracker",
+      "reconciliation": "smartcity_dev.config.acceptance_quality_20261229t110128z_a104c99f_reconciliation",
+      "quality": "smartcity_dev.config.acceptance_quality_20261229t110128z_a104c99f_quality",
+      "rules": "smartcity_dev.config.acceptance_quality_20261229t110128z_a104c99f_rules",
+      "operations": "smartcity_dev.config.acceptance_quality_20261229t110128z_a104c99f_operations",
+      "records": "smartcity_dev.quarantine.acceptance_quality_20261229t110128z_a104c99f_records",
+      "events": "smartcity_dev.quarantine.acceptance_quality_20261229t110128z_a104c99f_events",
+      "bronze_rejects": "smartcity_dev.quarantine.acceptance_quality_20261229t110128z_a104c99f_bronze_rejects",
+      "bronze_taxi": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_taxi",
+      "silver_taxi": "smartcity_dev.silver.acceptance_quality_20261229t110128z_a104c99f_taxi",
+      "bronze_311_synthetic": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_311_synthetic",
+      "silver_311_synthetic": "smartcity_dev.silver.acceptance_quality_20261229t110128z_a104c99f_311_synthetic",
+      "bronze_311_public": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_311_public",
+      "silver_311_public": "smartcity_dev.silver.acceptance_quality_20261229t110128z_a104c99f_311_public",
+      "bronze_multiple": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_multiple",
+      "silver_multiple": "smartcity_dev.silver.acceptance_quality_20261229t110128z_a104c99f_multiple",
+      "bronze_fail": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_fail",
+      "silver_fail": "smartcity_dev.silver.acceptance_quality_20261229t110128z_a104c99f_fail",
+      "bronze_blocked": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_blocked",
+      "silver_blocked": "smartcity_dev.silver.acceptance_quality_20261229t110128z_a104c99f_blocked",
+      "bronze_replay_failure": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_replay_failure",
+      "silver_replay_failure": "smartcity_dev.silver.acceptance_quality_20261229t110128z_a104c99f_replay_failure",
+      "bronze_metrics_failure": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_metrics_failure",
+      "silver_metrics_failure": "smartcity_dev.silver.acceptance_quality_20261229t110128z_a104c99f_metrics_failure",
+      "bronze_quarantine_failure": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_quarantine_failure",
+      "silver_quarantine_failure": "smartcity_dev.silver.acceptance_quality_20261229t110128z_a104c99f_quarantine_failure"
+    },
+    "table_counts": {
+      "audit": 50,
+      "registry": 6,
+      "profiles": 3,
+      "tracker": 21,
+      "reconciliation": 9,
+      "quality": 16,
+      "rules": 93,
+      "operations": 84,
+      "records": 5,
+      "events": 7,
+      "bronze_rejects": 0,
+      "bronze_taxi": 6,
+      "silver_taxi": 3,
+      "bronze_311_synthetic": 4,
+      "silver_311_synthetic": 2,
+      "bronze_311_public": 4,
+      "silver_311_public": 4,
+      "silver_multiple": 1,
+      "silver_blocked": 1,
+      "silver_replay_failure": 1
+    },
+    "scenarios": {
+      "taxi": {
+        "classification": "synthetic",
+        "bronze": {
+          "dataset_name": "taxi_bronze",
+          "attempts": [
+            {
+              "event_id": "cc07d570-7d15-4df3-a63a-fa072bb7d7d3",
+              "event_at": "2026-12-29T11:08:34.035350Z",
+              "attempt_id": "82b5b685-03d1-4ac5-b45a-50da77f5c95d",
+              "environment": "dev",
+              "dataset_name": "taxi_bronze",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/nyc_taxi_synthetic.csv",
+                "file_id": "48db51f6afd231d3b8002eebe0963ab785bad888cafa4c4e6c69235d270c54d8",
+                "signature": "a5d39d6dcdacba6241eecb85476c0a6f15d3d8078022bb651dbee2e171db43a3",
+                "identity_kind": "sha256",
+                "size_bytes": 100,
+                "modified_at": "2026-12-29T11:07:01.000000Z",
+                "fingerprint": "a5d39d6dcdacba6241eecb85476c0a6f15d3d8078022bb651dbee2e171db43a3"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_taxi",
+              "first_discovered_at": "2026-12-29T11:08:09.446750Z",
+              "run_id": "ac56d119-1c34-4bcc-ac2b-a311147ea117",
+              "batch_id": "7a946ecf-ace5-4a28-bb40-8b2fae5ce07a",
+              "status": "SUCCEEDED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": null,
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 4,
+              "parsed_records": 4,
+              "accepted_records": 4,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T11:08:34.035304Z",
+              "failure_type": null,
+              "sequence": 5,
+              "selection_reason": "new",
+              "data_attempt_id": "82b5b685-03d1-4ac5-b45a-50da77f5c95d"
+            }
+          ],
+          "skipped_files": 0,
+          "accepted_records": 4,
+          "rejected_records": 0,
+          "audit": {
+            "event_id": "bdfaa8c9-952c-469b-9895-6446c75f4472",
+            "run_id": "ac56d119-1c34-4bcc-ac2b-a311147ea117",
+            "batch_id": "7a946ecf-ace5-4a28-bb40-8b2fae5ce07a",
+            "dataset_name": "taxi_bronze",
+            "component": "bronze",
+            "environment": "dev",
+            "status": "success",
+            "started_at": "2026-12-29T11:08:05.363152Z",
+            "completed_at": "2026-12-29T11:08:32.145741Z",
+            "duration_seconds": 26.782588325999996,
+            "processed_records": 4,
+            "successful_records": 4,
+            "rejected_records": 0,
+            "failure_type": null,
+            "metadata_json": "{}"
+          }
+        },
+        "bronze_repeat": {
+          "dataset_name": "taxi_bronze",
+          "attempts": [
+            {
+              "event_id": "6f48185d-6db2-4442-b0ff-5fb8ba688a91",
+              "event_at": "2026-12-29T11:08:42.415686Z",
+              "attempt_id": "1410b5c0-8a67-427f-9326-22cde68b4c88",
+              "environment": "dev",
+              "dataset_name": "taxi_bronze",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/nyc_taxi_synthetic.csv",
+                "file_id": "48db51f6afd231d3b8002eebe0963ab785bad888cafa4c4e6c69235d270c54d8",
+                "signature": "a5d39d6dcdacba6241eecb85476c0a6f15d3d8078022bb651dbee2e171db43a3",
+                "identity_kind": "sha256",
+                "size_bytes": 100,
+                "modified_at": "2026-12-29T11:07:01.000000Z",
+                "fingerprint": "a5d39d6dcdacba6241eecb85476c0a6f15d3d8078022bb651dbee2e171db43a3"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_taxi",
+              "first_discovered_at": "2026-12-29T11:08:09.446750Z",
+              "run_id": "25c41ade-416e-4b50-a780-b80232e05d2c",
+              "batch_id": "ce0455f7-8570-4730-9f0c-3c07d41fe948",
+              "status": "SKIPPED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": "82b5b685-03d1-4ac5-b45a-50da77f5c95d",
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 0,
+              "parsed_records": 0,
+              "accepted_records": 0,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T11:08:42.415640Z",
+              "failure_type": null,
+              "sequence": 7,
+              "selection_reason": "skip",
+              "data_attempt_id": "82b5b685-03d1-4ac5-b45a-50da77f5c95d"
+            }
+          ],
+          "skipped_files": 1,
+          "accepted_records": 0,
+          "rejected_records": 0,
+          "audit": {
+            "event_id": "377117ab-09a7-4623-aa21-4374d281437a",
+            "run_id": "25c41ade-416e-4b50-a780-b80232e05d2c",
+            "batch_id": "ce0455f7-8570-4730-9f0c-3c07d41fe948",
+            "dataset_name": "taxi_bronze",
+            "component": "bronze",
+            "environment": "dev",
+            "status": "success",
+            "started_at": "2026-12-29T11:08:36.299169Z",
+            "completed_at": "2026-12-29T11:08:47.082756Z",
+            "duration_seconds": 10.783585973000015,
+            "processed_records": 0,
+            "successful_records": 0,
+            "rejected_records": 0,
+            "failure_type": null,
+            "metadata_json": "{}"
+          }
+        },
+        "first": {
+          "operation_id": "acdf68c3-f1ec-498a-9113-1a43a889401f",
+          "total": 4,
+          "accepted": 3,
+          "rejected": 1,
+          "duplicates": 1,
+          "selected": 2,
+          "destination": 2,
+          "metrics": {
+            "evaluation_id": "acdf68c3-f1ec-498a-9113-1a43a889401f",
+            "run_id": "5fd8bf02-d45b-4abe-bfaf-694620876550",
+            "batch_id": "eea7dd7c-161c-4c8a-9073-6e1de5a9a340",
+            "environment": "dev",
+            "dataset_name": "nyc_taxi_silver",
+            "evaluated_at": "2026-12-29T11:08:53.276273Z",
+            "configuration_version": "1",
+            "configuration_hash": "7eba942a52d95b33f156171c664189b8b521abcdbca5b3d15deed9290eee1819",
+            "total_records": 4,
+            "passed_records": 1,
+            "failed_records": 3,
+            "accepted_records": 3,
+            "quarantined_records": 1,
+            "warning_records": 2,
+            "held_records": 0,
+            "pass_percentage": 25.0,
+            "status": "partial_success"
+          },
+          "rules": [
+            {
+              "name": "trip_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "passenger_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 1,
+              "pass_percentage": 75.0,
+              "threshold_breached": true
+            },
+            {
+              "name": "passenger_range",
+              "type": "range",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "distance_range",
+              "type": "range",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "fare_range",
+              "type": "range",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "trip_duplicates",
+              "type": "unique",
+              "action": "warn",
+              "total_records": 4,
+              "failed_records": 2,
+              "pass_percentage": 50.0,
+              "threshold_breached": true
+            }
+          ]
+        },
+        "repeat": {
+          "operation_id": "71221cba-0790-4349-af7b-ce1b3e8634a7",
+          "total": 4,
+          "accepted": 3,
+          "rejected": 1,
+          "duplicates": 1,
+          "selected": 2,
+          "destination": 2,
+          "metrics": {
+            "evaluation_id": "71221cba-0790-4349-af7b-ce1b3e8634a7",
+            "run_id": "fc9d41d3-6f0a-4d79-84e9-c7644d91cc88",
+            "batch_id": "5b92ae23-8897-4c96-80c3-66422790b8a6",
+            "environment": "dev",
+            "dataset_name": "nyc_taxi_silver",
+            "evaluated_at": "2026-12-29T11:09:31.502697Z",
+            "configuration_version": "1",
+            "configuration_hash": "7eba942a52d95b33f156171c664189b8b521abcdbca5b3d15deed9290eee1819",
+            "total_records": 4,
+            "passed_records": 1,
+            "failed_records": 3,
+            "accepted_records": 3,
+            "quarantined_records": 1,
+            "warning_records": 2,
+            "held_records": 0,
+            "pass_percentage": 25.0,
+            "status": "partial_success"
+          },
+          "rules": [
+            {
+              "name": "trip_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "passenger_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 1,
+              "pass_percentage": 75.0,
+              "threshold_breached": true
+            },
+            {
+              "name": "passenger_range",
+              "type": "range",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "distance_range",
+              "type": "range",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "fare_range",
+              "type": "range",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "trip_duplicates",
+              "type": "unique",
+              "action": "warn",
+              "total_records": 4,
+              "failed_records": 2,
+              "pass_percentage": 50.0,
+              "threshold_breached": true
+            }
+          ]
+        }
+      },
+      "311_synthetic": {
+        "classification": "synthetic",
+        "bronze": {
+          "dataset_name": "311_synthetic_bronze",
+          "attempts": [
+            {
+              "event_id": "5f034dbd-f35b-47a8-87f5-c899d89a071c",
+              "event_at": "2026-12-29T11:10:20.970532Z",
+              "attempt_id": "fc1832fb-60fd-4c21-8c75-93e1603e28b2",
+              "environment": "dev",
+              "dataset_name": "311_synthetic_bronze",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/nyc_311_synthetic.json",
+                "file_id": "f879884839c3791d80029a60871758ea58b08f18ac3a6728ca9e31139de66342",
+                "signature": "a02e88ec1ecc27fb5232c53cc9a08d20b00512d6a2a51650294b5723ccd8fb4b",
+                "identity_kind": "sha256",
+                "size_bytes": 352,
+                "modified_at": "2026-12-29T11:07:08.000000Z",
+                "fingerprint": "a02e88ec1ecc27fb5232c53cc9a08d20b00512d6a2a51650294b5723ccd8fb4b"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_311_synthetic",
+              "first_discovered_at": "2026-12-29T11:10:02.976614Z",
+              "run_id": "4f32ae0b-65cd-46ec-9054-b9c879bd0db2",
+              "batch_id": "542a689a-e720-4375-8030-bf39a61ceead",
+              "status": "SUCCEEDED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": null,
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 4,
+              "parsed_records": 4,
+              "accepted_records": 4,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T11:10:20.970491Z",
+              "failure_type": null,
+              "sequence": 5,
+              "selection_reason": "new",
+              "data_attempt_id": "fc1832fb-60fd-4c21-8c75-93e1603e28b2"
+            }
+          ],
+          "skipped_files": 0,
+          "accepted_records": 4,
+          "rejected_records": 0,
+          "audit": {
+            "event_id": "216f4384-93b5-4b6d-bc79-042a9991cdd7",
+            "run_id": "4f32ae0b-65cd-46ec-9054-b9c879bd0db2",
+            "batch_id": "542a689a-e720-4375-8030-bf39a61ceead",
+            "dataset_name": "311_synthetic_bronze",
+            "component": "bronze",
+            "environment": "dev",
+            "status": "success",
+            "started_at": "2026-12-29T11:10:01.080520Z",
+            "completed_at": "2026-12-29T11:10:19.454113Z",
+            "duration_seconds": 18.373592694999957,
+            "processed_records": 4,
+            "successful_records": 4,
+            "rejected_records": 0,
+            "failure_type": null,
+            "metadata_json": "{}"
+          }
+        },
+        "bronze_repeat": {
+          "dataset_name": "311_synthetic_bronze",
+          "attempts": [
+            {
+              "event_id": "8960f5ff-9671-4ae5-8dcc-112c16610eff",
+              "event_at": "2026-12-29T11:10:28.744018Z",
+              "attempt_id": "76d542a0-56ab-435c-a4e6-d4e86a8737d1",
+              "environment": "dev",
+              "dataset_name": "311_synthetic_bronze",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/nyc_311_synthetic.json",
+                "file_id": "f879884839c3791d80029a60871758ea58b08f18ac3a6728ca9e31139de66342",
+                "signature": "a02e88ec1ecc27fb5232c53cc9a08d20b00512d6a2a51650294b5723ccd8fb4b",
+                "identity_kind": "sha256",
+                "size_bytes": 352,
+                "modified_at": "2026-12-29T11:07:08.000000Z",
+                "fingerprint": "a02e88ec1ecc27fb5232c53cc9a08d20b00512d6a2a51650294b5723ccd8fb4b"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_311_synthetic",
+              "first_discovered_at": "2026-12-29T11:10:02.976614Z",
+              "run_id": "ad75b5c5-c6a1-4a3b-b927-b5fb41b8ec80",
+              "batch_id": "e4f4003c-2d80-4a76-8cf5-e928f5b6ac28",
+              "status": "SKIPPED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": "fc1832fb-60fd-4c21-8c75-93e1603e28b2",
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 0,
+              "parsed_records": 0,
+              "accepted_records": 0,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T11:10:28.743930Z",
+              "failure_type": null,
+              "sequence": 7,
+              "selection_reason": "skip",
+              "data_attempt_id": "fc1832fb-60fd-4c21-8c75-93e1603e28b2"
+            }
+          ],
+          "skipped_files": 1,
+          "accepted_records": 0,
+          "rejected_records": 0,
+          "audit": {
+            "event_id": "b2926f2b-7845-4d94-a056-764758719b56",
+            "run_id": "ad75b5c5-c6a1-4a3b-b927-b5fb41b8ec80",
+            "batch_id": "e4f4003c-2d80-4a76-8cf5-e928f5b6ac28",
+            "dataset_name": "311_synthetic_bronze",
+            "component": "bronze",
+            "environment": "dev",
+            "status": "success",
+            "started_at": "2026-12-29T11:10:22.923348Z",
+            "completed_at": "2026-12-29T11:10:33.516072Z",
+            "duration_seconds": 10.592722955,
+            "processed_records": 0,
+            "successful_records": 0,
+            "rejected_records": 0,
+            "failure_type": null,
+            "metadata_json": "{}"
+          }
+        },
+        "first": {
+          "operation_id": "2554bf33-f74e-494a-bba0-94f709592f21",
+          "total": 4,
+          "accepted": 3,
+          "rejected": 1,
+          "duplicates": 1,
+          "selected": 2,
+          "destination": 2,
+          "metrics": {
+            "evaluation_id": "2554bf33-f74e-494a-bba0-94f709592f21",
+            "run_id": "dbfb94d0-56cf-4479-a461-6bfa9b833ad3",
+            "batch_id": "513086e9-ee5b-44b6-8f5f-65f2873d1dcf",
+            "environment": "dev",
+            "dataset_name": "nyc_311_synthetic_silver",
+            "evaluated_at": "2026-12-29T11:10:39.523268Z",
+            "configuration_version": "1",
+            "configuration_hash": "ffd6586568dbc99eab71efbc3c2744d42ba38415c6ab73c0358755ee06c4fbc2",
+            "total_records": 4,
+            "passed_records": 1,
+            "failed_records": 3,
+            "accepted_records": 3,
+            "quarantined_records": 1,
+            "warning_records": 2,
+            "held_records": 0,
+            "pass_percentage": 25.0,
+            "status": "partial_success"
+          },
+          "rules": [
+            {
+              "name": "request_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "borough_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 1,
+              "pass_percentage": 75.0,
+              "threshold_breached": true
+            },
+            {
+              "name": "borough_allowed",
+              "type": "allowed_values",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "complaint_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "resolution_range",
+              "type": "range",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "resolution_missing",
+              "type": "not_null",
+              "action": "warn",
+              "total_records": 4,
+              "failed_records": 2,
+              "pass_percentage": 50.0,
+              "threshold_breached": true
+            },
+            {
+              "name": "request_duplicates",
+              "type": "unique",
+              "action": "warn",
+              "total_records": 4,
+              "failed_records": 2,
+              "pass_percentage": 50.0,
+              "threshold_breached": true
+            }
+          ]
+        },
+        "repeat": {
+          "operation_id": "096fb0d4-d6a4-44f1-b868-6be8217216fb",
+          "total": 4,
+          "accepted": 3,
+          "rejected": 1,
+          "duplicates": 1,
+          "selected": 2,
+          "destination": 2,
+          "metrics": {
+            "evaluation_id": "096fb0d4-d6a4-44f1-b868-6be8217216fb",
+            "run_id": "e6968932-f8fe-4819-a39b-00c96d7b669c",
+            "batch_id": "c6a17858-8374-4e41-91a8-69d988044b3a",
+            "environment": "dev",
+            "dataset_name": "nyc_311_synthetic_silver",
+            "evaluated_at": "2026-12-29T11:11:15.109613Z",
+            "configuration_version": "1",
+            "configuration_hash": "ffd6586568dbc99eab71efbc3c2744d42ba38415c6ab73c0358755ee06c4fbc2",
+            "total_records": 4,
+            "passed_records": 1,
+            "failed_records": 3,
+            "accepted_records": 3,
+            "quarantined_records": 1,
+            "warning_records": 2,
+            "held_records": 0,
+            "pass_percentage": 25.0,
+            "status": "partial_success"
+          },
+          "rules": [
+            {
+              "name": "request_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "borough_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 1,
+              "pass_percentage": 75.0,
+              "threshold_breached": true
+            },
+            {
+              "name": "borough_allowed",
+              "type": "allowed_values",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "complaint_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "resolution_range",
+              "type": "range",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "resolution_missing",
+              "type": "not_null",
+              "action": "warn",
+              "total_records": 4,
+              "failed_records": 2,
+              "pass_percentage": 50.0,
+              "threshold_breached": true
+            },
+            {
+              "name": "request_duplicates",
+              "type": "unique",
+              "action": "warn",
+              "total_records": 4,
+              "failed_records": 2,
+              "pass_percentage": 50.0,
+              "threshold_breached": true
+            }
+          ]
+        }
+      },
+      "311_public": {
+        "classification": "genuine_public_data",
+        "bronze": {
+          "dataset_name": "311_public_bronze",
+          "attempts": [
+            {
+              "event_id": "43cccd92-1fba-4a59-8e7d-e28481e91985",
+              "event_at": "2026-12-29T11:12:05.064833Z",
+              "attempt_id": "141bee2f-b945-4f8a-ba26-7075ffb7499e",
+              "environment": "dev",
+              "dataset_name": "311_public_bronze",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/public/nyc_311_public_sample.json",
+                "file_id": "1557a4c7ae3bdaeab1629eb61e144429beecef187a44c14f9c3b3b5c83b9afde",
+                "signature": "e0d40c7c2d74a79954bd15a6088cc66ac4dd66d043b01ff85e207c08a5f40c85",
+                "identity_kind": "sha256",
+                "size_bytes": 416,
+                "modified_at": "2026-12-29T11:07:12.000000Z",
+                "fingerprint": "e0d40c7c2d74a79954bd15a6088cc66ac4dd66d043b01ff85e207c08a5f40c85"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_311_public",
+              "first_discovered_at": "2026-12-29T11:11:45.893837Z",
+              "run_id": "f286d378-04be-4473-a352-2d5604cecb31",
+              "batch_id": "fc4178ca-e700-46a9-9e2b-eddc3a50392e",
+              "status": "SUCCEEDED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": null,
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 4,
+              "parsed_records": 4,
+              "accepted_records": 4,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T11:12:05.064792Z",
+              "failure_type": null,
+              "sequence": 5,
+              "selection_reason": "new",
+              "data_attempt_id": "141bee2f-b945-4f8a-ba26-7075ffb7499e"
+            }
+          ],
+          "skipped_files": 0,
+          "accepted_records": 4,
+          "rejected_records": 0,
+          "audit": {
+            "event_id": "d74a2733-19a1-4562-9485-af9a01eed3dc",
+            "run_id": "f286d378-04be-4473-a352-2d5604cecb31",
+            "batch_id": "fc4178ca-e700-46a9-9e2b-eddc3a50392e",
+            "dataset_name": "311_public_bronze",
+            "component": "bronze",
+            "environment": "dev",
+            "status": "success",
+            "started_at": "2026-12-29T11:11:43.908034Z",
+            "completed_at": "2026-12-29T11:12:03.483204Z",
+            "duration_seconds": 19.575171425999997,
+            "processed_records": 4,
+            "successful_records": 4,
+            "rejected_records": 0,
+            "failure_type": null,
+            "metadata_json": "{}"
+          }
+        },
+        "bronze_repeat": {
+          "dataset_name": "311_public_bronze",
+          "attempts": [
+            {
+              "event_id": "692ce7ee-52e3-4a26-8d3c-fdac6c7f1fd1",
+              "event_at": "2026-12-29T11:12:14.370860Z",
+              "attempt_id": "d959929b-af1d-4fc8-9c3f-5892eaa98d7d",
+              "environment": "dev",
+              "dataset_name": "311_public_bronze",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/public/nyc_311_public_sample.json",
+                "file_id": "1557a4c7ae3bdaeab1629eb61e144429beecef187a44c14f9c3b3b5c83b9afde",
+                "signature": "e0d40c7c2d74a79954bd15a6088cc66ac4dd66d043b01ff85e207c08a5f40c85",
+                "identity_kind": "sha256",
+                "size_bytes": 416,
+                "modified_at": "2026-12-29T11:07:12.000000Z",
+                "fingerprint": "e0d40c7c2d74a79954bd15a6088cc66ac4dd66d043b01ff85e207c08a5f40c85"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_quality_20261229t110128z_a104c99f_311_public",
+              "first_discovered_at": "2026-12-29T11:11:45.893837Z",
+              "run_id": "1772ae19-f118-4629-ad37-ef763a6f7362",
+              "batch_id": "51802db3-97c9-49be-a98c-b695651c2b21",
+              "status": "SKIPPED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": "141bee2f-b945-4f8a-ba26-7075ffb7499e",
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 0,
+              "parsed_records": 0,
+              "accepted_records": 0,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T11:12:14.370818Z",
+              "failure_type": null,
+              "sequence": 7,
+              "selection_reason": "skip",
+              "data_attempt_id": "141bee2f-b945-4f8a-ba26-7075ffb7499e"
+            }
+          ],
+          "skipped_files": 1,
+          "accepted_records": 0,
+          "rejected_records": 0,
+          "audit": {
+            "event_id": "48b01713-d68a-4486-847c-3a920869c440",
+            "run_id": "1772ae19-f118-4629-ad37-ef763a6f7362",
+            "batch_id": "51802db3-97c9-49be-a98c-b695651c2b21",
+            "dataset_name": "311_public_bronze",
+            "component": "bronze",
+            "environment": "dev",
+            "status": "success",
+            "started_at": "2026-12-29T11:12:07.032678Z",
+            "completed_at": "2026-12-29T11:12:19.538842Z",
+            "duration_seconds": 12.506163067999978,
+            "processed_records": 0,
+            "successful_records": 0,
+            "rejected_records": 0,
+            "failure_type": null,
+            "metadata_json": "{}"
+          }
+        },
+        "first": {
+          "operation_id": "b25e8380-78a3-4508-a253-cb4302b1c866",
+          "total": 4,
+          "accepted": 4,
+          "rejected": 0,
+          "duplicates": 0,
+          "selected": 4,
+          "destination": 4,
+          "metrics": {
+            "evaluation_id": "b25e8380-78a3-4508-a253-cb4302b1c866",
+            "run_id": "74eca038-aabb-455f-a32b-ccc155150a96",
+            "batch_id": "0ca7cdd8-bda9-46fa-ae0a-73d83fa2330d",
+            "environment": "dev",
+            "dataset_name": "nyc_311_public_silver",
+            "evaluated_at": "2026-12-29T11:12:26.278079Z",
+            "configuration_version": "1",
+            "configuration_hash": "d8ff6af61bf0011990186b41c3fe00128b94f0f0515953f3786f8e6682743e32",
+            "total_records": 4,
+            "passed_records": 4,
+            "failed_records": 0,
+            "accepted_records": 4,
+            "quarantined_records": 0,
+            "warning_records": 0,
+            "held_records": 0,
+            "pass_percentage": 100.0,
+            "status": "success"
+          },
+          "rules": [
+            {
+              "name": "request_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "request_format",
+              "type": "regex",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "agency_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "complaint_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "borough_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "request_duplicates",
+              "type": "unique",
+              "action": "warn",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            }
+          ]
+        },
+        "repeat": {
+          "operation_id": "e85fe55a-f5d4-4c3e-8131-94973215f27a",
+          "total": 4,
+          "accepted": 4,
+          "rejected": 0,
+          "duplicates": 0,
+          "selected": 4,
+          "destination": 4,
+          "metrics": {
+            "evaluation_id": "e85fe55a-f5d4-4c3e-8131-94973215f27a",
+            "run_id": "60c417dc-898f-476f-8f75-5ed6ae652ea2",
+            "batch_id": "b725bc34-81c1-47da-abb1-00338595fb84",
+            "environment": "dev",
+            "dataset_name": "nyc_311_public_silver",
+            "evaluated_at": "2026-12-29T11:13:01.401684Z",
+            "configuration_version": "1",
+            "configuration_hash": "d8ff6af61bf0011990186b41c3fe00128b94f0f0515953f3786f8e6682743e32",
+            "total_records": 4,
+            "passed_records": 4,
+            "failed_records": 0,
+            "accepted_records": 4,
+            "quarantined_records": 0,
+            "warning_records": 0,
+            "held_records": 0,
+            "pass_percentage": 100.0,
+            "status": "success"
+          },
+          "rules": [
+            {
+              "name": "request_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "request_format",
+              "type": "regex",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "agency_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "complaint_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "borough_required",
+              "type": "not_null",
+              "action": "quarantine",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            },
+            {
+              "name": "request_duplicates",
+              "type": "unique",
+              "action": "warn",
+              "total_records": 4,
+              "failed_records": 0,
+              "pass_percentage": 100.0,
+              "threshold_breached": false
+            }
+          ]
+        }
+      },
+      "incremental_update": {
+        "operation_id": "04dbd357-5699-4b7e-9557-3eef2ad9bfee",
+        "total": 6,
+        "accepted": 5,
+        "rejected": 1,
+        "duplicates": 2,
+        "selected": 3,
+        "destination": 3,
+        "metrics": {
+          "evaluation_id": "04dbd357-5699-4b7e-9557-3eef2ad9bfee",
+          "run_id": "134045d0-7c1c-46aa-80bf-0a66a6a580f0",
+          "batch_id": "3e1c037d-1cce-42d1-ae1a-0fe1cea03ba4",
+          "environment": "dev",
+          "dataset_name": "nyc_taxi_silver",
+          "evaluated_at": "2026-12-29T11:13:37.557199Z",
+          "configuration_version": "1",
+          "configuration_hash": "7eba942a52d95b33f156171c664189b8b521abcdbca5b3d15deed9290eee1819",
+          "total_records": 6,
+          "passed_records": 1,
+          "failed_records": 5,
+          "accepted_records": 5,
+          "quarantined_records": 1,
+          "warning_records": 4,
+          "held_records": 0,
+          "pass_percentage": 16.666666666666668,
+          "status": "partial_success"
+        },
+        "rules": [
+          {
+            "name": "trip_required",
+            "type": "not_null",
+            "action": "quarantine",
+            "total_records": 6,
+            "failed_records": 0,
+            "pass_percentage": 100.0,
+            "threshold_breached": false
+          },
+          {
+            "name": "passenger_required",
+            "type": "not_null",
+            "action": "quarantine",
+            "total_records": 6,
+            "failed_records": 1,
+            "pass_percentage": 83.33333333333333,
+            "threshold_breached": true
+          },
+          {
+            "name": "passenger_range",
+            "type": "range",
+            "action": "quarantine",
+            "total_records": 6,
+            "failed_records": 0,
+            "pass_percentage": 100.0,
+            "threshold_breached": false
+          },
+          {
+            "name": "distance_range",
+            "type": "range",
+            "action": "quarantine",
+            "total_records": 6,
+            "failed_records": 0,
+            "pass_percentage": 100.0,
+            "threshold_breached": false
+          },
+          {
+            "name": "fare_range",
+            "type": "range",
+            "action": "quarantine",
+            "total_records": 6,
+            "failed_records": 0,
+            "pass_percentage": 100.0,
+            "threshold_breached": false
+          },
+          {
+            "name": "trip_duplicates",
+            "type": "unique",
+            "action": "warn",
+            "total_records": 6,
+            "failed_records": 4,
+            "pass_percentage": 33.33333333333333,
+            "threshold_breached": true
+          }
+        ]
+      },
+      "multiple_failures": {
+        "operation_id": "93bc37fe-997b-41d5-99e4-5b265adea080",
+        "total": 1,
+        "accepted": 0,
+        "rejected": 1,
+        "duplicates": 0,
+        "selected": 0,
+        "destination": 0,
+        "metrics": {
+          "evaluation_id": "93bc37fe-997b-41d5-99e4-5b265adea080",
+          "run_id": "42a58b6e-cd30-4719-bac4-f0eba1fd1220",
+          "batch_id": "91f33a46-f033-4e15-bcf0-49e7e97e8384",
+          "environment": "dev",
+          "dataset_name": "multiple_failures",
+          "evaluated_at": "2026-12-29T11:14:43.600850Z",
+          "configuration_version": "1",
+          "configuration_hash": "7eba942a52d95b33f156171c664189b8b521abcdbca5b3d15deed9290eee1819",
+          "total_records": 1,
+          "passed_records": 0,
+          "failed_records": 1,
+          "accepted_records": 0,
+          "quarantined_records": 1,
+          "warning_records": 0,
+          "held_records": 0,
+          "pass_percentage": 0.0,
+          "status": "partial_success"
+        },
+        "rules": [
+          {
+            "name": "trip_required",
+            "type": "not_null",
+            "action": "quarantine",
+            "total_records": 1,
+            "failed_records": 0,
+            "pass_percentage": 100.0,
+            "threshold_breached": false
+          },
+          {
+            "name": "passenger_required",
+            "type": "not_null",
+            "action": "quarantine",
+            "total_records": 1,
+            "failed_records": 1,
+            "pass_percentage": 0.0,
+            "threshold_breached": true
+          },
+          {
+            "name": "passenger_range",
+            "type": "range",
+            "action": "quarantine",
+            "total_records": 1,
+            "failed_records": 0,
+            "pass_percentage": 100.0,
+            "threshold_breached": false
+          },
+          {
+            "name": "distance_range",
+            "type": "range",
+            "action": "quarantine",
+            "total_records": 1,
+            "failed_records": 1,
+            "pass_percentage": 0.0,
+            "threshold_breached": true
+          },
+          {
+            "name": "fare_range",
+            "type": "range",
+            "action": "quarantine",
+            "total_records": 1,
+            "failed_records": 1,
+            "pass_percentage": 0.0,
+            "threshold_breached": true
+          },
+          {
+            "name": "trip_duplicates",
+            "type": "unique",
+            "action": "warn",
+            "total_records": 1,
+            "failed_records": 0,
+            "pass_percentage": 100.0,
+            "threshold_breached": false
+          }
+        ]
+      },
+      "remediation": {
+        "rejection_id": "80895c0c1f3a47e2b98fac4bf68f8dd68856fb8062de4d54dee01ba18ea56594",
+        "invalid": "rejected",
+        "first": {
+          "status": "resolved",
+          "rejection_id": "80895c0c1f3a47e2b98fac4bf68f8dd68856fb8062de4d54dee01ba18ea56594",
+          "operation_id": "317545ff-319c-4f93-a1ec-8e6c00c386f8"
+        },
+        "repeat": {
+          "status": "already_resolved",
+          "rejection_id": "80895c0c1f3a47e2b98fac4bf68f8dd68856fb8062de4d54dee01ba18ea56594"
+        },
+        "latest_state": "RESOLVED"
+      },
+      "actions": {
+        "warn": {
+          "evaluation_id": "2a9c8443-2141-4db5-819c-1fa375dd1741",
+          "run_id": "d25e2bb0-39b3-4c0f-9deb-8e469b002a89",
+          "batch_id": "4cc44e81-02c8-4865-9592-8d1c04e178dd",
+          "environment": "dev",
+          "dataset_name": "inventory_reuse",
+          "evaluated_at": "2026-12-29T11:16:07.786523Z",
+          "configuration_version": "1",
+          "configuration_hash": "7132119ebaea6230d35ab7572b80169387503f0d3c9b8120ba96a027bd18dc32",
+          "total_records": 1,
+          "passed_records": 0,
+          "failed_records": 1,
+          "accepted_records": 1,
+          "quarantined_records": 0,
+          "warning_records": 1,
+          "held_records": 0,
+          "pass_percentage": 0.0,
+          "status": "success"
+        },
+        "fail": "no_silver_table"
+      },
+      "failure_blocking": {
+        "destination_rows": 1,
+        "retry": "blocked",
+        "recovery": "Explicit operator reconciliation required; no automatic clearance API."
+      },
+      "metrics_failure": {
+        "retry": "blocked",
+        "silver_exists": false
+      },
+      "quarantine_failure": {
+        "retry": "blocked",
+        "silver_exists": false
+      },
+      "replay_failure": {
+        "rejection_id": "e3b05d7e9163d664aa8ec4a334f923eafff3ca9ec4446342c8969da7faf3c6d8",
+        "state": "RECONCILIATION_REQUIRED",
+        "silver_rows": 1,
+        "repeat": "blocked"
+      },
+      "independent_rules": {
+        "not_null": {
+          "total": 3,
+          "failed": 1,
+          "empty_pass_percentage": 100
+        },
+        "type": {
+          "total": 3,
+          "failed": 1,
+          "empty_pass_percentage": 100
+        },
+        "range": {
+          "total": 3,
+          "failed": 1,
+          "empty_pass_percentage": 100
+        },
+        "length": {
+          "total": 3,
+          "failed": 1,
+          "empty_pass_percentage": 100
+        },
+        "regex": {
+          "total": 3,
+          "failed": 1,
+          "empty_pass_percentage": 100
+        },
+        "allowed_values": {
+          "total": 3,
+          "failed": 1,
+          "empty_pass_percentage": 100
+        },
+        "date": {
+          "total": 3,
+          "failed": 1,
+          "empty_pass_percentage": 100
+        },
+        "timestamp": {
+          "total": 3,
+          "failed": 1,
+          "empty_pass_percentage": 100
+        },
+        "unique": {
+          "total": 3,
+          "failed": 2,
+          "empty_pass_percentage": 100
+        },
+        "compare": {
+          "total": 3,
+          "failed": 1,
+          "empty_pass_percentage": 100
+        },
+        "reference": {
+          "total": 3,
+          "failed": 1,
+          "empty_pass_percentage": 100
+        },
+        "composite_unique": {
+          "total": 3,
+          "failed": 2
+        }
+      },
+      "transformations": {
+        "evaluation_id": "e81b9633-8457-4063-a7d4-fbba6f220f52",
+        "run_id": "28866d6e-a816-41e7-80f2-162ffd9535db",
+        "batch_id": "de1677d6-8491-4598-88b4-9d5f1a022bdc",
+        "environment": "dev",
+        "dataset_name": "inventory_conversions",
+        "evaluated_at": "2026-12-29T11:18:52.501098Z",
+        "configuration_version": "1",
+        "configuration_hash": "b4542994b8034b84235aa695af2716c2bdfa21c18dc41d0a83f64f1bb47185a2",
+        "total_records": 2,
+        "passed_records": 1,
+        "failed_records": 1,
+        "accepted_records": 1,
+        "quarantined_records": 1,
+        "warning_records": 0,
+        "held_records": 0,
+        "pass_percentage": 50.0,
+        "status": "partial_success"
+      }
+    },
+    "audit_statuses": {
+      "success": 12,
+      "running": 25,
+      "partial_success": 8,
+      "failed": 5
+    },
+    "operation_states": {
+      "COMPLETE": 13,
+      "RECONCILIATION_REQUIRED": 3
+    },
+    "delta_history": {
+      "silver_taxi": [
+        "MERGE",
+        "OPTIMIZE",
+        "MERGE",
+        "MERGE",
+        "MERGE",
+        "CREATE TABLE AS SELECT"
+      ],
+      "silver_311_synthetic": [
+        "MERGE",
+        "MERGE",
+        "CREATE TABLE AS SELECT"
+      ],
+      "silver_311_public": [
+        "MERGE",
+        "MERGE",
+        "CREATE TABLE AS SELECT"
+      ],
+      "silver_multiple": [
+        "MERGE",
+        "MERGE",
+        "CREATE TABLE AS SELECT"
+      ],
+      "silver_blocked": [
+        "MERGE",
+        "CREATE TABLE AS SELECT"
+      ],
+      "silver_replay_failure": [
+        "MERGE",
+        "MERGE",
+        "CREATE TABLE AS SELECT"
+      ]
+    },
+    "schemas": {
+      "bronze_taxi": {
+        "fields": [
+          {
+            "metadata": {},
+            "name": "trip_id",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "passenger_count",
+            "nullable": true,
+            "type": "integer"
+          },
+          {
+            "metadata": {},
+            "name": "trip_distance",
+            "nullable": true,
+            "type": "double"
+          },
+          {
+            "metadata": {},
+            "name": "fare_amount",
+            "nullable": true,
+            "type": "double"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_run_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_batch_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_dataset",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_file",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_size",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_modified_at",
+            "nullable": true,
+            "type": "timestamp"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_attempt_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_ingested_at",
+            "nullable": true,
+            "type": "timestamp"
+          }
+        ],
+        "type": "struct"
+      },
+      "silver_taxi": {
+        "fields": [
+          {
+            "metadata": {},
+            "name": "trip_id",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "passenger_count",
+            "nullable": true,
+            "type": "integer"
+          },
+          {
+            "metadata": {},
+            "name": "trip_distance",
+            "nullable": true,
+            "type": "double"
+          },
+          {
+            "metadata": {},
+            "name": "fare_amount",
+            "nullable": true,
+            "type": "double"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_run_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_batch_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_dataset",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_file",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_size",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_modified_at",
+            "nullable": true,
+            "type": "timestamp"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_attempt_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_ingested_at",
+            "nullable": true,
+            "type": "timestamp"
+          },
+          {
+            "metadata": {},
+            "name": "_sl_input_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_sl_policy_version",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "_sl_correction_revision",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "_sl_policy_hash",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_sl_record_version",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_sl_operation_id",
+            "nullable": true,
+            "type": "string"
+          }
+        ],
+        "type": "struct"
+      },
+      "records": {
+        "fields": [
+          {
+            "metadata": {},
+            "name": "environment",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "dataset_name",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "file_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "source_path",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "run_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "batch_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "attempt_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "reason_code",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "safe_description",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "rejected_at",
+            "nullable": true,
+            "type": "timestamp"
+          },
+          {
+            "metadata": {},
+            "name": "remediation_status",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "rejection_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "failed_rules",
+            "nullable": true,
+            "type": {
+              "containsNull": true,
+              "elementType": "string",
+              "type": "array"
+            }
+          },
+          {
+            "metadata": {},
+            "name": "payload_json",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "schema_json",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "occurrence_count",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "input_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "source_ingested_at",
+            "nullable": true,
+            "type": "timestamp"
+          },
+          {
+            "metadata": {},
+            "name": "destination_table",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "ingestion_metadata_json",
+            "nullable": true,
+            "type": "string"
+          }
+        ],
+        "type": "struct"
+      },
+      "quality": {
+        "fields": [
+          {
+            "metadata": {},
+            "name": "evaluation_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "run_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "batch_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "environment",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "dataset_name",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "evaluated_at",
+            "nullable": true,
+            "type": "timestamp"
+          },
+          {
+            "metadata": {},
+            "name": "configuration_version",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "configuration_hash",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "total_records",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "passed_records",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "failed_records",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "accepted_records",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "quarantined_records",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "warning_records",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "held_records",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "pass_percentage",
+            "nullable": true,
+            "type": "double"
+          },
+          {
+            "metadata": {},
+            "name": "status",
+            "nullable": true,
+            "type": "string"
+          }
+        ],
+        "type": "struct"
+      },
+      "rules": {
+        "fields": [
+          {
+            "metadata": {},
+            "name": "evaluation_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "name",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "type",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "action",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "total_records",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "failed_records",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "pass_percentage",
+            "nullable": true,
+            "type": "double"
+          },
+          {
+            "metadata": {},
+            "name": "threshold_breached",
+            "nullable": true,
+            "type": "boolean"
+          }
+        ],
+        "type": "struct"
+      }
+    }
+  },
+  "incremental_regression": {
+    "status": "passed",
+    "check": "incremental_integration",
+    "classification": "synthetic_only",
+    "version": "0.2.0.dev5",
+    "wheel_sha256": "13827a2e4b5262f884200c9cc459e0a8a3dd80bd564c99d2d08ffad3074f7e00",
+    "module_count": 52,
+    "verified_artifacts": 14,
+    "python": "3.11.10",
+    "spark": "4.2.0",
+    "tables": {
+      "audit": "smartcity_dev.config.acceptance_incremental_20261229t110128z_a104c99f_audit",
+      "registry": "smartcity_dev.config.acceptance_incremental_20261229t110128z_a104c99f_registry",
+      "profiles": "smartcity_dev.config.acceptance_incremental_20261229t110128z_a104c99f_profiles",
+      "tracker": "smartcity_dev.config.acceptance_incremental_20261229t110128z_a104c99f_tracker",
+      "reconciliation": "smartcity_dev.config.acceptance_incremental_20261229t110128z_a104c99f_reconciliation",
+      "quarantine": "smartcity_dev.quarantine.acceptance_incremental_20261229t110128z_a104c99f_records",
+      "main": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_main",
+      "mixed": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_mixed",
+      "retry": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_retry",
+      "late": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_late",
+      "audit_failure": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_audit_failure",
+      "mismatch": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_mismatch",
+      "empty": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_empty",
+      "csv": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_csv",
+      "parquet": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_parquet",
+      "interrupted": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_interrupted"
+    },
+    "table_counts": {
+      "audit": 44,
+      "registry": 11,
+      "profiles": 11,
+      "tracker": 73,
+      "reconciliation": 21,
+      "quarantine": 3,
+      "main": 16,
+      "mixed": 2,
+      "retry": 1,
+      "late": 4,
+      "audit_failure": 4,
+      "mismatch": 3,
+      "empty": 0,
+      "csv": 4,
+      "parquet": 4,
+      "interrupted": 4
+    },
+    "scenarios": {
+      "new_and_unchanged": {
+        "first": {
+          "dataset_name": "main",
+          "attempts": [
+            {
+              "event_id": "69147e71-177d-4837-987d-9a660feffd45",
+              "event_at": "2026-12-29T11:20:16.656300Z",
+              "attempt_id": "ca8694c3-1f10-4cb1-a1d1-d14967a34095",
+              "environment": "dev",
+              "dataset_name": "main",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T110128Z-a104c99f/landing/first.json",
+                "file_id": "8da9247154cb4beeb69d140cb3b74ab430e61819f78c881e34864bfe6454edc4",
+                "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+                "identity_kind": "sha256",
+                "size_bytes": 336,
+                "modified_at": "2026-12-29T11:19:53.000000Z",
+                "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_main",
+              "first_discovered_at": "2026-12-29T11:19:57.044515Z",
+              "run_id": "95ea13f3-fb0c-4542-a250-b7c359bf4698",
+              "batch_id": "94deddcc-3cb7-4cca-989b-f4da7b027d27",
+              "status": "SUCCEEDED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": null,
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 4,
+              "parsed_records": 4,
+              "accepted_records": 4,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T11:20:16.656265Z",
+              "failure_type": null,
+              "sequence": 5,
+              "selection_reason": "new",
+              "data_attempt_id": "ca8694c3-1f10-4cb1-a1d1-d14967a34095"
+            }
+          ],
+          "skipped_files": 0,
+          "accepted_records": 4,
+          "rejected_records": 0,
+          "audit": {
+            "event_id": "1299c7e4-790c-4ae9-bbe4-cf3d4eb4f656",
+            "run_id": "95ea13f3-fb0c-4542-a250-b7c359bf4698",
+            "batch_id": "94deddcc-3cb7-4cca-989b-f4da7b027d27",
+            "dataset_name": "main",
+            "component": "batch",
+            "environment": "dev",
+            "status": "success",
+            "started_at": "2026-12-29T11:19:55.150266Z",
+            "completed_at": "2026-12-29T11:20:15.166345Z",
+            "duration_seconds": 20.016079629999922,
+            "processed_records": 4,
+            "successful_records": 4,
+            "rejected_records": 0,
+            "failure_type": null,
+            "metadata_json": "{}"
+          }
+        },
+        "repeat": {
+          "dataset_name": "main",
+          "attempts": [
+            {
+              "event_id": "a2f85ee8-24fe-486f-a315-d03bff1e46d0",
+              "event_at": "2026-12-29T11:20:24.104252Z",
+              "attempt_id": "5398e14a-782e-4ceb-a247-b15d9f12d256",
+              "environment": "dev",
+              "dataset_name": "main",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T110128Z-a104c99f/landing/first.json",
+                "file_id": "8da9247154cb4beeb69d140cb3b74ab430e61819f78c881e34864bfe6454edc4",
+                "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+                "identity_kind": "sha256",
+                "size_bytes": 336,
+                "modified_at": "2026-12-29T11:19:53.000000Z",
+                "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_main",
+              "first_discovered_at": "2026-12-29T11:19:57.044515Z",
+              "run_id": "b8b1f395-9f62-4c96-b698-dbca0aff4386",
+              "batch_id": "cb19e68a-cbe8-4ffe-abae-013f59c942cf",
+              "status": "SKIPPED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": "ca8694c3-1f10-4cb1-a1d1-d14967a34095",
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 0,
+              "parsed_records": 0,
+              "accepted_records": 0,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T11:20:24.104206Z",
+              "failure_type": null,
+              "sequence": 7,
+              "selection_reason": "skip",
+              "data_attempt_id": "ca8694c3-1f10-4cb1-a1d1-d14967a34095"
+            }
+          ],
+          "skipped_files": 1,
+          "accepted_records": 0,
+          "rejected_records": 0,
+          "audit": {
+            "event_id": "539e8f8f-9e5b-4f61-b77e-07450b4045dc",
+            "run_id": "b8b1f395-9f62-4c96-b698-dbca0aff4386",
+            "batch_id": "cb19e68a-cbe8-4ffe-abae-013f59c942cf",
+            "dataset_name": "main",
+            "component": "batch",
+            "environment": "dev",
+            "status": "success",
+            "started_at": "2026-12-29T11:20:18.880623Z",
+            "completed_at": "2026-12-29T11:20:28.420077Z",
+            "duration_seconds": 9.539455066000073,
+            "processed_records": 0,
+            "successful_records": 0,
+            "rejected_records": 0,
+            "failure_type": null,
+            "metadata_json": "{}"
+          }
+        },
+        "bronze_rows": 4
+      },
+      "new_path": {
+        "dataset_name": "main",
+        "attempts": [
+          {
+            "event_id": "42591f71-9f2d-4554-804a-4032f4de9761",
+            "event_at": "2026-12-29T11:20:36.510903Z",
+            "attempt_id": "eaf7e84e-da8b-4e52-9ecc-d378da256c3b",
+            "environment": "dev",
+            "dataset_name": "main",
+            "identity": {
+              "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T110128Z-a104c99f/landing/first.json",
+              "file_id": "8da9247154cb4beeb69d140cb3b74ab430e61819f78c881e34864bfe6454edc4",
+              "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+              "identity_kind": "sha256",
+              "size_bytes": 336,
+              "modified_at": "2026-12-29T11:19:53.000000Z",
+              "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+            },
+            "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_main",
+            "first_discovered_at": "2026-12-29T11:19:57.044515Z",
+            "run_id": "320200d7-630f-4997-a4ff-0d23bdd4ae27",
+            "batch_id": "d942014c-36ee-4cac-9761-4289cd27998a",
+            "status": "SKIPPED",
+            "phase": "COMPLETE",
+            "previous_attempt_id": "5398e14a-782e-4ceb-a247-b15d9f12d256",
+            "replay_reason": null,
+            "retry_count": 0,
+            "source_records": 0,
+            "parsed_records": 0,
+            "accepted_records": 0,
+            "rejected_records": 0,
+            "completed_at": "2026-12-29T11:20:36.510872Z",
+            "failure_type": null,
+            "sequence": 9,
+            "selection_reason": "skip",
+            "data_attempt_id": "ca8694c3-1f10-4cb1-a1d1-d14967a34095"
+          },
+          {
+            "event_id": "f9819857-d9c6-4585-a741-e14029f8484d",
+            "event_at": "2026-12-29T11:20:56.908955Z",
+            "attempt_id": "f7bb831d-a0ad-41ba-9a78-9813b479b799",
+            "environment": "dev",
+            "dataset_name": "main",
+            "identity": {
+              "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T110128Z-a104c99f/landing/second.json",
+              "file_id": "104c4cbc9864f5b17b9dfda76e54649596b5ab87bd0e023b73152f87b904b51d",
+              "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+              "identity_kind": "sha256",
+              "size_bytes": 336,
+              "modified_at": "2026-12-29T11:20:32.000000Z",
+              "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+            },
+            "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_main",
+            "first_discovered_at": "2026-12-29T11:20:40.794817Z",
+            "run_id": "320200d7-630f-4997-a4ff-0d23bdd4ae27",
+            "batch_id": "d942014c-36ee-4cac-9761-4289cd27998a",
+            "status": "SUCCEEDED",
+            "phase": "COMPLETE",
+            "previous_attempt_id": null,
+            "replay_reason": null,
+            "retry_count": 0,
+            "source_records": 4,
+            "parsed_records": 4,
+            "accepted_records": 4,
+            "rejected_records": 0,
+            "completed_at": "2026-12-29T11:20:56.908923Z",
+            "failure_type": null,
+            "sequence": 5,
+            "selection_reason": "new",
+            "data_attempt_id": "f7bb831d-a0ad-41ba-9a78-9813b479b799"
+          }
+        ],
+        "skipped_files": 1,
+        "accepted_records": 4,
+        "rejected_records": 0,
+        "audit": {
+          "event_id": "2a996cde-1e45-47af-a363-8c36d8038ab1",
+          "run_id": "320200d7-630f-4997-a4ff-0d23bdd4ae27",
+          "batch_id": "d942014c-36ee-4cac-9761-4289cd27998a",
+          "dataset_name": "main",
+          "component": "batch",
+          "environment": "dev",
+          "status": "success",
+          "started_at": "2026-12-29T11:20:31.275546Z",
+          "completed_at": "2026-12-29T11:20:55.477102Z",
+          "duration_seconds": 24.201556095000115,
+          "processed_records": 4,
+          "successful_records": 4,
+          "rejected_records": 0,
+          "failure_type": null,
+          "metadata_json": "{}"
+        }
+      },
+      "changed_rejected": {
+        "type": "IngestionError",
+        "code": null
+      },
+      "changed_accepted": {
+        "dataset_name": "main",
+        "attempts": [
+          {
+            "event_id": "f372997b-040f-4366-8490-40a0f9713780",
+            "event_at": "2026-12-29T11:21:28.418930Z",
+            "attempt_id": "79f17713-4aa9-451b-af56-a1c2ee0821d3",
+            "environment": "dev",
+            "dataset_name": "main",
+            "identity": {
+              "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T110128Z-a104c99f/landing/first.json",
+              "file_id": "8da9247154cb4beeb69d140cb3b74ab430e61819f78c881e34864bfe6454edc4",
+              "signature": "70c0ecee104c8982c22e6dccc946200115ffc263b73c2944f76fdd1c6ea8cbdd",
+              "identity_kind": "sha256",
+              "size_bytes": 368,
+              "modified_at": "2026-12-29T11:21:00.000000Z",
+              "fingerprint": "70c0ecee104c8982c22e6dccc946200115ffc263b73c2944f76fdd1c6ea8cbdd"
+            },
+            "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_main",
+            "first_discovered_at": "2026-12-29T11:19:57.044515Z",
+            "run_id": "a63f5a0d-b100-482c-86b1-b7b9615ad03a",
+            "batch_id": "c2955317-b4cf-47ae-957c-edd12fef8a94",
+            "status": "SUCCEEDED",
+            "phase": "COMPLETE",
+            "previous_attempt_id": "eaf7e84e-da8b-4e52-9ecc-d378da256c3b",
+            "replay_reason": null,
+            "retry_count": 0,
+            "source_records": 4,
+            "parsed_records": 4,
+            "accepted_records": 4,
+            "rejected_records": 0,
+            "completed_at": "2026-12-29T11:21:28.418848Z",
+            "failure_type": null,
+            "sequence": 15,
+            "selection_reason": "changed",
+            "data_attempt_id": "79f17713-4aa9-451b-af56-a1c2ee0821d3"
+          },
+          {
+            "event_id": "ffd18d6d-ac5d-459e-bc1b-3ec45221e577",
+            "event_at": "2026-12-29T11:21:22.638260Z",
+            "attempt_id": "d55c7db3-cfa9-466b-a2bb-2d61f1ee65b6",
+            "environment": "dev",
+            "dataset_name": "main",
+            "identity": {
+              "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T110128Z-a104c99f/landing/second.json",
+              "file_id": "104c4cbc9864f5b17b9dfda76e54649596b5ab87bd0e023b73152f87b904b51d",
+              "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+              "identity_kind": "sha256",
+              "size_bytes": 336,
+              "modified_at": "2026-12-29T11:20:32.000000Z",
+              "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+            },
+            "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_main",
+            "first_discovered_at": "2026-12-29T11:20:40.794817Z",
+            "run_id": "a63f5a0d-b100-482c-86b1-b7b9615ad03a",
+            "batch_id": "c2955317-b4cf-47ae-957c-edd12fef8a94",
+            "status": "SKIPPED",
+            "phase": "COMPLETE",
+            "previous_attempt_id": "f7bb831d-a0ad-41ba-9a78-9813b479b799",
+            "replay_reason": null,
+            "retry_count": 0,
+            "source_records": 0,
+            "parsed_records": 0,
+            "accepted_records": 0,
+            "rejected_records": 0,
+            "completed_at": "2026-12-29T11:21:22.638227Z",
+            "failure_type": null,
+            "sequence": 7,
+            "selection_reason": "skip",
+            "data_attempt_id": "f7bb831d-a0ad-41ba-9a78-9813b479b799"
+          }
+        ],
+        "skipped_files": 1,
+        "accepted_records": 4,
+        "rejected_records": 0,
+        "audit": {
+          "event_id": "517834a9-a7df-440a-8743-833407befe74",
+          "run_id": "a63f5a0d-b100-482c-86b1-b7b9615ad03a",
+          "batch_id": "c2955317-b4cf-47ae-957c-edd12fef8a94",
+          "dataset_name": "main",
+          "component": "batch",
+          "environment": "dev",
+          "status": "success",
+          "started_at": "2026-12-29T11:21:03.321795Z",
+          "completed_at": "2026-12-29T11:21:26.955825Z",
+          "duration_seconds": 23.63403124699994,
+          "processed_records": 4,
+          "successful_records": 4,
+          "rejected_records": 0,
+          "failure_type": null,
+          "metadata_json": "{}"
+        }
+      },
+      "intentional_replay": {
+        "dataset_name": "main",
+        "attempts": [
+          {
+            "event_id": "3b3337fb-364b-48f6-956e-8466e052b969",
+            "event_at": "2026-12-29T11:21:48.766525Z",
+            "attempt_id": "b17febb2-ed76-4d04-8bee-31dd6740c8c0",
+            "environment": "dev",
+            "dataset_name": "main",
+            "identity": {
+              "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T110128Z-a104c99f/landing/first.json",
+              "file_id": "8da9247154cb4beeb69d140cb3b74ab430e61819f78c881e34864bfe6454edc4",
+              "signature": "70c0ecee104c8982c22e6dccc946200115ffc263b73c2944f76fdd1c6ea8cbdd",
+              "identity_kind": "sha256",
+              "size_bytes": 368,
+              "modified_at": "2026-12-29T11:21:00.000000Z",
+              "fingerprint": "70c0ecee104c8982c22e6dccc946200115ffc263b73c2944f76fdd1c6ea8cbdd"
+            },
+            "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_main",
+            "first_discovered_at": "2026-12-29T11:19:57.044515Z",
+            "run_id": "cef04e4f-c066-488a-8697-c949c959ec61",
+            "batch_id": "45e06515-46d3-45fe-8ec1-295c8b0c053c",
+            "status": "SUCCEEDED",
+            "phase": "COMPLETE",
+            "previous_attempt_id": "79f17713-4aa9-451b-af56-a1c2ee0821d3",
+            "replay_reason": "Synthetic acceptance intentional replay",
+            "retry_count": 0,
+            "source_records": 4,
+            "parsed_records": 4,
+            "accepted_records": 4,
+            "rejected_records": 0,
+            "completed_at": "2026-12-29T11:21:48.766451Z",
+            "failure_type": null,
+            "sequence": 21,
+            "selection_reason": "replay",
+            "data_attempt_id": "b17febb2-ed76-4d04-8bee-31dd6740c8c0"
+          }
+        ],
+        "skipped_files": 0,
+        "accepted_records": 4,
+        "rejected_records": 0,
+        "audit": {
+          "event_id": "1c90297d-3a43-40cb-9007-f3fef8a8b1b3",
+          "run_id": "cef04e4f-c066-488a-8697-c949c959ec61",
+          "batch_id": "45e06515-46d3-45fe-8ec1-295c8b0c053c",
+          "dataset_name": "main",
+          "component": "batch",
+          "environment": "dev",
+          "status": "success",
+          "started_at": "2026-12-29T11:21:30.980596Z",
+          "completed_at": "2026-12-29T11:21:47.302528Z",
+          "duration_seconds": 16.321933124999987,
+          "processed_records": 4,
+          "successful_records": 4,
+          "rejected_records": 0,
+          "failure_type": null,
+          "metadata_json": "{}"
+        }
+      },
+      "quarantine": {
+        "dataset_name": "mixed",
+        "attempts": [
+          {
+            "event_id": "8dc6e501-c12e-4413-9c28-7da0ede20001",
+            "event_at": "2026-12-29T11:22:15.149445Z",
+            "attempt_id": "2a609b02-e2fc-44a0-834a-9d8f181115fa",
+            "environment": "dev",
+            "dataset_name": "mixed",
+            "identity": {
+              "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_mixed.json",
+              "file_id": "e45a4d08ac11d16f942df367f54478bdd8ea272bd5feef014dc854b317a030b1",
+              "signature": "8986bde5dca9fbf259d12c5d4b2d47964d570934cc9ed1948118b22a8abd65a8",
+              "identity_kind": "sha256",
+              "size_bytes": 229,
+              "modified_at": "2026-12-29T11:06:54.000000Z",
+              "fingerprint": "8986bde5dca9fbf259d12c5d4b2d47964d570934cc9ed1948118b22a8abd65a8"
+            },
+            "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_mixed",
+            "first_discovered_at": "2026-12-29T11:21:53.113209Z",
+            "run_id": "cb24c037-eed7-47ba-872f-035ef45c339a",
+            "batch_id": "ef58d05e-4cb1-4630-896f-0b9665740b5f",
+            "status": "SUCCEEDED",
+            "phase": "COMPLETE",
+            "previous_attempt_id": null,
+            "replay_reason": null,
+            "retry_count": 0,
+            "source_records": 4,
+            "parsed_records": 4,
+            "accepted_records": 2,
+            "rejected_records": 2,
+            "completed_at": "2026-12-29T11:22:15.149408Z",
+            "failure_type": null,
+            "sequence": 5,
+            "selection_reason": "new",
+            "data_attempt_id": "2a609b02-e2fc-44a0-834a-9d8f181115fa"
+          }
+        ],
+        "skipped_files": 0,
+        "accepted_records": 2,
+        "rejected_records": 2,
+        "audit": {
+          "event_id": "3b1ae9d6-8a47-459f-9931-3d6db79f4de2",
+          "run_id": "cb24c037-eed7-47ba-872f-035ef45c339a",
+          "batch_id": "ef58d05e-4cb1-4630-896f-0b9665740b5f",
+          "dataset_name": "mixed",
+          "component": "batch",
+          "environment": "dev",
+          "status": "partial_success",
+          "started_at": "2026-12-29T11:21:51.145352Z",
+          "completed_at": "2026-12-29T11:22:13.653523Z",
+          "duration_seconds": 22.508170915999926,
+          "processed_records": 4,
+          "successful_records": 2,
+          "rejected_records": 2,
+          "failure_type": null,
+          "metadata_json": "{}"
+        }
+      },
+      "strict_file_failure": {
+        "type": "IngestionError",
+        "code": null
+      },
+      "failed_retry": {
+        "dataset_name": "retry",
+        "attempts": [
+          {
+            "event_id": "787da0ef-8f08-46e2-b795-d383d20d9ab2",
+            "event_at": "2026-12-29T11:22:49.104288Z",
+            "attempt_id": "8f0b9242-3568-403b-b542-e7baa263c6e6",
+            "environment": "dev",
+            "dataset_name": "retry",
+            "identity": {
+              "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_failure.json",
+              "file_id": "0e18e9e321a4fd969d3aa36e808809b3be97c8e8151e2e06cd4ce29b958522b5",
+              "signature": "799094da8c38ca2f802fe365bb79d439214219f4d3a66ee99b57f2761f59b511",
+              "identity_kind": "sha256",
+              "size_bytes": 85,
+              "modified_at": "2026-12-29T11:06:57.000000Z",
+              "fingerprint": "799094da8c38ca2f802fe365bb79d439214219f4d3a66ee99b57f2761f59b511"
+            },
+            "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_retry",
+            "first_discovered_at": "2026-12-29T11:22:19.720843Z",
+            "run_id": "c850684d-f323-4cb0-ad88-c346fb1ad837",
+            "batch_id": "72e455ce-e8b2-480c-a05a-d45fae414e54",
+            "status": "SUCCEEDED",
+            "phase": "COMPLETE",
+            "previous_attempt_id": "bbad2a80-bb86-4f93-9bc4-76b1a44697f2",
+            "replay_reason": null,
+            "retry_count": 1,
+            "source_records": 2,
+            "parsed_records": 2,
+            "accepted_records": 1,
+            "rejected_records": 1,
+            "completed_at": "2026-12-29T11:22:49.104257Z",
+            "failure_type": null,
+            "sequence": 8,
+            "selection_reason": "retry",
+            "data_attempt_id": "8f0b9242-3568-403b-b542-e7baa263c6e6"
+          }
+        ],
+        "skipped_files": 0,
+        "accepted_records": 1,
+        "rejected_records": 1,
+        "audit": {
+          "event_id": "1d1af056-629d-4acf-b04a-b8c0dd1b2306",
+          "run_id": "c850684d-f323-4cb0-ad88-c346fb1ad837",
+          "batch_id": "72e455ce-e8b2-480c-a05a-d45fae414e54",
+          "dataset_name": "retry",
+          "component": "batch",
+          "environment": "dev",
+          "status": "partial_success",
+          "started_at": "2026-12-29T11:22:27.630828Z",
+          "completed_at": "2026-12-29T11:22:47.689854Z",
+          "duration_seconds": 20.059026257999903,
+          "processed_records": 2,
+          "successful_records": 1,
+          "rejected_records": 1,
+          "failure_type": null,
+          "metadata_json": "{}"
+        }
+      },
+      "post_bronze_tracker_failure": {
+        "type": "IngestionError",
+        "code": "RECONCILIATION_REQUIRED"
+      },
+      "uncertain_retry_blocked": {
+        "type": "IngestionError",
+        "code": "RECONCILIATION_REQUIRED"
+      },
+      "post_write_recovery": {
+        "before": {
+          "event_id": "486bc68c-e5b9-4be3-b2ad-49b9f43a18f2",
+          "event_at": "2026-12-29T11:22:58.324459Z",
+          "attempt_id": "2f18084f-0e01-4932-96a2-f85a9677efd5",
+          "environment": "dev",
+          "dataset_name": "late",
+          "identity": {
+            "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_four.json",
+            "file_id": "c6ce0aa7d8562820d6ef44730e84642ae0347ff8cd1e0ca91580c83fb233dac3",
+            "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+            "identity_kind": "sha256",
+            "size_bytes": 336,
+            "modified_at": "2026-12-29T11:06:51.000000Z",
+            "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+          },
+          "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_late",
+          "first_discovered_at": "2026-12-29T11:22:53.002987Z",
+          "run_id": "859ec435-6db9-42fa-9c20-be0e42e1373d",
+          "batch_id": "b78a0f96-ab62-4390-aaaa-5684f27010b9",
+          "status": "PROCESSING",
+          "phase": "WRITE_INTENT",
+          "previous_attempt_id": null,
+          "replay_reason": null,
+          "retry_count": 0,
+          "source_records": 4,
+          "parsed_records": 4,
+          "accepted_records": 4,
+          "rejected_records": 0,
+          "completed_at": null,
+          "failure_type": null,
+          "sequence": 2,
+          "selection_reason": "new",
+          "data_attempt_id": "2f18084f-0e01-4932-96a2-f85a9677efd5"
+        },
+        "after": {
+          "event_id": "9200c9ea-eac2-4f96-a2bc-23b5989dd4b1",
+          "event_at": "2026-12-29T11:23:14.480568Z",
+          "attempt_id": "2f18084f-0e01-4932-96a2-f85a9677efd5",
+          "environment": "dev",
+          "dataset_name": "late",
+          "identity": {
+            "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_four.json",
+            "file_id": "c6ce0aa7d8562820d6ef44730e84642ae0347ff8cd1e0ca91580c83fb233dac3",
+            "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+            "identity_kind": "sha256",
+            "size_bytes": 336,
+            "modified_at": "2026-12-29T11:06:51.000000Z",
+            "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+          },
+          "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_late",
+          "first_discovered_at": "2026-12-29T11:22:53.002987Z",
+          "run_id": "859ec435-6db9-42fa-9c20-be0e42e1373d",
+          "batch_id": "b78a0f96-ab62-4390-aaaa-5684f27010b9",
+          "status": "SUCCEEDED",
+          "phase": "COMPLETE",
+          "previous_attempt_id": null,
+          "replay_reason": null,
+          "retry_count": 0,
+          "source_records": 4,
+          "parsed_records": 4,
+          "accepted_records": 4,
+          "rejected_records": 0,
+          "completed_at": "2026-12-29T11:23:14.480441Z",
+          "failure_type": null,
+          "sequence": 3,
+          "selection_reason": "new",
+          "data_attempt_id": "2f18084f-0e01-4932-96a2-f85a9677efd5"
+        },
+        "repeat": {
+          "dataset_name": "late",
+          "attempts": [
+            {
+              "event_id": "dc4a6f45-7bbe-413d-a329-d6ee03ac0886",
+              "event_at": "2026-12-29T11:23:21.669489Z",
+              "attempt_id": "ace48345-fb0b-45f4-8e36-1250d779179c",
+              "environment": "dev",
+              "dataset_name": "late",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_four.json",
+                "file_id": "c6ce0aa7d8562820d6ef44730e84642ae0347ff8cd1e0ca91580c83fb233dac3",
+                "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+                "identity_kind": "sha256",
+                "size_bytes": 336,
+                "modified_at": "2026-12-29T11:06:51.000000Z",
+                "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_late",
+              "first_discovered_at": "2026-12-29T11:22:53.002987Z",
+              "run_id": "56ca1177-528b-4754-9898-f27777a1afde",
+              "batch_id": "7aceb5f1-0e6a-4f57-ae3f-02f63ccb9587",
+              "status": "SKIPPED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": "2f18084f-0e01-4932-96a2-f85a9677efd5",
+              "replay_reason": null,
+              "retry_count": 0,
+              "source_records": 0,
+              "parsed_records": 0,
+              "accepted_records": 0,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T11:23:21.669413Z",
+              "failure_type": null,
+              "sequence": 5,
+              "selection_reason": "skip",
+              "data_attempt_id": "2f18084f-0e01-4932-96a2-f85a9677efd5"
+            }
+          ],
+          "skipped_files": 1,
+          "accepted_records": 0,
+          "rejected_records": 0,
+          "audit": {
+            "event_id": "5c51cfe3-2751-4174-830a-aa19750a3edc",
+            "run_id": "56ca1177-528b-4754-9898-f27777a1afde",
+            "batch_id": "7aceb5f1-0e6a-4f57-ae3f-02f63ccb9587",
+            "dataset_name": "late",
+            "component": "batch",
+            "environment": "dev",
+            "status": "success",
+            "started_at": "2026-12-29T11:23:16.327666Z",
+            "completed_at": "2026-12-29T11:23:25.880448Z",
+            "duration_seconds": 9.552782062999995,
+            "processed_records": 0,
+            "successful_records": 0,
+            "rejected_records": 0,
+            "failure_type": null,
+            "metadata_json": "{}"
+          }
+        }
+      },
+      "audit_failure": {
+        "type": "IngestionError",
+        "code": null
+      },
+      "audit_recovery": {
+        "event_id": "490938e7-1255-4076-b8e1-9ad2019246e8",
+        "event_at": "2026-12-29T11:23:53.659823Z",
+        "attempt_id": "964458c5-a903-47be-a68d-9008d41dd991",
+        "environment": "dev",
+        "dataset_name": "audit_failure",
+        "identity": {
+          "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_four.json",
+          "file_id": "c6ce0aa7d8562820d6ef44730e84642ae0347ff8cd1e0ca91580c83fb233dac3",
+          "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+          "identity_kind": "sha256",
+          "size_bytes": 336,
+          "modified_at": "2026-12-29T11:06:51.000000Z",
+          "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+        },
+        "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_audit_failure",
+        "first_discovered_at": "2026-12-29T11:23:29.822209Z",
+        "run_id": "7d53fa75-2345-41c0-8844-04c75deb8895",
+        "batch_id": "f941976a-da53-4ca1-8013-d028a518d5e0",
+        "status": "SUCCEEDED",
+        "phase": "COMPLETE",
+        "previous_attempt_id": null,
+        "replay_reason": null,
+        "retry_count": 0,
+        "source_records": 4,
+        "parsed_records": 4,
+        "accepted_records": 4,
+        "rejected_records": 0,
+        "completed_at": "2026-12-29T11:23:53.659692Z",
+        "failure_type": null,
+        "sequence": 5,
+        "selection_reason": "new",
+        "data_attempt_id": "964458c5-a903-47be-a68d-9008d41dd991"
+      },
+      "controlled_count_mismatch": {
+        "type": "IngestionError",
+        "code": "RECONCILIATION_REQUIRED"
+      },
+      "mismatch_retained_for_investigation": {
+        "event_id": "d6587799-7d35-4d79-91a4-58a72eb1e133",
+        "event_at": "2026-12-29T11:24:23.207225Z",
+        "attempt_id": "3dbb2153-f8c7-42a6-98e0-eb554008c3bb",
+        "environment": "dev",
+        "dataset_name": "mismatch",
+        "identity": {
+          "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_four.json",
+          "file_id": "c6ce0aa7d8562820d6ef44730e84642ae0347ff8cd1e0ca91580c83fb233dac3",
+          "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+          "identity_kind": "sha256",
+          "size_bytes": 336,
+          "modified_at": "2026-12-29T11:06:51.000000Z",
+          "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+        },
+        "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_mismatch",
+        "first_discovered_at": "2026-12-29T11:23:57.460583Z",
+        "run_id": "26e37069-3846-484e-89e0-fe628afa1163",
+        "batch_id": "b0c7ad7a-50da-4883-8ad6-fe6aa18b1ca7",
+        "status": "RECONCILIATION_REQUIRED",
+        "phase": "BRONZE_COMMITTED",
+        "previous_attempt_id": null,
+        "replay_reason": null,
+        "retry_count": 0,
+        "source_records": 4,
+        "parsed_records": 4,
+        "accepted_records": 4,
+        "rejected_records": 0,
+        "completed_at": "2026-12-29T11:24:13.252893Z",
+        "failure_type": "CountReconciliationFailed",
+        "sequence": 5,
+        "selection_reason": "new",
+        "data_attempt_id": "3dbb2153-f8c7-42a6-98e0-eb554008c3bb"
+      },
+      "pre_write_interruption": {
+        "closed": {
+          "event_id": "20b8ed69-16c8-4326-9baf-9f4498846124",
+          "event_at": "2026-12-29T11:24:29.505712Z",
+          "attempt_id": "83b7eeef-62fa-4f36-8793-409806525430",
+          "environment": "dev",
+          "dataset_name": "interrupted",
+          "identity": {
+            "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_four.json",
+            "file_id": "c6ce0aa7d8562820d6ef44730e84642ae0347ff8cd1e0ca91580c83fb233dac3",
+            "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+            "identity_kind": "sha256",
+            "size_bytes": 336,
+            "modified_at": "2026-12-29T11:06:51.000000Z",
+            "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+          },
+          "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_interrupted",
+          "first_discovered_at": "2026-12-29T11:24:26.331990Z",
+          "run_id": "596b7bfd-39de-4cdc-92d0-758853e3d469",
+          "batch_id": "dafa2777-db29-49f9-9d4a-ee10135c0ab0",
+          "status": "FAILED",
+          "phase": "PREPARED",
+          "previous_attempt_id": null,
+          "replay_reason": null,
+          "retry_count": 0,
+          "source_records": null,
+          "parsed_records": null,
+          "accepted_records": null,
+          "rejected_records": null,
+          "completed_at": "2026-12-29T11:24:29.505681Z",
+          "failure_type": "InterruptedBeforeWrite",
+          "sequence": 1,
+          "selection_reason": "new",
+          "data_attempt_id": null
+        },
+        "retry": {
+          "dataset_name": "interrupted",
+          "attempts": [
+            {
+              "event_id": "319fb026-42f1-4c69-9774-dfa65f02f088",
+              "event_at": "2026-12-29T11:24:50.911259Z",
+              "attempt_id": "8cd43f66-14bb-4e3c-a06e-af732f07fce1",
+              "environment": "dev",
+              "dataset_name": "interrupted",
+              "identity": {
+                "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_four.json",
+                "file_id": "c6ce0aa7d8562820d6ef44730e84642ae0347ff8cd1e0ca91580c83fb233dac3",
+                "signature": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+                "identity_kind": "sha256",
+                "size_bytes": 336,
+                "modified_at": "2026-12-29T11:06:51.000000Z",
+                "fingerprint": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a"
+              },
+              "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_interrupted",
+              "first_discovered_at": "2026-12-29T11:24:26.331990Z",
+              "run_id": "666c6162-5325-4a47-80a7-b669fde8dd2c",
+              "batch_id": "5abbbdad-e206-4d3a-8af7-7bc23800a0f1",
+              "status": "SUCCEEDED",
+              "phase": "COMPLETE",
+              "previous_attempt_id": "83b7eeef-62fa-4f36-8793-409806525430",
+              "replay_reason": null,
+              "retry_count": 1,
+              "source_records": 4,
+              "parsed_records": 4,
+              "accepted_records": 4,
+              "rejected_records": 0,
+              "completed_at": "2026-12-29T11:24:50.911229Z",
+              "failure_type": null,
+              "sequence": 7,
+              "selection_reason": "retry",
+              "data_attempt_id": "8cd43f66-14bb-4e3c-a06e-af732f07fce1"
+            }
+          ],
+          "skipped_files": 0,
+          "accepted_records": 4,
+          "rejected_records": 0,
+          "audit": {
+            "event_id": "273fd2a7-6e2c-4ec1-8a71-3a55840375ee",
+            "run_id": "666c6162-5325-4a47-80a7-b669fde8dd2c",
+            "batch_id": "5abbbdad-e206-4d3a-8af7-7bc23800a0f1",
+            "dataset_name": "interrupted",
+            "component": "batch",
+            "environment": "dev",
+            "status": "success",
+            "started_at": "2026-12-29T11:24:32.430379Z",
+            "completed_at": "2026-12-29T11:24:49.389310Z",
+            "duration_seconds": 16.958932300000015,
+            "processed_records": 4,
+            "successful_records": 4,
+            "rejected_records": 0,
+            "failure_type": null,
+            "metadata_json": "{}"
+          }
+        }
+      },
+      "empty": {
+        "dataset_name": "empty",
+        "attempts": [
+          {
+            "event_id": "46f9a1b4-79f9-43e9-857e-666685fcb7f7",
+            "event_at": "2026-12-29T11:25:12.337720Z",
+            "attempt_id": "6f75f746-0fea-4d41-9894-ad9f779c4c7c",
+            "environment": "dev",
+            "dataset_name": "empty",
+            "identity": {
+              "path": "/Volumes/smartcity_dev/config/framework_artifacts/acceptance_inputs/20261229T110128Z-a104c99f/empty.json",
+              "file_id": "289e54efcf139ac50a596cde7537e17300253ba23e3bae77bed1d6123508bd5b",
+              "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "identity_kind": "sha256",
+              "size_bytes": 0,
+              "modified_at": "2026-12-29T11:24:53.000000Z",
+              "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "destination": "smartcity_dev.bronze.acceptance_incremental_20261229t110128z_a104c99f_empty",
+            "first_discovered_at": "2026-12-29T11:24:54.710625Z",
+            "run_id": "5d84d7a6-ba19-4363-a8ec-916777fd56b9",
+            "batch_id": "b2e26c5e-c797-4500-b288-3753139ae9ca",
+            "status": "SUCCEEDED",
+            "phase": "COMPLETE",
+            "previous_attempt_id": null,
+            "replay_reason": null,
+            "retry_count": 0,
+            "source_records": 0,
+            "parsed_records": 0,
+            "accepted_records": 0,
+            "rejected_records": 0,
+            "completed_at": "2026-12-29T11:25:12.337603Z",
+            "failure_type": null,
+            "sequence": 5,
+            "selection_reason": "new",
+            "data_attempt_id": "6f75f746-0fea-4d41-9894-ad9f779c4c7c"
+          }
+        ],
+        "skipped_files": 0,
+        "accepted_records": 0,
+        "rejected_records": 0,
+        "audit": {
+          "event_id": "0178c726-c44a-4fbf-b821-000ce1b449f8",
+          "run_id": "5d84d7a6-ba19-4363-a8ec-916777fd56b9",
+          "batch_id": "b2e26c5e-c797-4500-b288-3753139ae9ca",
+          "dataset_name": "empty",
+          "component": "batch",
+          "environment": "dev",
+          "status": "success",
+          "started_at": "2026-12-29T11:24:52.861134Z",
+          "completed_at": "2026-12-29T11:25:10.011850Z",
+          "duration_seconds": 17.15071723999995,
+          "processed_records": 0,
+          "successful_records": 0,
+          "rejected_records": 0,
+          "failure_type": null,
+          "metadata_json": "{}"
+        }
+      },
+      "append_regression_csv": {
+        "rows": 4,
+        "schema": {
+          "mode": "inferred",
+          "columns": [
+            {
+              "name": "trip_id",
+              "data_type": "int",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "passenger_count",
+              "data_type": "int",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "trip_distance",
+              "data_type": "double",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "fare_amount",
+              "data_type": "double",
+              "nullable": true,
+              "metadata": {}
+            }
+          ],
+          "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"trip_id\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"passenger_count\",\"nullable\":true,\"type\":\"integer\"},{\"metadata\":{},\"name\":\"trip_distance\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"fare_amount\",\"nullable\":true,\"type\":\"double\"}],\"type\":\"struct\"}"
+        }
+      },
+      "append_regression_parquet": {
+        "rows": 4,
+        "schema": {
+          "mode": "stored",
+          "columns": [
+            {
+              "name": "trip_id",
+              "data_type": "bigint",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "passenger_count",
+              "data_type": "bigint",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "trip_distance",
+              "data_type": "double",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "fare_amount",
+              "data_type": "double",
+              "nullable": true,
+              "metadata": {}
+            }
+          ],
+          "schema_json": "{\"fields\":[{\"metadata\":{},\"name\":\"trip_id\",\"nullable\":true,\"type\":\"long\"},{\"metadata\":{},\"name\":\"passenger_count\",\"nullable\":true,\"type\":\"long\"},{\"metadata\":{},\"name\":\"trip_distance\",\"nullable\":true,\"type\":\"double\"},{\"metadata\":{},\"name\":\"fare_amount\",\"nullable\":true,\"type\":\"double\"}],\"type\":\"struct\"}"
+        }
+      }
+    },
+    "schemas": {
+      "main": {
+        "fields": [
+          {
+            "metadata": {},
+            "name": "request_id",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "borough",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "complaint_type",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_run_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_batch_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_dataset",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_file",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_size",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_modified_at",
+            "nullable": true,
+            "type": "timestamp"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_attempt_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_ingested_at",
+            "nullable": true,
+            "type": "timestamp"
+          }
+        ],
+        "type": "struct"
+      },
+      "mixed": {
+        "fields": [
+          {
+            "metadata": {},
+            "name": "request_id",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "borough",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "complaint_type",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_run_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_batch_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_dataset",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_file",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_size",
+            "nullable": true,
+            "type": "long"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_source_modified_at",
+            "nullable": true,
+            "type": "timestamp"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_attempt_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "_lh_ingested_at",
+            "nullable": true,
+            "type": "timestamp"
+          }
+        ],
+        "type": "struct"
+      },
+      "quarantine": {
+        "fields": [
+          {
+            "metadata": {},
+            "name": "environment",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "dataset_name",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "file_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "source_path",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "run_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "batch_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "attempt_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "reason_code",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "safe_description",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "metadata": {},
+            "name": "rejected_at",
+            "nullable": true,
+            "type": "timestamp"
+          },
+          {
+            "metadata": {},
+            "name": "remediation_status",
+            "nullable": true,
+            "type": "string"
+          }
+        ],
+        "type": "struct"
+      }
+    },
+    "reconciliation_statuses": {
+      "MISMATCH": 2,
+      "MATCHED": 19
+    },
+    "audit_statuses": {
+      "success": 12,
+      "running": 22,
+      "partial_success": 2,
+      "failed": 8
+    },
+    "controlled_unresolved_attempt": {
+      "attempt_id": "3dbb2153-f8c7-42a6-98e0-eb554008c3bb",
+      "expected": 4,
+      "actual": 3,
+      "status": "RECONCILIATION_REQUIRED"
+    },
+    "guarantees": "single-writer file-level repeat suppression; count reconciliation; no cross-table exactly-once; intentional replay appends"
+  },
+  "artifact_manifest": {
+    "approved_commit": "404fe654e9daf98697dd0544b7fc2f8572c48fd7",
+    "package_version": "0.2.0.dev5",
+    "wheel": {
+      "filename": "lakehouse_framework-0.2.0.dev5-py3-none-any.whl",
+      "sha256": "13827a2e4b5262f884200c9cc459e0a8a3dd80bd564c99d2d08ffad3074f7e00",
+      "size_bytes": 81949
+    },
+    "source_sha256": {
+      "lakehouse_framework/__init__.py": "70e221b8614e3ee956117e1624559d24289dd2a2d7266f8de77411eb613f4cef",
+      "lakehouse_framework/common/__init__.py": "69a0d80d3a6ef1365df36b524b6b48cec94275b470a1d45423fb0c2e4f967195",
+      "lakehouse_framework/common/_diagnostics.py": "36cfa7a44936d5e0cac3e72b0ea26adbe704f6d8b8b92fc0624fb9e2326bf976",
+      "lakehouse_framework/common/constants.py": "cbfe4d3e1f77b06d806d8858f378914e692a72ee2c8d45367f2b14ccb992b336",
+      "lakehouse_framework/common/exceptions.py": "3b4e38ef59830bd2b952c8bad8550f6e33d2d2ba7e71cce81530d77266eb3bb8",
+      "lakehouse_framework/common/execution_context.py": "6c1674da959f06a2cb99203314f7c34c964ca4751da446f775c1c75e70e4b344",
+      "lakehouse_framework/common/helpers.py": "4b19999328047a33c110a900e0027e08bbdb7de50e45ea1393f6d53a46941ea7",
+      "lakehouse_framework/common/validators.py": "0f2db68cb4830450ee6f204bd7b67a9e3dd70856e3d3c929485315a611137e3c",
+      "lakehouse_framework/config/__init__.py": "0d0376fdf1b13b357602daa317113f0048eb6b2f2921956c837d3cd1686be67c",
+      "lakehouse_framework/config/_values.py": "ef90f911fe5c41feeee9d4e62ff8cd433870983179d366a86c9ee373f1ea652a",
+      "lakehouse_framework/config/environment.py": "f5a8586af5a70095b29c4087f57d2aa9b161375cd0be5b7287f6078b025cd027",
+      "lakehouse_framework/config/loader.py": "b87d42a21ebfc829fec3186958626aef45260a2940241f3fa42e1cac4dad82b0",
+      "lakehouse_framework/config/manager.py": "b6a9c45d84c38dc62995e902a2a0fee9bae8b8a967162ff70a033860b2949090",
+      "lakehouse_framework/config/merger.py": "38815e5702fb7c7ea2c61d5f971fb0a428da48e6928b39fdf460518fa16cae95",
+      "lakehouse_framework/config/models.py": "411fdb6537f4a4c13fec9ae85f696a8de323a6a07cad49304e902aba0c8d56ea",
+      "lakehouse_framework/config/secret_reference.py": "d299d3a99b947e4df45c2fd2a053700bc038a5ad9a292f000974e7e19bd05522",
+      "lakehouse_framework/config/validator.py": "052595ee777c2520c95e5449c2b6aadbc7f632efab3c65134ef9199993a194fe",
+      "lakehouse_framework/documents/__init__.py": "e1dcbf4557f410c0a4f707b8ab03aefad1c4fd16e2d28b767c3c03722c459ab1",
+      "lakehouse_framework/geospatial/__init__.py": "73920537fbbd5a496fe6b84cffd3b461362d0a623abdfa86f5f22dbfd139a1bc",
+      "lakehouse_framework/ingestion/__init__.py": "2381e615a82ea6be745929dbbb2425f3830279b77bbb743abd3197978813102a",
+      "lakehouse_framework/ingestion/batch.py": "cbc4ba98c4b47f45e2efd42a5274dd755ba4a01d6ff7562d8be847042c4c4ba0",
+      "lakehouse_framework/ingestion/delta.py": "7445e42f082d75d1e914541af36932750a8cc17a9e3b369a483159516b12e7c8",
+      "lakehouse_framework/ingestion/discovery.py": "81000e01fa481b1ff4128794cc6d13c83ac1cb0bb3f4ac7399bd4c2081f7d1c4",
+      "lakehouse_framework/ingestion/incremental.py": "dbd2d25f8d0f0ce0c5b611dfe324958983e5a3e7f97f93d218e88c874eeeefd3",
+      "lakehouse_framework/ingestion/quarantine.py": "573d1633e299d9219f19ce3a8212cba7f94030df185fd030fd757bc3dd070620",
+      "lakehouse_framework/ingestion/reconciliation.py": "ba5d53783ffa56a5629050ae052a5ce8d30f9b98cb90b363dead326c88b2e711",
+      "lakehouse_framework/ingestion/remediation.py": "0916a9f57a62e8b13bac3ba9c442f74b340ebfb9445213c3132e6a4044df6bbb",
+      "lakehouse_framework/ingestion/tracking.py": "43ae941a896b426ebe45f3c4efbbbe55fa89c6990fc65b2c823636a6fecd5f8a",
+      "lakehouse_framework/monitoring/__init__.py": "3750cee9e24ca839b37e53412d0493515ad2370bc87a15a774b3ede0b41ec16b",
+      "lakehouse_framework/monitoring/audit.py": "f61206868f3a25c3806bfada5e48569f9c3e19d0c89964a30f06d70c92157dac",
+      "lakehouse_framework/monitoring/delta.py": "90fd92eaf3574a3f382a9307857fd9e85f8a91485e1d47e650517b4062ec0c30",
+      "lakehouse_framework/monitoring/logging.py": "895e0e6b5ffee69966dc10490b9573551f78ed2c1e817d5445a526045c54e083",
+      "lakehouse_framework/monitoring/operations.py": "90c8ce86264e4f98e487f638bdc8243ba5d41210d3f218b5ad0d2c415331da5d",
+      "lakehouse_framework/monitoring/registry.py": "433d67ddbdb57ce09ebec3015f7799be90d84acc5e2e3383d6d9b0f7bfb666c7",
+      "lakehouse_framework/profiling/__init__.py": "04aa393e1c3d17ad3ab0555d036c0c9cb3a54d6f492ad898ebb8f45f7d677ac9",
+      "lakehouse_framework/profiling/delta.py": "880dbf15e33700dd716bfaa40a0278b4a4f534607845386eb532357cfd6eba15",
+      "lakehouse_framework/profiling/engine.py": "1cc4f5ed918942e7105a3698526d8e62e5b13eb7a4a5813a9525c9cc5f5ca514",
+      "lakehouse_framework/profiling/pipeline.py": "771ad25a40276c82d7a74b4dcf6c74fc05bc8d716b1aecf569d148382f31c76a",
+      "lakehouse_framework/profiling/schema.py": "2902c9f004ee8a459c744b8f29db13dbbb2ec45a91272ffd446c1afaf59a0089",
+      "lakehouse_framework/quality/__init__.py": "664788456b016708d9bdbfc22c9eb2ddf5c180f96523dd2517d96b5afcad3f2a",
+      "lakehouse_framework/quality/engine.py": "ff416db50a6495b3e59e0c5747ccf98be0b65bd498591d0ceaee723e1557e5f6",
+      "lakehouse_framework/quality/metrics.py": "2e1b91e821f8ddabe1d226227134a8307ab882fe458e18b2d9a4b5607c8dbc21",
+      "lakehouse_framework/quality/models.py": "3971319448f99d4f84622af384bb5218d11893b8c583cb54af15483b7ae59b9c",
+      "lakehouse_framework/quality/persistence.py": "97497efe131771ca8d12f747111c2ee87d04e2433676bb09838d03211d29524c",
+      "lakehouse_framework/quality/registry.py": "ff38e5b91b8bd99f421cd17953d73db69be3bb13b4373c9a15d911887099d680",
+      "lakehouse_framework/quality/rules.py": "7180c25a77c0ae94970d96847ddd416b2c31be03a935c99d832e559d8487b24c",
+      "lakehouse_framework/storage/__init__.py": "2ee0e4eda9f262701d430075545b9d0321c15001d3bcfb26b762e982a6318eea",
+      "lakehouse_framework/storage/merge.py": "1b26a7646d9af4a51fd82dc85123c40e0fb89cfcde916722e4eafc3ab21446ab",
+      "lakehouse_framework/transformations/__init__.py": "da8cde805a3090d46ad42aba365b735d2bc18c45d2b6b4418aa6073946c9014c",
+      "lakehouse_framework/transformations/engine.py": "f3963cb935f0b88fdb99f31c9e06ff7c2d2113f739529682d509beec7d19b7f7",
+      "lakehouse_framework/transformations/models.py": "6f98546df65d85bf7e4ee54f3989811ec94ddb91334c0fab79e14fc33204f729",
+      "lakehouse_framework/transformations/silver.py": "9df4743d314227af0af5cf5d6a23898427690582b0e858c17f995f01d8d1d2cb"
+    },
+    "expected_modules": [
+      "lakehouse_framework/__init__.py",
+      "lakehouse_framework/common/__init__.py",
+      "lakehouse_framework/common/_diagnostics.py",
+      "lakehouse_framework/common/constants.py",
+      "lakehouse_framework/common/exceptions.py",
+      "lakehouse_framework/common/execution_context.py",
+      "lakehouse_framework/common/helpers.py",
+      "lakehouse_framework/common/validators.py",
+      "lakehouse_framework/config/__init__.py",
+      "lakehouse_framework/config/_values.py",
+      "lakehouse_framework/config/environment.py",
+      "lakehouse_framework/config/loader.py",
+      "lakehouse_framework/config/manager.py",
+      "lakehouse_framework/config/merger.py",
+      "lakehouse_framework/config/models.py",
+      "lakehouse_framework/config/secret_reference.py",
+      "lakehouse_framework/config/validator.py",
+      "lakehouse_framework/documents/__init__.py",
+      "lakehouse_framework/geospatial/__init__.py",
+      "lakehouse_framework/ingestion/__init__.py",
+      "lakehouse_framework/ingestion/batch.py",
+      "lakehouse_framework/ingestion/delta.py",
+      "lakehouse_framework/ingestion/discovery.py",
+      "lakehouse_framework/ingestion/incremental.py",
+      "lakehouse_framework/ingestion/quarantine.py",
+      "lakehouse_framework/ingestion/reconciliation.py",
+      "lakehouse_framework/ingestion/remediation.py",
+      "lakehouse_framework/ingestion/tracking.py",
+      "lakehouse_framework/monitoring/__init__.py",
+      "lakehouse_framework/monitoring/audit.py",
+      "lakehouse_framework/monitoring/delta.py",
+      "lakehouse_framework/monitoring/logging.py",
+      "lakehouse_framework/monitoring/operations.py",
+      "lakehouse_framework/monitoring/registry.py",
+      "lakehouse_framework/profiling/__init__.py",
+      "lakehouse_framework/profiling/delta.py",
+      "lakehouse_framework/profiling/engine.py",
+      "lakehouse_framework/profiling/pipeline.py",
+      "lakehouse_framework/profiling/schema.py",
+      "lakehouse_framework/quality/__init__.py",
+      "lakehouse_framework/quality/engine.py",
+      "lakehouse_framework/quality/metrics.py",
+      "lakehouse_framework/quality/models.py",
+      "lakehouse_framework/quality/persistence.py",
+      "lakehouse_framework/quality/registry.py",
+      "lakehouse_framework/quality/rules.py",
+      "lakehouse_framework/storage/__init__.py",
+      "lakehouse_framework/storage/merge.py",
+      "lakehouse_framework/transformations/__init__.py",
+      "lakehouse_framework/transformations/engine.py",
+      "lakehouse_framework/transformations/models.py",
+      "lakehouse_framework/transformations/silver.py"
+    ],
+    "expected_module_count": 52
+  },
+  "artifacts": {
+    "lakehouse_framework-0.2.0.dev5-py3-none-any.whl": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/lakehouse_framework-0.2.0.dev5-py3-none-any.whl",
+      "sha256": "13827a2e4b5262f884200c9cc459e0a8a3dd80bd564c99d2d08ffad3074f7e00",
+      "verified": true
+    },
+    "artifact_manifest.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/artifact_manifest.json",
+      "sha256": "f74eebc3b6f1790ba2df79db342eb3f6db4f8d33f8976b3d16b5214bd6963674",
+      "verified": true
+    },
+    "configs/datasets/nyc_taxi_silver.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/configs/datasets/nyc_taxi_silver.json",
+      "sha256": "968cadb957a8745529c93c8ec06b6e419c06875a0bf9b8368f4f73367b5fceb7",
+      "verified": true
+    },
+    "configs/datasets/nyc_311_synthetic_silver.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/configs/datasets/nyc_311_synthetic_silver.json",
+      "sha256": "4461b4dd0f0187a94631f404c48e49e11797dba26bb67fa09aae57aef7b29a0c",
+      "verified": true
+    },
+    "configs/datasets/nyc_311_public_silver.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/configs/datasets/nyc_311_public_silver.json",
+      "sha256": "e739907f6888b1bd65734f67e6f25f935c3da87e74953d85d01dd345a861e2d6",
+      "verified": true
+    },
+    "configs/datasets/nyc_311_incremental_synthetic.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/configs/datasets/nyc_311_incremental_synthetic.json",
+      "sha256": "7b04431a9f25d410210952419742174375fe5d8a8e28b1476fb15888d0f2c66d",
+      "verified": true
+    },
+    "fixtures/acceptance/incremental_four.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_four.json",
+      "sha256": "642f10a2857eac56784f6b31e69ae55d1f5f0370198db5435c87b34221511e0a",
+      "verified": true
+    },
+    "fixtures/acceptance/incremental_mixed.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_mixed.json",
+      "sha256": "8986bde5dca9fbf259d12c5d4b2d47964d570934cc9ed1948118b22a8abd65a8",
+      "verified": true
+    },
+    "fixtures/acceptance/incremental_failure.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/acceptance/incremental_failure.json",
+      "sha256": "799094da8c38ca2f802fe365bb79d439214219f4d3a66ee99b57f2761f59b511",
+      "verified": true
+    },
+    "fixtures/nyc_taxi_synthetic.csv": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/nyc_taxi_synthetic.csv",
+      "sha256": "a5d39d6dcdacba6241eecb85476c0a6f15d3d8078022bb651dbee2e171db43a3",
+      "verified": true
+    },
+    "fixtures/nyc_taxi_synthetic.parquet": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/nyc_taxi_synthetic.parquet",
+      "sha256": "ed0864262b72651845688cb626100589aa7fff1bd0ade24ec330190762a6c26a",
+      "verified": true
+    },
+    "fixtures/nyc_311_synthetic.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/nyc_311_synthetic.json",
+      "sha256": "a02e88ec1ecc27fb5232c53cc9a08d20b00512d6a2a51650294b5723ccd8fb4b",
+      "verified": true
+    },
+    "fixtures/public/nyc_311_public_sample.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/public/nyc_311_public_sample.json",
+      "sha256": "e0d40c7c2d74a79954bd15a6088cc66ac4dd66d043b01ff85e207c08a5f40c85",
+      "verified": true
+    },
+    "fixtures/public/nyc_311_public_sample.provenance.json": {
+      "path": "/Volumes/smartcity_dev/config/framework_artifacts/wheels/quality-silver-0.2.0.dev5-31a8f0cf/fixtures/public/nyc_311_public_sample.provenance.json",
+      "sha256": "e4c923d8147c53f76d74e279fa7c74ce9184807fe3cb8b214ae9f8af5d02b265",
+      "verified": true
+    }
+  },
+  "scope_note": "Successful preceding acceptance retained unchanged. Final guard fixes are released separately as dev6."
+}

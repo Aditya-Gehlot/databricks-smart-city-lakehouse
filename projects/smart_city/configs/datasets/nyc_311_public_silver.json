@@ -1,0 +1,127 @@
+{
+  "name": "nyc_311_public_silver",
+  "source": {
+    "type": "table",
+    "table": "smartcity_dev.bronze.acceptance_quality_nyc_311_public"
+  },
+  "destination": {
+    "table": "smartcity_dev.silver.acceptance_quality_nyc_311_public",
+    "write_mode": "merge"
+  },
+  "environment": {
+    "name": "dev"
+  },
+  "execution": {
+    "parameters": {
+      "silver": {
+        "policy_version": 1,
+        "payload_columns": [
+          "unique_key",
+          "agency",
+          "complaint_type",
+          "borough"
+        ]
+      }
+    }
+  },
+  "quality": {
+    "version": "1",
+    "rules": [
+      {
+        "name": "request_required",
+        "type": "not_null",
+        "column": "unique_key"
+      },
+      {
+        "name": "request_format",
+        "type": "regex",
+        "column": "unique_key",
+        "pattern": "^[0-9]+$"
+      },
+      {
+        "name": "agency_required",
+        "type": "not_null",
+        "column": "agency"
+      },
+      {
+        "name": "complaint_required",
+        "type": "not_null",
+        "column": "complaint_type"
+      },
+      {
+        "name": "borough_required",
+        "type": "not_null",
+        "column": "borough"
+      },
+      {
+        "name": "request_duplicates",
+        "type": "unique",
+        "column": "unique_key",
+        "action": "WARN"
+      }
+    ]
+  },
+  "transformations": {
+    "operations": [
+      {
+        "name": "normalize",
+        "type": "normalize_columns"
+      },
+      {
+        "name": "trim_unique_key",
+        "type": "trim",
+        "column": "unique_key"
+      },
+      {
+        "name": "upper_unique_key",
+        "type": "case",
+        "column": "unique_key",
+        "case": "upper"
+      },
+      {
+        "name": "trim_agency",
+        "type": "trim",
+        "column": "agency"
+      },
+      {
+        "name": "upper_agency",
+        "type": "case",
+        "column": "agency",
+        "case": "upper"
+      },
+      {
+        "name": "trim_complaint_type",
+        "type": "trim",
+        "column": "complaint_type"
+      },
+      {
+        "name": "upper_complaint_type",
+        "type": "case",
+        "column": "complaint_type",
+        "case": "upper"
+      },
+      {
+        "name": "trim_borough",
+        "type": "trim",
+        "column": "borough"
+      },
+      {
+        "name": "upper_borough",
+        "type": "case",
+        "column": "borough",
+        "case": "upper"
+      }
+    ],
+    "keys": [
+      "unique_key"
+    ],
+    "order_by": [
+      "unique_key"
+    ]
+  },
+  "metadata": {
+    "classification": "genuine_public_data",
+    "scope": "development_acceptance",
+    "identity": "unique_key"
+  }
+}

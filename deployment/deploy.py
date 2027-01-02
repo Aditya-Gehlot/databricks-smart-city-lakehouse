@@ -548,7 +548,11 @@ class Deployment:
                 self.cfg, self.blob("notebooks/demos/git_connection_test.py").decode()
             ),
         }
-        if self.cfg.get("verification_kind") in {"bronze", "incremental"}:
+        if self.cfg.get("verification_kind") in {
+            "bronze",
+            "incremental",
+            "quality_silver",
+        }:
             payload = {
                 "settings": self.cfg,
                 "artifacts": self.state["artifacts"],
@@ -564,6 +568,18 @@ class Deployment:
                     marker, repr(json.dumps(payload))
                 )
             }
+            if kind == "quality_silver" and self.cfg.get("run_incremental_regression"):
+                regression = self.blob(
+                    "notebooks/demos/incremental_acceptance.py"
+                ).decode()
+                regression = regression.replace(
+                    '"0.2.0.dev4"', repr(self.cfg["package_version"])
+                )
+                if regression.count(marker) != 1:
+                    raise ValueError("Expected one regression deployment marker")
+                contents["incremental_regression"] = regression.replace(
+                    marker, repr(json.dumps(payload))
+                )
         self.client.workspace.mkdirs(self.workspace_root)
         result = {}
         for name, content in contents.items():
@@ -634,7 +650,12 @@ class Deployment:
                     "environment_key": "verification",
                     "spec": {
                         "environment_version": self.cfg["environment_version"],
-                        "dependencies": [wheel, self.cfg["yaml_dependency"]],
+                        "dependencies": [wheel, self.cfg["yaml_dependency"]]
+                        + (
+                            [self.cfg["coverage_dependency"]]
+                            if self.cfg.get("coverage_dependency")
+                            else []
+                        ),
                     },
                 }
             ],
@@ -839,7 +860,11 @@ class Deployment:
         if diagnostic.get("head_before") == self.cfg["approved_commit"]:
             git_check = diagnostic
         git_status = git_check.get("synchronization", "not_verified")
-        if self.cfg.get("verification_kind") in {"bronze", "incremental"}:
+        if self.cfg.get("verification_kind") in {
+            "bronze",
+            "incremental",
+            "quality_silver",
+        }:
             git_status = "not_requested_independent_deployment"
         self.state["deployment_verification"] = {
             "status": "passed"

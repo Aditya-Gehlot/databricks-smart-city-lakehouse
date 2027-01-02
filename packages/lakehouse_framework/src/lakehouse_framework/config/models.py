@@ -17,6 +17,8 @@ from lakehouse_framework.common.validators import (
 )
 from lakehouse_framework.config._values import checked, copy_value, fields, mapping
 from lakehouse_framework.config.secret_reference import SecretReference
+from lakehouse_framework.quality.models import QualityConfig
+from lakehouse_framework.transformations.models import TransformationConfig
 
 
 class _Model:
@@ -28,8 +30,12 @@ class _Model:
         result = {}
         for item in dataclass_fields(self):
             value = getattr(self, item.name)
+            if item.name in {"quality", "transformations", "table"} and value is None:
+                continue
             result[item.name] = (
-                value.to_dict() if isinstance(value, (_Model, SecretReference)) else value
+                value.to_dict()
+                if isinstance(value, (_Model, SecretReference, QualityConfig, TransformationConfig))
+                else value
             )
         return copy_value(result)
 
@@ -61,15 +67,29 @@ class SourceConfig(_Model):
     method: str = "GET"
     options: dict[str, Any] = field(default_factory=dict)
     authentication: SecretReference | None = None
+    table: str | None = None
 
     def __post_init__(self) -> None:
-        if self.type not in ("file", "api"):
-            raise ConfigurationError("source type must be file or api.")
+        if self.type not in ("file", "api", "table"):
+            raise ConfigurationError("source type must be file, api or table.")
+        if self.type != "table" and self.table is not None:
+            raise ConfigurationError("Only table sources accept a table identifier.")
         if self.type == "file":
             checked(validate_source_path, self.path, "source path")
             checked(validate_file_format, self.format, "source format")
             if self.url is not None or self.method != "GET":
                 raise ConfigurationError("File sources cannot specify API endpoint settings.")
+        elif self.type == "table":
+            checked(validate_table_identifier, self.table, "source table")
+            if (
+                self.path is not None
+                or self.format is not None
+                or self.url is not None
+                or self.method != "GET"
+                or self.options
+                or self.authentication is not None
+            ):
+                raise ConfigurationError("Table sources cannot specify file or API settings.")
         else:
             checked(validate_non_empty_string, self.url, "source URL")
             try:
@@ -103,7 +123,7 @@ class SourceConfig(_Model):
         result = fields(
             value,
             {"type"},
-            {"path", "format", "url", "method", "options", "authentication"},
+            {"path", "format", "url", "method", "options", "authentication", "table"},
             "source",
         )
         if result.get("authentication") is not None:
@@ -151,6 +171,8 @@ class DatasetConfig(_Model):
     environment: EnvironmentConfig
     execution: ExecutionConfig = field(default_factory=ExecutionConfig)
     metadata: dict[str, Any] = field(default_factory=dict)
+    quality: QualityConfig | None = None
+    transformations: TransformationConfig | None = None
 
     def __post_init__(self) -> None:
         checked(validate_non_empty_string, self.name, "dataset name")
@@ -167,3 +189,11 @@ class DatasetConfig(_Model):
             value = getattr(self, name)
             object.__setattr__(self, name, type(value).from_dict(value.to_dict()))
         object.__setattr__(self, "metadata", mapping(self.metadata))
+        for name, model in (("quality", QualityConfig), ("transformations", TransformationConfig)):
+            value = getattr(self, name)
+            if value is not None:
+                if not isinstance(value, model):
+                    raise ConfigurationError(
+                        "Typed quality and transformation models are required."
+                    )
+                object.__setattr__(self, name, model.from_dict(value.to_dict()))
