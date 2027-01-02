@@ -130,7 +130,14 @@ tables.update(
 for n in ("taxi", "service_requests", "taxi_zones", "inventory"):
     tables["bronze_" + n] = f"smartcity_dev.bronze.{prefix}_{n}"
     tables["silver_" + n] = f"smartcity_dev.silver.{prefix}_{n}"
-for n in ("safe_recovery", "uncertain", "scd1", "scd2"):
+for n in (
+    "safe_recovery",
+    "uncertain",
+    "scd1",
+    "scd2",
+    "scd1_watermark",
+    "scd2_watermark",
+):
     tables[n] = f"smartcity_dev.silver.{prefix}_{n}"
 spark.sql("CREATE SCHEMA IF NOT EXISTS smartcity_dev.gold")
 audit = DeltaAuditSink(spark, tables["audit"])
@@ -495,6 +502,39 @@ else:
 results["scd"] = {
     "type1": small_rows(spark.table(tables["scd1"])),
     "type2": small_rows(spark.table(tables["scd2"]).orderBy("sku", "effective_start")),
+}
+
+# An unchanged later observation still establishes a temporal rejection boundary.
+observed_initial = first.filter("sku=1")
+observed_later = observed_initial.withColumn(
+    "observed_at", F.to_timestamp(F.lit("2025-05-01"))
+)
+late_conflict = observed_initial.withColumn(
+    "observed_at", F.to_timestamp(F.lit("2025-04-01"))
+).withColumn("description", F.lit("late_conflict"))
+scd.type1(observed_initial, tables["scd1_watermark"], scd_cfg)
+scd.type1(observed_later, tables["scd1_watermark"], scd_cfg)
+type1_guarded = scd.type1(late_conflict, tables["scd1_watermark"], scd_cfg).first()
+assert type1_guarded.description == "old" and type1_guarded.observed_at.month == 5
+scd.type2(observed_initial, tables["scd2_watermark"], scd_cfg)
+scd.type2(observed_later, tables["scd2_watermark"], scd_cfg)
+try:
+    scd.type2(late_conflict, tables["scd2_watermark"], scd_cfg)
+except ValidationError:
+    pass
+else:
+    raise AssertionError(
+        "Later unchanged observations must reject conflicting retroactive events."
+    )
+observed_history = spark.table(tables["scd2_watermark"])
+assert (
+    observed_history.count() == 1
+    and observed_history.first()._scd_observed_through.month == 5
+)
+results["scd"]["observation_watermark"] = {
+    "type1": type1_guarded.asDict(),
+    "type2": observed_history.first().asDict(),
+    "late_conflict_blocked": True,
 }
 
 # COMMAND ----------

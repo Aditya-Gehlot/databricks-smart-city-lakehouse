@@ -117,8 +117,14 @@ The 311 geography is its actual source borough; it is never guessed from taxi zo
 | average_resolution_hours | AVG((closed UTC instant - created UTC instant)/3600 seconds), eligible closed requests only |
 | closure_rate_percentage | 100 * closed_requests / request_count for that selected group/population |
 
-Source times are NYC local wall time. Periods preserve that wall time; duration
-endpoints use America/New_York conversion, including applicable DST offsets.
+This project interprets timezone-free source timestamps as NYC local wall time.
+[Socrata floating timestamps](https://dev.socrata.com/docs/datatypes/floating_timestamp.html)
+do not carry offsets; publisher-local interpretation is an explicit project policy.
+Periods preserve that wall time; duration endpoints use America/New_York conversion,
+including applicable DST offsets. Ambiguous repeated local times cannot be uniquely
+resolved from a timezone-free source alone. The
+[official TLC dictionary](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf)
+confirms the pickup/dropoff location keys, meter fare meaning and distance in miles.
 Group averages exclude null measures, and zero/null ratio denominators yield null.
 A group without eligible closed requests has null average duration. Closure rate
 is not a prospective completion probability, SLA or citywide service score.

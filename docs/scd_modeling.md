@@ -28,14 +28,18 @@ not accept executable expressions.
 Type 1 selects the latest source event per key, inserts new keys and updates only
 changed attributes at an equal/newer persisted observation time. Conflicting
 persisted equal-time events are rejected. Older observations do not replace newer
-changes; unchanged observations do not advance the last-change timestamp. Its
+changes. Newer unchanged observations advance only the ordering metadata; repeated
+identical observations remain no-ops. Its
 surrogate SHA-256 is derived from business keys, independent of mutable attributes.
 
 Type 2 retains change history and uses `[effective_start, effective_end)` intervals,
 with null end and `is_current=true` for the current version. Surrogate identity is
 SHA-256 of business keys plus effective-start UTC microseconds. Multiple ordered
 changes in one batch create consecutive intervals; repeated unchanged attributes
-do not create new versions. A replay within an existing historical interval is
+do not create new versions. `_scd_observed_through` retains the latest observation
+time even when attributes do not change, so a later-arriving conflicting older
+event cannot evade the temporal rejection boundary. This can update control
+metadata without creating another history row. A replay within an existing historical interval is
 accepted only when its attributes match that interval. A conflicting retroactive
 event is rejected; historical correction/re-segmentation and entity deletion are
 not implemented.

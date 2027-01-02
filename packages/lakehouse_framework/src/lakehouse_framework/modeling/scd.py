@@ -101,7 +101,14 @@ def validate_history(frame, keys):
     from pyspark.sql import Window
     from pyspark.sql import functions as F
 
+    if "_scd_observed_through" not in frame.columns:
+        raise ValidationError("SCD history requires an observation watermark; migrate explicitly.")
     bad = qcol("effective_start").isNull() | qcol("is_current").isNull()
+    bad = (
+        bad
+        | qcol("_scd_observed_through").isNull()
+        | (qcol("_scd_observed_through") < qcol("effective_start"))
+    )
     for key in keys:
         bad = bad | qcol(key).isNull()
     bad = bad | (qcol("effective_end").isNull() != qcol("is_current"))
@@ -126,13 +133,22 @@ def scd2_plan(frame, cfg, existing=None):
     from pyspark.sql import functions as F
 
     events = _events(frame, cfg).withColumnRenamed(cfg.event_time, "effective_start")
-    cols = [*cfg.keys, *cfg.attributes, "effective_start", "_scd_attribute_hash"]
+    events = events.withColumn(
+        "_scd_observed_through", F.max("effective_start").over(Window.partitionBy(*cfg.keys))
+    )
+    cols = [
+        *cfg.keys,
+        *cfg.attributes,
+        "effective_start",
+        "_scd_attribute_hash",
+        "_scd_observed_through",
+    ]
     if existing is not None:
         validate_history(existing, cfg.keys)
         # An old event is a replay only if its attributes match the existing
         # historical interval. Unobserved retroactive changes remain rejected.
         current_times = existing.filter("is_current").select(
-            *cfg.keys, qcol("effective_start").alias("_scd_current_start")
+            *cfg.keys, qcol("_scd_observed_through").alias("_scd_current_start")
         )
         older = (
             events.join(current_times, list(cfg.keys), "inner")
@@ -171,6 +187,9 @@ def scd2_plan(frame, cfg, existing=None):
             .select(*cols)
         )
         events = remaining.select(*cols).unionByName(seeds)
+    events = events.withColumn(
+        "_scd_observed_through", F.max("_scd_observed_through").over(Window.partitionBy(*cfg.keys))
+    )
     window = Window.partitionBy(*cfg.keys).orderBy("effective_start")
     changes = (
         events.withColumn("_scd_previous", F.lag("_scd_attribute_hash").over(window))
@@ -194,6 +213,7 @@ def scd2_plan(frame, cfg, existing=None):
         "effective_start",
         "effective_end",
         "is_current",
+        "_scd_observed_through",
     )
 
 
@@ -217,10 +237,9 @@ class SCDEngine:
                 .count()
             ):
                 raise ValidationError("SCD Type 1 has conflicting persisted event ordering.")
-        newer = (
-            f"s.{quoted(cfg.event_time)} >= t.{quoted(cfg.event_time)}"
-            " AND s._scd_attribute_hash != t._scd_attribute_hash"
-        )
+        # A later unchanged observation must retain its watermark so an older
+        # conflicting event cannot overwrite the known current state on restart.
+        newer = f"s.{quoted(cfg.event_time)} > t.{quoted(cfg.event_time)}"
         merge_frame(self.spark, plan, table, cfg.keys, newer=newer)
         return self.spark.table(table)
 
@@ -232,7 +251,10 @@ class SCDEngine:
             plan,
             table,
             ["_scd_surrogate_id"],
-            newer=("NOT (s.effective_end <=> t.effective_end) OR s.is_current != t.is_current"),
+            newer=(
+                "NOT (s.effective_end <=> t.effective_end) OR s.is_current != t.is_current "
+                "OR s._scd_observed_through > t._scd_observed_through"
+            ),
         )
         result = self.spark.table(table)
         validate_history(result, configuration.keys)

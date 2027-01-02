@@ -65,3 +65,14 @@ def test_scd_conflicting_order_and_null_key_are_rejected(spark):
     ]:
         with pytest.raises(ValidationError):
             scd1_plan(inventory(spark, values), cfg)
+
+
+def test_unchanged_later_observation_blocks_retroactive_scd2_change(spark):
+    cfg = SCDConfig(["sku"], ["label"], "event_time")
+    initial = scd2_plan(inventory(spark, "(1,'a','2025-01-01')"), cfg)
+    observed = scd2_plan(inventory(spark, "(1,'a','2025-03-01')"), cfg, initial)
+    row = observed.first()
+    assert observed.count() == 1 and row.effective_start.month == 1
+    assert row._scd_observed_through.month == 3
+    with pytest.raises(ValidationError, match="Retroactive"):
+        scd2_plan(inventory(spark, "(1,'b','2025-02-01')"), cfg, observed)
