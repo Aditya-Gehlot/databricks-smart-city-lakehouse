@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 IMPORT_MODE = "development"  # Change to "wheel" after installing the wheel and restarting Python.
-EXPECTED_VERSION = "0.2.0.dev6"
+EXPECTED_VERSION = "0.2.0.dev7"
 
 if IMPORT_MODE not in {"development", "wheel"}:
     raise ValueError('IMPORT_MODE must be "development" or "wheel".')
