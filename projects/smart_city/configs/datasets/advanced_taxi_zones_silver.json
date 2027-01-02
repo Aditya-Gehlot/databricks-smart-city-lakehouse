@@ -1,0 +1,74 @@
+{
+  "name": "advanced_taxi_zones_silver",
+  "source": {
+    "type": "table",
+    "table": "smartcity_dev.bronze.advanced_taxi_zones_placeholder"
+  },
+  "destination": {
+    "table": "smartcity_dev.silver.advanced_taxi_zones_placeholder",
+    "write_mode": "merge"
+  },
+  "environment": {
+    "name": "dev"
+  },
+  "execution": {
+    "parameters": {
+      "silver": {
+        "policy_version": 1,
+        "payload_columns": [
+          "location_id",
+          "borough",
+          "zone",
+          "service_zone"
+        ]
+      }
+    }
+  },
+  "quality": {
+    "rules": [
+      {
+        "name": "location_id_required",
+        "type": "not_null",
+        "column": "location_id"
+      },
+      {
+        "name": "borough_required",
+        "type": "not_null",
+        "column": "borough"
+      },
+      {
+        "name": "zone_required",
+        "type": "not_null",
+        "column": "zone"
+      }
+    ]
+  },
+  "transformations": {
+    "keys": [
+      "location_id"
+    ],
+    "order_by": [
+      "location_id"
+    ],
+    "operations": [
+      {
+        "name": "canonical_names",
+        "type": "rename",
+        "mapping": {
+          "LocationID": "location_id",
+          "Borough": "borough",
+          "Zone": "zone"
+        }
+      },
+      {
+        "name": "cast_location_id",
+        "type": "cast",
+        "column": "location_id",
+        "data_type": "int"
+      }
+    ]
+  },
+  "metadata": {
+    "classification": "genuine_official_bounded_sample"
+  }
+}

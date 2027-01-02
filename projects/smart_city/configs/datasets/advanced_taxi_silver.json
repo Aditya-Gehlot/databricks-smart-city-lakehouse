@@ -1,0 +1,148 @@
+{
+  "name": "advanced_taxi_silver",
+  "source": {
+    "type": "table",
+    "table": "smartcity_dev.bronze.advanced_taxi_placeholder"
+  },
+  "destination": {
+    "table": "smartcity_dev.silver.advanced_taxi_placeholder",
+    "write_mode": "merge"
+  },
+  "environment": {
+    "name": "dev"
+  },
+  "execution": {
+    "parameters": {
+      "silver": {
+        "policy_version": 1,
+        "payload_columns": [
+          "vendor_id",
+          "pickup_at",
+          "dropoff_at",
+          "passenger_count",
+          "trip_distance",
+          "pickup_location_id",
+          "dropoff_location_id",
+          "fare_amount",
+          "total_amount",
+          "payment_type",
+          "source_record_ordinal",
+          "source_object_sha256"
+        ]
+      }
+    }
+  },
+  "quality": {
+    "rules": [
+      {
+        "name": "source_object_sha256_required",
+        "type": "not_null",
+        "column": "source_object_sha256"
+      },
+      {
+        "name": "source_record_ordinal_required",
+        "type": "not_null",
+        "column": "source_record_ordinal"
+      },
+      {
+        "name": "pickup_at_required",
+        "type": "not_null",
+        "column": "pickup_at"
+      },
+      {
+        "name": "dropoff_at_required",
+        "type": "not_null",
+        "column": "dropoff_at"
+      },
+      {
+        "name": "fare_amount_required",
+        "type": "not_null",
+        "column": "fare_amount"
+      },
+      {
+        "name": "trip_distance_required",
+        "type": "not_null",
+        "column": "trip_distance"
+      },
+      {
+        "name": "pickup_location_id_required",
+        "type": "not_null",
+        "column": "pickup_location_id"
+      },
+      {
+        "name": "dropoff_location_id_required",
+        "type": "not_null",
+        "column": "dropoff_location_id"
+      },
+      {
+        "name": "fare_amount_nonnegative",
+        "type": "range",
+        "column": "fare_amount",
+        "minimum": 0
+      },
+      {
+        "name": "trip_distance_nonnegative",
+        "type": "range",
+        "column": "trip_distance",
+        "minimum": 0
+      },
+      {
+        "name": "chronological",
+        "type": "compare",
+        "column": "dropoff_at",
+        "other_column": "pickup_at",
+        "operator": "ge"
+      }
+    ]
+  },
+  "transformations": {
+    "keys": [
+      "source_object_sha256",
+      "source_record_ordinal"
+    ],
+    "order_by": [
+      "source_object_sha256",
+      "source_record_ordinal"
+    ],
+    "operations": [
+      {
+        "name": "canonical_names",
+        "type": "rename",
+        "mapping": {
+          "VendorID": "vendor_id",
+          "tpep_pickup_datetime": "pickup_at",
+          "tpep_dropoff_datetime": "dropoff_at",
+          "PULocationID": "pickup_location_id",
+          "DOLocationID": "dropoff_location_id"
+        }
+      },
+      {
+        "name": "cast_pickup_at",
+        "type": "cast",
+        "column": "pickup_at",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "cast_dropoff_at",
+        "type": "cast",
+        "column": "dropoff_at",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "cast_pickup_location_id",
+        "type": "cast",
+        "column": "pickup_location_id",
+        "data_type": "int"
+      },
+      {
+        "name": "cast_dropoff_location_id",
+        "type": "cast",
+        "column": "dropoff_location_id",
+        "data_type": "int"
+      }
+    ]
+  },
+  "metadata": {
+    "classification": "genuine_official_bounded_sample"
+  }
+}

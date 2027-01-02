@@ -1,0 +1,105 @@
+{
+  "name": "advanced_service_requests_silver",
+  "source": {
+    "type": "table",
+    "table": "smartcity_dev.bronze.advanced_service_requests_placeholder"
+  },
+  "destination": {
+    "table": "smartcity_dev.silver.advanced_service_requests_placeholder",
+    "write_mode": "merge"
+  },
+  "environment": {
+    "name": "dev"
+  },
+  "execution": {
+    "parameters": {
+      "silver": {
+        "policy_version": 1,
+        "payload_columns": [
+          "unique_key",
+          "created_at",
+          "closed_at",
+          "agency",
+          "complaint_type",
+          "borough",
+          "status"
+        ]
+      }
+    }
+  },
+  "quality": {
+    "rules": [
+      {
+        "name": "unique_key_required",
+        "type": "not_null",
+        "column": "unique_key"
+      },
+      {
+        "name": "created_at_required",
+        "type": "not_null",
+        "column": "created_at"
+      },
+      {
+        "name": "agency_required",
+        "type": "not_null",
+        "column": "agency"
+      },
+      {
+        "name": "complaint_type_required",
+        "type": "not_null",
+        "column": "complaint_type"
+      },
+      {
+        "name": "borough_required",
+        "type": "not_null",
+        "column": "borough"
+      },
+      {
+        "name": "status_required",
+        "type": "not_null",
+        "column": "status"
+      },
+      {
+        "name": "closure_order",
+        "type": "compare",
+        "column": "closed_at",
+        "other_column": "created_at",
+        "operator": "ge",
+        "action": "WARN"
+      }
+    ]
+  },
+  "transformations": {
+    "keys": [
+      "unique_key"
+    ],
+    "order_by": [
+      "unique_key"
+    ],
+    "operations": [
+      {
+        "name": "canonical_names",
+        "type": "rename",
+        "mapping": {
+          "created_date": "created_at",
+          "closed_date": "closed_at"
+        }
+      },
+      {
+        "name": "cast_created_at",
+        "type": "cast",
+        "column": "created_at",
+        "data_type": "timestamp"
+      },
+      {
+        "name": "cast_closed_at",
+        "type": "cast",
+        "column": "closed_at",
+        "data_type": "timestamp"
+      }
+    ]
+  },
+  "metadata": {
+    "classification": "genuine_official_bounded_sample"
+  }
+}
