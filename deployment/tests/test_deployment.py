@@ -13,6 +13,7 @@ from deployment.deploy import (
     Deployment,
     acquire_state_lock,
     digest,
+    local_artifact,
     read_settings,
     safe_relative,
     scrub,
@@ -180,7 +181,9 @@ def test_generated_notebooks_compile_and_preserve_git_changes(settings):
     assert "origin.read_bytes() == source" in acceptance
 
 
-@pytest.mark.parametrize("kind", ["bronze", "incremental", "quality_silver"])
+@pytest.mark.parametrize(
+    "kind", ["bronze", "incremental", "quality_silver", "advanced_analytics"]
+)
 def test_milestone_deployment_uses_independent_notebook(deployment, kind):
     deployment.cfg["verification_kind"] = kind
     deployment.state["artifacts"] = {
@@ -262,6 +265,38 @@ def test_extra_fixture_paths_cannot_escape(settings, tmp_path):
     path.write_text(json.dumps(settings))
     with pytest.raises(ValueError):
         read_settings(path)
+
+
+def test_acquired_data_is_separate_checksum_pinned_and_contained(tmp_path, monkeypatch):
+    import deployment.deploy as module
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    path = tmp_path / ".databricks/advanced-data/sample.json"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b'{"genuine":true}\n')
+    item = {
+        "source": ".databricks/advanced-data/sample.json",
+        "destination": "landing/sample.json",
+        "sha256": digest(path.read_bytes()),
+    }
+    assert local_artifact(item) == path.read_bytes()
+    path.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="changed after checksum"):
+        local_artifact(item)
+    item["source"] = "../outside.json"
+    with pytest.raises(ValueError):
+        local_artifact(item)
+    item["source"] = "deployment/secret.json"
+    with pytest.raises(ValueError, match="ignored data directory"):
+        local_artifact(item)
+
+
+def test_advanced_notebook_payload_and_python311_syntax():
+    import ast
+
+    source = (ROOT / "notebooks/demos/advanced_analytics_acceptance.py").read_text()
+    assert source.count('"__DEPLOYMENT_JSON__"') == 1
+    ast.parse(source, feature_version=(3, 11))
 
 
 @pytest.mark.parametrize(

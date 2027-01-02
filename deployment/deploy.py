@@ -78,11 +78,33 @@ def read_settings(path: Path) -> dict:
     for item in settings.get("additional_files", []):
         safe_relative(item["source"])
         safe_relative(item["destination"])
+    for item in settings.get("local_artifacts", []):
+        local_artifact(item)
     if settings["workspace_root"] != "/Shared/smartcity_dev_verification":
         raise ValueError(
             "Workspace root must be the isolated development verification folder"
         )
     return settings
+
+
+def local_artifact(item):
+    """Checksum-pinned acquisition data is separate from committed code provenance."""
+    source = safe_relative(item["source"])
+    safe_relative(item["destination"])
+    allowed = (ROOT / ".databricks/advanced-data").resolve()
+    path = (ROOT / source).resolve()
+    if not path.is_relative_to(allowed) or not path.is_file():
+        raise ValueError(
+            "Local acquisition artifacts must reside in the ignored data directory"
+        )
+    if not re.fullmatch(r"[0-9a-f]{64}", item["sha256"]):
+        raise ValueError("Acquisition artifacts require a full pinned SHA-256")
+    if path.stat().st_size > 64 * 1024 * 1024:
+        raise ValueError("Acquisition artifact exceeds the bounded deployment size")
+    data = path.read_bytes()
+    if digest(data) != item["sha256"]:
+        raise ValueError("Acquisition artifact changed after checksum pinning")
+    return data
 
 
 class Deployment:
@@ -463,6 +485,15 @@ class Deployment:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(self.blob(item["source"]))
             files[name] = str(path)
+        for item in self.cfg.get("local_artifacts", []):
+            name = item["destination"]
+            if name in files:
+                raise ValueError("Duplicate acquisition artifact destination")
+            content = local_artifact(item)
+            path = self.staging / "uploads" / safe_relative(name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+            files[name] = str(path)
         self.state["artifacts"] = {
             name: {
                 "local": path,
@@ -552,6 +583,7 @@ class Deployment:
             "bronze",
             "incremental",
             "quality_silver",
+            "advanced_analytics",
         }:
             payload = {
                 "settings": self.cfg,
@@ -578,6 +610,17 @@ class Deployment:
                 if regression.count(marker) != 1:
                     raise ValueError("Expected one regression deployment marker")
                 contents["incremental_regression"] = regression.replace(
+                    marker, repr(json.dumps(payload))
+                )
+            if kind == "advanced_analytics" and self.cfg.get("run_quality_regression"):
+                regression = self.blob(
+                    "notebooks/demos/quality_silver_acceptance.py"
+                ).decode()
+                if regression.count(marker) != 1:
+                    raise ValueError(
+                        "Expected one quality regression deployment marker"
+                    )
+                contents["quality_silver_regression"] = regression.replace(
                     marker, repr(json.dumps(payload))
                 )
         self.client.workspace.mkdirs(self.workspace_root)
@@ -864,6 +907,7 @@ class Deployment:
             "bronze",
             "incremental",
             "quality_silver",
+            "advanced_analytics",
         }:
             git_status = "not_requested_independent_deployment"
         self.state["deployment_verification"] = {
