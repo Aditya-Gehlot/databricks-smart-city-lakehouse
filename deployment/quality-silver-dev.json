@@ -1,0 +1,62 @@
+{
+  "profile": "smartcity-dev",
+  "host": "https://dbc-55a80da0-202b.cloud.databricks.com",
+  "catalog": "smartcity_dev",
+  "schema": "config",
+  "volume": "framework_artifacts",
+  "approved_commit": "11760185918074addc9cfa4c25ca757196e21c53",
+  "package_version": "0.2.0.dev6",
+  "artifact_directory": "packages/lakehouse_framework/dist/quality-silver-0.2.0.dev6-347c1581",
+  "volume_subdirectory": "wheels/quality-silver-0.2.0.dev6-347c1581",
+  "workspace_root": "/Shared/smartcity_dev_verification",
+  "git_folder": "/Workspace/Users/{workspace_user}/databricks-smart-city-lakehouse",
+  "git_url": "https://github.com/Aditya-Gehlot/databricks-smart-city-lakehouse.git",
+  "git_branch": "feature/incremental-ingestion-recovery",
+  "environment_version": "2",
+  "yaml_dependency": "PyYAML==6.0.5",
+  "task_timeout_seconds": 2400,
+  "configuration_files": [
+    "datasets/nyc_taxi_silver.json",
+    "datasets/nyc_311_synthetic_silver.json",
+    "datasets/nyc_311_public_silver.json",
+    "datasets/nyc_311_incremental_synthetic.json"
+  ],
+  "source_mode": "commit",
+  "verification_kind": "quality_silver",
+  "additional_files": [
+    {
+      "source": "projects/smart_city/fixtures/acceptance/incremental_four.json",
+      "destination": "fixtures/acceptance/incremental_four.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/acceptance/incremental_mixed.json",
+      "destination": "fixtures/acceptance/incremental_mixed.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/acceptance/incremental_failure.json",
+      "destination": "fixtures/acceptance/incremental_failure.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/nyc_taxi_synthetic.csv",
+      "destination": "fixtures/nyc_taxi_synthetic.csv"
+    },
+    {
+      "source": "projects/smart_city/fixtures/nyc_taxi_synthetic.parquet",
+      "destination": "fixtures/nyc_taxi_synthetic.parquet"
+    },
+    {
+      "source": "projects/smart_city/fixtures/nyc_311_synthetic.json",
+      "destination": "fixtures/nyc_311_synthetic.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/public/nyc_311_public_sample.json",
+      "destination": "fixtures/public/nyc_311_public_sample.json"
+    },
+    {
+      "source": "projects/smart_city/fixtures/public/nyc_311_public_sample.provenance.json",
+      "destination": "fixtures/public/nyc_311_public_sample.provenance.json"
+    }
+  ],
+  "run_incremental_regression": false,
+  "coverage_dependency": "coverage==7.18.1"
+}
