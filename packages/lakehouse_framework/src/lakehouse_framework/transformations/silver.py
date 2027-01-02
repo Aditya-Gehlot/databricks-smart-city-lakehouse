@@ -51,6 +51,7 @@ class SilverPipeline:
         canonical=False,
         correction_revision=0,
         operation_id=None,
+        suppress_unchanged=False,
     ):
         if (
             configuration.environment.name != context.environment
@@ -240,7 +241,16 @@ class SilverPipeline:
             )
             left = "struct(" + ",".join("s." + quoted(n) for n in ordering) + ")"
             right = "struct(" + ",".join("t." + quoted(n) for n in ordering) + ")"
-            merge_frame(self.spark, selected, destination, tf.keys, newer=f"{left} > {right}")
+            newer = f"{left} > {right}"
+            if suppress_unchanged:
+                equal = " AND ".join(f"s.{quoted(n)} <=> t.{quoted(n)}" for n in canonical_fields)
+                # Retain original lineage for unchanged business payloads. A policy
+                # upgrade or an explicit correction must still apply its metadata.
+                newer += (
+                    f" AND (NOT ({equal}) OR s._sl_policy_version > t._sl_policy_version"
+                    " OR s._sl_correction_revision > t._sl_correction_revision)"
+                )
+            merge_frame(self.spark, selected, destination, tf.keys, newer=newer)
             # Full selected identity/version reconciliation, never whole-table count equality.
             actual = self.spark.table(destination)
             wanted = selected.select(*tf.keys, "_sl_record_version").alias("s")
