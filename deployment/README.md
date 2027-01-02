@@ -278,3 +278,53 @@ Coverage is a development dependency, not a framework runtime dependency.
 
 See [the runtime record](../docs/quality_silver_runtime_verification.md) for actual
 job IDs, checksums, row counts, states, limitations and the coverage invocation.
+
+## Advanced genuine-source analytics deployment
+
+`advanced-analytics-dev.json` pins the dev7 framework source commit, all acquisition
+checksums and a unique immutable artifact directory. Its `verification_kind` is
+`advanced_analytics`; independent advanced and quality-regression notebooks execute
+serially in an unscheduled Serverless job. No dirty Git folder is reset or updated.
+
+Acquire inputs from the repository root with the optional PyArrow environment:
+
+```powershell
+.\.venv-spark-milestone\Scripts\python.exe projects/smart_city/acquire_advanced_sources.py --output .databricks/advanced-data/NEW-ACQUISITION-ID
+```
+
+Use a fresh directory. The supplied settings refer to the recorded acquisition;
+a new acquisition requires pinning its manifest/artifact SHA-256 values in a fresh
+settings/state pair. `local_artifacts` accepts only files resolved beneath ignored
+`.databricks/advanced-data`, with full SHA-256 and a 64 MiB per-file deployment cap.
+These data inputs are explicitly separate from committed Python code provenance.
+Tampering, path escapes and duplicate artifact destinations fail before upload.
+Committed configuration/fixture/project code still comes from `approved_commit`.
+
+```powershell
+$advancedSettings = 'deployment/advanced-analytics-dev.json'
+$advancedState = '.databricks/deployments/advanced-dev7.json'
+.\.venv\Scripts\python.exe -m deployment.deploy build --settings $advancedSettings --state $advancedState
+.\.venv\Scripts\python.exe -m deployment.deploy upload --settings $advancedSettings --state $advancedState
+.\.venv\Scripts\python.exe -m deployment.deploy notebooks --settings $advancedSettings --state $advancedState
+.\.venv\Scripts\python.exe -m deployment.deploy create-job --settings $advancedSettings --state $advancedState
+.\.venv\Scripts\python.exe -m deployment.deploy run --settings $advancedSettings --state $advancedState
+.\.venv\Scripts\python.exe -m deployment.deploy collect --settings $advancedSettings --state $advancedState
+.\.venv\Scripts\python.exe -m deployment.deploy verify --settings $advancedSettings --state $advancedState
+```
+
+Build uses a fresh environment and committed extraction, runs the complete
+committed unit suite, creates one consolidated wheel, independently verifies its
+complete module inventory and exact Git source bytes, then tests a fresh base-only
+installation. A second build into the same immutable artifact path is rejected;
+reuse a successfully verified artifact or increment the version after packaged
+changes. `collect` retrieves actual task results; call it after termination, then
+`verify` requires successful untruncated structured results and rechecks every
+remote artifact checksum. Local unit/Spark branch traces combine with actual strict
+wheel runtime arcs through `deployment.coverage_report`; the original 90% policy
+is retained.
+
+Gold refresh is intentionally allowed only for ownership-marked tables within this
+new development namespace. It is atomic per table, not across the model set. All
+historical accepted tables, artifacts and edited workspace notebooks are preserved.
+See [architecture and KPI dictionary](../docs/smart_city_gold_model.md) and the
+advanced runtime report for the actual job/run, tables, counts and artifact receipt.

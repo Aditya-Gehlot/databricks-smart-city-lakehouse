@@ -7,13 +7,15 @@ Python framework and a separate Smart City implementation. The planned platform
 will process transportation, public service, weather, demographic and geographical
 data to produce city-level insights.
 
-**Current development:** `0.2.0.dev4` on `feature/incremental-ingestion-recovery`,
-from pushed clean baseline `0b9f48b`. File tracking, incremental selection,
-replay/recovery, count reconciliation and JSON Lines quarantine passed actual
-Databricks Serverless acceptance. The eight uploaded artifacts and all 39 packaged
-modules were verified. This milestone uses synthetic fixtures only.
-See [the contracts](docs/incremental_ingestion.md) and
-[actual runtime results](docs/incremental_runtime_verification.md).
+**Current development:** `0.2.0.dev7` on `feature/advanced-silver-gold-analytics`.
+The new scoped milestone adds operational reconciliation, bounded GET acquisition,
+completed-attempt Silver checkpoints, SCD 1/2, reference enrichment and initial
+Gold dimensions, facts and marts. Local regression passed; actual Serverless
+verification is being recorded separately. The preceding accepted quality/Silver
+baseline is `0.2.0.dev6`; its historical artifacts and evidence remain unchanged.
+See [advanced pipeline contracts](docs/advanced_pipeline_contracts.md),
+[SCD/modeling examples](docs/scd_modeling.md) and
+[the Gold model/KPI dictionary](docs/smart_city_gold_model.md).
 
 The preceding `0.2.0.dev3` foundation/profiling/initial Bronze milestone also passed
 Serverless acceptance, including three synthetic fixtures and a separate genuine
@@ -21,9 +23,8 @@ four-record NYC 311 sample. Its historical artifacts and results are preserved.
 
 Step 1.4 remains accepted. Step 1.5 passed actual automated Databricks verification
 on 29 December 2026; see [its acceptance record](docs/step15_automated_verification.md).
-Historical artifacts and verification evidence remain unchanged. Full ingestion,
-Silver/Gold transformations, production orchestration and dashboards remain later
-work. See [the integrated batch/Bronze contracts](docs/bronze_milestone.md).
+Historical artifacts and verification evidence remain unchanged. Broader ingestion, advanced CDC, production orchestration and dashboards remain
+later work. See [the integrated batch/Bronze contracts](docs/bronze_milestone.md).
 
 ## Getting Started
 
@@ -36,7 +37,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -c packages/lakehouse_framework/pyproject.toml packages/lakehouse_framework/tests
 .\.venv\Scripts\python.exe -m ruff check packages/lakehouse_framework
 $milestoneBuildId = [guid]::NewGuid().ToString('N').Substring(0,8)
-.\.venv\Scripts\python.exe -m build --wheel --outdir "packages/lakehouse_framework/dist/milestone-0.2.0.dev4-$milestoneBuildId" packages/lakehouse_framework
+.\.venv\Scripts\python.exe -m build --wheel --outdir "packages/lakehouse_framework/dist/milestone-0.2.0.dev7-$milestoneBuildId" packages/lakehouse_framework
 ```
 
 The base package has **no third-party runtime dependencies**. Spark is injected by
@@ -149,12 +150,12 @@ acceptance is captured by the deployment notebooks and runtime receipts. `resour
 - [x] Phase 0 - Environment setup
 - [x] Phase 1 - Framework foundation, including actual Delta registry/audit controls
 - [x] Phase 2 - Native file discovery, CSV/JSON/Parquet schema inspection and persisted profiling
-- [ ] Phase 3 - In progress: initial reusable batch file engine delivered; broader ingestion remains
-- [ ] Phase 4 - In progress: first working Bronze Delta pipeline delivered; broader source coverage remains
+- [ ] Phase 3 - Partial: reusable tracked batch files and bounded GET acquisition; broader ingestion remains
+- [ ] Phase 4 - Partial: genuine 311/taxi/zone development Bronze pipelines; broader source coverage remains
 - [x] Phase 5 - Scoped native quality rules, Delta metrics and managed JSON-scalar quarantine remediation
-- [ ] Phase 6 - Initial quality-gated Silver pipelines delivered; advanced transformations and SCD remain
+- [ ] Phase 6 - Partial: quality-gated checkpointed Silver, SCD 1/2 and reference enrichment; CDC/history repair remain
 - [ ] Phase 7 - Document processing
-- [ ] Phase 8 - Gold modeling
+- [ ] Phase 8 - Partial: initial dimensions, facts and six sample-specific analytical marts
 - [ ] Phase 9 - Broader orchestration; initial unscheduled development jobs and result collection delivered
 - [ ] Phase 10 - Analytics and dashboards
 - [ ] Phase 11 - Performance optimization
@@ -191,13 +192,13 @@ appended intentionally. One controlled partial-write mismatch remains blocked fo
 investigation. The subsequent quality/Silver milestone implements the scoped Phase 5
 contracts and initial Phase 6 pipelines; see the current status below. Broader
 Phase 3/4 ingestion, production REST, streaming, Auto Loader, schema evolution,
-advanced Silver/SCD, Gold and production schedules remain future scope.
+full CDC, historical SCD repair and production schedules remain future scope.
 No production readiness or completion of full Phase 3/4/6 is claimed.
 
 
 ## Quality and initial Silver delivery
 
-The consolidated development framework is `0.2.0.dev6`, built from committed
+The preceding accepted quality/Silver framework is `0.2.0.dev6`, built from committed
 source with a complete 52-module inventory. It adds configurable native Spark
 quality rules, typed configuration, Delta metrics, managed quarantine with
 validated correction/replay, reusable transformations and deterministic Silver
@@ -215,9 +216,9 @@ Historical evidence and artifacts remain unchanged.
 - [Actual runtime report, artifacts, test results and Git delivery](docs/quality_silver_runtime_verification.md)
 
 Phase 5 is complete for the documented serialized-writer, canonical JSON-scalar
-remediation scope. Phase 6 remains partial: advanced transformations, SCD Type 2,
-source watermarks and CDC are not implemented. Uncertain multi-table outcomes
-remain explicitly blocked for operator reconciliation; there is no distributed
-lock, cross-table transaction, automatic journal clearance or exactly-once claim.
-The recommended next milestone is reviewed reconciliation/remediation operations
-and broader dataset contracts before advanced Silver history or production use.
+remediation scope. The dev6 record remains historical. The next milestone adds
+completed-attempt Silver checkpoints, conservative operation finalization recovery,
+SCD 1/2 and initial Gold models while preserving those safeguards. Phase 6 remains
+partial: full CDC, entity deletes and retroactive SCD history repair are pending.
+Uncertain multi-table outcomes remain blocked. No distributed lock, cross-table
+transaction, exactly-once guarantee or production readiness is claimed.

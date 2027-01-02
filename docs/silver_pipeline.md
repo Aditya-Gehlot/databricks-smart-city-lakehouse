@@ -70,3 +70,13 @@ explicit operator reconciliation. No automatic journal-clearance API, distribute
 lock, cross-table atomicity or exactly-once guarantee is implemented.
 Advanced transformations, SCD Type 2, source watermarks, CDC and production
 orchestration remain later Phase 6 work. Broader Phase 3 ingestion remains partial.
+
+## Completed-attempt consumption in the advanced milestone
+
+The original full-snapshot `SilverPipeline.run` interface remains available. The
+advanced milestone adds an `IncrementalSilver` wrapper over completed tracked
+Bronze attempts, durable per-consumer checkpoints, restart finalization and
+unchanged business-payload update suppression. See
+[advanced pipeline contracts](advanced_pipeline_contracts.md) for ordering,
+checkpoint/recovery semantics and an independent inventory example. This mechanism
+is not CDC and does not process source deletes. Phase 6 remains partial.

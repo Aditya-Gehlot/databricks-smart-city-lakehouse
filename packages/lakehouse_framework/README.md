@@ -34,8 +34,8 @@ python -m pip install -e ".[dev]"
 python -m pytest
 python -m ruff check .
 $packageBuildId = [guid]::NewGuid().ToString('N').Substring(0,8)
-python -m build --wheel --outdir "dist/milestone-0.2.0.dev6-$packageBuildId"
-python -I scripts/verify_wheel.py "dist/milestone-0.2.0.dev6-$packageBuildId/lakehouse_framework-0.2.0.dev6-py3-none-any.whl"
+python -m build --wheel --outdir "dist/milestone-0.2.0.dev7-$packageBuildId"
+python -I scripts/verify_wheel.py "dist/milestone-0.2.0.dev7-$packageBuildId/lakehouse_framework-0.2.0.dev7-py3-none-any.whl"
 ```
 
 Use a virtual environment for development. Install the resulting wheel without
@@ -52,7 +52,7 @@ Prior `0.2.0.dev4` added opt-in incremental tracking, replay/recovery, count rec
 
 ## Quality and initial Silver milestone
 
-Current `0.2.0.dev6` contains the reusable native-Spark quality rules, typed configuration,
+Accepted historical `0.2.0.dev6` contains the reusable native-Spark quality rules, typed configuration,
 quality metrics persistence, managed quarantine and validated remediation/replay,
 transformation engine and quality-gated Silver MERGE. Execution requires Spark 4+;
 base imports and configuration models remain Spark-independent.
@@ -66,3 +66,17 @@ not from an editable working copy. Prior versions and their artifacts remain imm
 Serialized writers, canonical JSON scalar remediation and explicit reconciliation
 blocking are the supported operational scope; there is no distributed lock,
 cross-table transaction, automatic uncertainty clearance or exactly-once claim.
+
+## Advanced Silver and initial Gold milestone
+
+`0.2.0.dev7` adds a dependency-free bounded REST landing client, read-only operation
+reconciliation with evidenced finalization, completed-Bronze-attempt checkpoints,
+native SCD 1/2, unique reference enrichment, dimensions/facts, typed aggregates,
+null-safe KPI ratios and ownership-protected Delta model refresh.
+See [pipeline contracts](../../docs/advanced_pipeline_contracts.md),
+[independent inventory modeling examples](../../docs/scd_modeling.md) and
+[project Gold contracts and metric formulas](../../docs/smart_city_gold_model.md).
+Generic components contain no NYC field names. Business source contracts and Gold
+models remain under `projects/smart_city`, outside this wheel. Development versions
+are immutable milestone artifacts: increment the `.devN` version when packaged
+contents change after publication; preserve historical paths and checksums.
